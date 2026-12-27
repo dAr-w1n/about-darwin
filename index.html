@@ -12,13 +12,8 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Plus Jakarta Sans (400-900) & JetBrains Mono (400-500) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
-  />
+  <!-- PP Neue Montreal Font Family (Exclusively used across the entire site) -->
+  <link href="https://fonts.cdnfonts.com/css/pp-neue-montreal" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -26,15 +21,16 @@
         extend: {
           colors: {
             paper: '#F7F8FA',
-            ink: '#1C1C1E',
-            cobalt: '#185CC4',
+            ink: '#111111',
+            cobalt: '#1A5FD0',
             cobaltMid: '#2178D4',
             folderBlue: '#2D96E0',
             coolGray: '#E2E4E9',
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"PP Neue Montreal"', '"Neue Montreal"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"PP Neue Montreal"', '"Neue Montreal"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"PP Neue Montreal"', '"Neue Montreal"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
         },
       },
@@ -42,11 +38,96 @@
   </script>
 
   <style>
+    /*
+     * Optional Self-Hosted @font-face setup (uncomment if you host local .woff2 files in /fonts):
+     *
+     * @font-face {
+     *   font-family: 'PP Neue Montreal';
+     *   src: url('./fonts/PPNeueMontreal-Book.woff2') format('woff2');
+     *   font-weight: 400;
+     *   font-style: normal;
+     *   font-display: swap;
+     * }
+     * @font-face {
+     *   font-family: 'PP Neue Montreal';
+     *   src: url('./fonts/PPNeueMontreal-Medium.woff2') format('woff2');
+     *   font-weight: 500;
+     *   font-style: normal;
+     *   font-display: swap;
+     * }
+     * @font-face {
+     *   font-family: 'PP Neue Montreal';
+     *   src: url('./fonts/PPNeueMontreal-SemiBold.woff2') format('woff2');
+     *   font-weight: 600;
+     *   font-style: normal;
+     *   font-display: swap;
+     * }
+     * @font-face {
+     *   font-family: 'PP Neue Montreal';
+     *   src: url('./fonts/PPNeueMontreal-Bold.woff2') format('woff2');
+     *   font-weight: 700;
+     *   font-style: normal;
+     *   font-display: swap;
+     * }
+     * @font-face {
+     *   font-family: 'PP Neue Montreal';
+     *   src: url('./fonts/PPNeueMontreal-Italic.woff2') format('woff2');
+     *   font-weight: 400;
+     *   font-style: italic;
+     *   font-display: swap;
+     * }
+     */
+
+    html,
+    body,
+    *,
+    button,
+    input,
+    textarea,
+    select,
+    code,
+    pre {
+      font-family: 'PP Neue Montreal', 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     body {
       background-color: #F7F8FA;
-      color: #1C1C1E;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #111111;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Enforce PP Neue Montreal with crisp tabular numerals for metadata, tags, dates & buttons */
+    .font-mono {
+      font-family: 'PP Neue Montreal', 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+    }
+
+    /* Tactile 2px charcoal borders & hard offset shadows */
+    .tactile-border {
+      border: 2px solid #111111;
+    }
+
+    .tactile-btn {
+      border: 2px solid #111111;
+      box-shadow: 4px 4px 0 #111111;
+      transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.15s ease,
+                  color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .tactile-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #111111;
+    }
+
+    .tactile-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #111111;
     }
 
     /* Tactile 2px charcoal borders & hard offset shadows */
@@ -892,7 +973,7 @@
           <div>
             <span class="font-mono text-[11px] uppercase tracking-widest text-folderBlue font-semibold">Endorsement</span>
             <div class="text-folderBlue font-black text-5xl leading-none mt-2 mb-2 select-none">“</div>
-            <blockquote class="text-base sm:text-lg font-medium leading-relaxed text-white/95">
+            <blockquote class="text-base sm:text-lg font-medium italic leading-relaxed text-white/95">
               Thanh Dat demonstrated a deep understanding of Asian popular culture and articulated his insights in a clear and concise manner. He is a creative thinker who comes up with original ideas and works effectively with others.
             </blockquote>
           </div>
