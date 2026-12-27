@@ -6,7 +6,7 @@
   <title>Dat Nguyen (Darwin) | Social Media &amp; Content Strategist</title>
   <meta
     name="description"
-    content="Portfolio of Dat Nguyen (Darwin), Social Media & Content Strategist based in Ho Chi Minh City. AI in content and marketing is leverage for sharper craft."
+    content="Portfolio of Dat Nguyen (Darwin), Social Media & Content Strategist in Ho Chi Minh City. Partnering with brands to turn sharp human storytelling and AI workflows into scalable content systems."
   />
 
   <!-- Tailwind CSS CDN -->
@@ -28,7 +28,7 @@
             micro: '#8A8A85',
             hairline: '#E5E5E2',
             cobalt: '#1D4ED8',
-            cobaltHover: '#2563EB',
+            cobaltBright: '#2563EB',
           },
           fontFamily: {
             sans: ['"PP Neue Montreal"', '"Neue Montreal"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
@@ -63,7 +63,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Prevent single-word orphan lines across all headings, quotes, and body copy */
+    /* Prevent single-word orphan lines */
     h1,
     h2,
     h3,
@@ -78,9 +78,26 @@
       text-wrap: pretty;
     }
 
-    /* ===================================================================== */
-    /* SUBTLE ARCHITECTURAL BUTTONS & HOVER STATES                           */
-    /* ===================================================================== */
+    /* Animated Cobalt Marker Underline on Hero Highlight */
+    .marker-highlight {
+      position: relative;
+      display: inline;
+      background-image: linear-gradient(transparent 72%, rgba(29, 78, 216, 0.16) 72%, rgba(29, 78, 216, 0.16) 96%, transparent 96%);
+      background-repeat: no-repeat;
+      background-size: 0% 100%;
+      animation: markerSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+    }
+
+    @keyframes markerSweep {
+      from {
+        background-size: 0% 100%;
+      }
+      to {
+        background-size: 100% 100%;
+      }
+    }
+
+    /* Subtle Architectural Buttons */
     .subtle-btn {
       position: relative;
       overflow: hidden;
@@ -95,8 +112,8 @@
 
     .subtle-btn:hover {
       border-color: #111111;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px -10px rgba(17, 17, 17, 0.16);
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 16px -10px rgba(17, 17, 17, 0.15);
     }
 
     .subtle-btn:active {
@@ -119,7 +136,7 @@
     .primary-btn:hover {
       background-color: #2563EB;
       border-color: #2563EB;
-      transform: translateY(-2px);
+      transform: translateY(-1.5px);
       box-shadow: 0 8px 20px -10px rgba(29, 78, 216, 0.45);
     }
 
@@ -156,9 +173,7 @@
       transform: translateX(3px);
     }
 
-    /* ===================================================================== */
-    /* REFINED COBALT FOLDER UI & SUBTLE BACK-SHEET                          */
-    /* ===================================================================== */
+    /* Refined Stepped Cobalt Folder UI */
     .folder-card {
       transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -185,7 +200,7 @@
       background-color: #1D4ED8;
       border-radius: 1rem;
       transform: translate(7px, 7px);
-      opacity: 0.92;
+      opacity: 0.9;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
       z-index: 0;
       pointer-events: none;
@@ -201,12 +216,51 @@
     }
 
     .group:hover .showcase-img {
-      transform: scale(1.02);
+      transform: scale(1.025);
     }
 
-    /* ===================================================================== */
-    /* STAGGERED ENTRANCE & SCROLL REVEAL                                    */
-    /* ===================================================================== */
+    /* Partner Logo Marquee Strip */
+    .marquee-viewport {
+      overflow: hidden;
+      position: relative;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: partnerMarquee 42s linear infinite;
+    }
+
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes partnerMarquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .partner-logo-btn {
+      color: #1A1A1A;
+      opacity: 0.72;
+      transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .partner-logo-btn:hover {
+      opacity: 1;
+      color: #1D4ED8;
+      transform: translateY(-1px);
+    }
+
+    /* View Entrance & Scroll Reveal */
     @keyframes viewFadeIn {
       from {
         opacity: 0;
@@ -260,14 +314,14 @@
       transform: translateY(0);
     }
 
-    /* Accessible Focus Ring */
+    /* Focus Ring */
     a:focus-visible,
     button:focus-visible {
       outline: 2px solid #1D4ED8;
       outline-offset: 2px;
     }
 
-    /* Nav Active Underline */
+    /* Nav Active State */
     .nav-link {
       position: relative;
       padding-bottom: 4px;
@@ -296,6 +350,12 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+      .marker-highlight {
+        background-size: 100% 100% !important;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
       .stagger-1,
       .stagger-2,
       .stagger-3,
@@ -313,7 +373,7 @@
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Left: Wordmark -->
+      <!-- Left: Brand Identity -->
       <a
         href="#home"
         onclick="navigateTo('home'); return false;"
@@ -322,24 +382,32 @@
         Dat Nguyen <span class="text-lead font-normal">(Darwin)</span>
       </a>
 
-      <!-- Center/Right: 6 Navigation Links -->
+      <!-- Center: 5 Primary Navigation Links -->
       <nav class="hidden lg:flex items-center gap-6 text-[13.5px] font-normal text-body" aria-label="Primary Navigation">
         <a href="#about" data-route="about" onclick="navigateTo('about'); return false;" class="nav-link hover:text-ink transition-colors">About</a>
-        <a href="#experiences" data-route="experiences" onclick="navigateTo('experiences'); return false;" class="nav-link hover:text-ink transition-colors">Professional Experiences</a>
+        <a href="#experience" data-route="experience" onclick="navigateTo('experience'); return false;" class="nav-link hover:text-ink transition-colors">Professional Experiences</a>
         <a href="#skills" data-route="skills" onclick="navigateTo('skills'); return false;" class="nav-link hover:text-ink transition-colors">Skills</a>
         <a href="#achievements" data-route="achievements" onclick="navigateTo('achievements'); return false;" class="nav-link hover:text-ink transition-colors">Achievements</a>
-        <a href="#contributions" data-route="contributions" onclick="navigateTo('contributions'); return false;" class="nav-link hover:text-ink transition-colors">Social Contributions</a>
-        <a href="#contact" data-route="contact" onclick="navigateTo('contact'); return false;" class="nav-link hover:text-ink transition-colors">Contact</a>
+        <a href="#social" data-route="social" onclick="navigateTo('social'); return false;" class="nav-link hover:text-ink transition-colors">Social Contributions</a>
       </nav>
 
-      <!-- Far Right: Subtle Architectural Download CV + Mobile Toggle -->
-      <div class="flex items-center gap-3 shrink-0">
+      <!-- Right: Contact + Download CV + Mobile Toggle -->
+      <div class="flex items-center gap-4 shrink-0">
+        <a
+          href="#contact"
+          data-route="contact"
+          onclick="navigateTo('contact'); return false;"
+          class="hidden lg:inline-block nav-link text-[13.5px] font-normal text-body hover:text-ink transition-colors"
+        >
+          Contact
+        </a>
+
         <!-- REPLACE: Update YOUR_CV_PDF_URL with your public Google Drive CV PDF link -->
         <a
           href="YOUR_CV_PDF_URL"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 bg-surface text-ink text-[12px] font-medium tracking-[0.02em] px-4 py-2 rounded-lg subtle-btn hover:bg-ink hover:text-white"
+          class="hidden sm:inline-flex items-center gap-1.5 bg-surface text-ink text-[12px] font-medium tracking-[0.02em] px-4 py-2 rounded-lg subtle-btn hover:bg-cobalt hover:text-white hover:border-cobalt"
         >
           Download CV <span class="text-[11px]">↗</span>
         </a>
@@ -363,10 +431,10 @@
       <nav class="max-w-6xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-normal text-body" aria-label="Mobile Navigation">
         <a href="#home" data-mobile-route="home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="py-2.5 px-3 rounded-lg hover:bg-paper transition-colors">Home</a>
         <a href="#about" data-mobile-route="about" onclick="navigateTo('about'); closeMobileMenu(); return false;" class="py-2.5 px-3 rounded-lg hover:bg-paper transition-colors">About</a>
-        <a href="#experiences" data-mobile-route="experiences" onclick="navigateTo('experiences'); closeMobileMenu(); return false;" class="py-2.5 px-3 rounded-lg hover:bg-paper transition-colors">Professional Experiences</a>
+        <a href="#experience" data-mobile-route="experience" onclick="navigateTo('experience'); closeMobileMenu(); return false;" class="py-2.5 px-3 rounded-lg hover:bg-paper transition-colors">Professional Experiences</a>
         <a href="#skills" data-mobile-route="skills" onclick="navigateTo('skills'); closeMobileMenu(); return false;" class="py-2.5 px-3 rounded-lg hover:bg-paper transition-colors">Skills</a>
         <a href="#achievements" data-mobile-route="achievements" onclick="navigateTo('achievements'); closeMobileMenu(); return false;" class="py-2.5 px-3 rounded-lg hover:bg-paper transition-colors">Achievements</a>
-        <a href="#contributions" data-mobile-route="contributions" onclick="navigateTo('contributions'); closeMobileMenu(); return false;" class="py-2.5 px-3 rounded-lg hover:bg-paper transition-colors">Social Contributions</a>
+        <a href="#social" data-mobile-route="social" onclick="navigateTo('social'); closeMobileMenu(); return false;" class="py-2.5 px-3 rounded-lg hover:bg-paper transition-colors">Social Contributions</a>
         <a href="#contact" data-mobile-route="contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="py-2.5 px-3 rounded-lg hover:bg-paper transition-colors">Contact</a>
         <!-- REPLACE: Update YOUR_CV_PDF_URL with your public Google Drive CV PDF link -->
         <a
@@ -382,49 +450,52 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MAIN VIEW CONTAINER (7 DISTINCT VIEWS VIA HASH ROUTER)                -->
+  <!-- MAIN VIEW CONTAINER (7 HASH-ROUTED SPA VIEWS)                         -->
   <!-- ===================================================================== -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
 
     <!-- =================================================================== -->
     <!-- VIEW 1: HOME (#home)                                                -->
     <!-- =================================================================== -->
-    <section id="view-home" class="page-view hidden space-y-16 sm:space-y-20">
-      <!-- HERO: STRICTLY 2 ELEMENTS (Prominent Two-Tier Quote Left + Large Portrait Folder Right) -->
-      <div class="pt-8 pb-16 sm:pt-14 sm:pb-24 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <!-- Left Column: Advant-Inspired Two-Tier Editorial Quote -->
+    <section id="view-home" class="page-view hidden space-y-14 sm:space-y-18">
+      <!-- HERO SECTION: STRICTLY 2 ELEMENTS (Two-Tier Quote Left + Dominant Cobalt Folder Portrait Right) -->
+      <div class="pt-6 pb-10 sm:pt-12 sm:pb-16 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <!-- Left Column (7 cols): Two-Tier Swiss Editorial Quote -->
         <div class="md:col-span-7 order-2 md:order-1">
-          <h1 class="stagger-1 text-3xl sm:text-5xl lg:text-[52px] font-semibold leading-[1.06] tracking-[-0.035em] text-ink text-balance-editorial">
-            AI in content and marketing is leverage for sharper&nbsp;craft.
+          <h1 class="stagger-1 text-3xl sm:text-5xl lg:text-[52px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink text-balance-editorial">
+            I believe applying AI to content creation and marketing is the defining edge that turns sharp human storytelling into <span class="marker-highlight">scalable, high-performing&nbsp;systems.</span>
           </h1>
-          <p class="stagger-2 mt-5 sm:mt-6 text-xl sm:text-2xl lg:text-[27px] font-normal leading-[1.32] tracking-[-0.02em] text-lead text-balance-editorial">
-            I believe applying AI to content creation and marketing is how brands move faster without losing human voice or visual consistency. If you see it the same way, hello. <span class="text-ink font-medium">I'm <span class="text-cobalt">Darwin</span>, glad to&nbsp;connect.</span>
+          <p class="stagger-2 mt-6 sm:mt-7 text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.38] tracking-[-0.015em] text-lead text-balance-editorial">
+            If you think the same way, hello. <span class="text-cobalt font-medium">I'm Darwin</span>, glad to connect and partner with&nbsp;you.
           </p>
         </div>
 
-        <!-- Right Column: Dominant B&W Hero Portrait inside Refined Cobalt Folder Frame -->
+        <!-- Right Column (5 cols): Dominant Stepped Cobalt Blue Folder Portrait -->
         <div class="md:col-span-5 order-1 md:order-2 stagger-3">
-          <div class="max-w-[380px] w-full mx-auto md:ml-auto md:mr-0">
+          <div class="max-w-[440px] w-full mx-auto md:ml-auto md:mr-0">
             <!-- Stepped Cobalt Folder Tab -->
             <div class="flex items-end pl-3 relative z-10">
               <div class="bg-cobalt text-white text-[11px] font-medium tracking-[0.06em] uppercase px-3.5 py-1.5 rounded-t-lg tabular">
-                Dat Nguyen · Darwin
+                Dat Nguyen | Darwin
               </div>
             </div>
 
-            <!-- Layered Folder Stack -->
+            <!-- Layered Folder Stack with Subtle Offset Cobalt Back-Sheet -->
             <div class="folder-stack group">
               <div class="folder-back-sheet" aria-hidden="true"></div>
               <div class="relative z-10 bg-surface border border-hairline group-hover:border-ink transition-colors duration-300 rounded-b-2xl rounded-tr-2xl p-2.5 sm:p-3">
                 <div class="aspect-[4/5] bg-ink rounded-xl overflow-hidden relative">
-                  <!-- REPLACE: Upload your B&W portrait to images/portrait.jpg in your GitHub repo -->
+                  <!-- Smart Resilient Image Loader: automatically checks images/portrait.jpg, .png, .jpeg, .webp, uppercase, root, and avatar.* -->
                   <img
                     src="images/portrait.jpg"
+                    data-base="portrait"
+                    data-try-index="0"
+                    data-fallback-id="portrait-fallback"
                     alt="Dat Nguyen (Darwin) portrait"
-                    class="w-full h-full object-cover grayscale contrast-110 showcase-img"
-                    onerror="handlePortraitError(this)"
+                    class="w-full h-full object-cover object-top grayscale contrast-110 showcase-img"
+                    onerror="tryNextImageSource(this)"
                   />
-                  <!-- Graceful Editorial Fallback -->
+                  <!-- Editorial Fallback (shown only if all candidate paths fail) -->
                   <div id="portrait-fallback" class="hidden absolute inset-0 bg-ink text-white p-7 flex-col justify-between">
                     <div class="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.08em] text-white/45">
                       <span>PORTRAIT</span>
@@ -434,14 +505,14 @@
                       <div class="w-16 h-16 mx-auto rounded-full border border-white/25 flex items-center justify-center font-semibold text-xl tracking-tight">
                         DN
                       </div>
-                      <p class="text-xs font-medium text-white/90">images/portrait.jpg</p>
-                      <p class="text-[11px] text-white/50 max-w-[200px] mx-auto leading-relaxed">
-                        Upload your portrait into the /images folder to display&nbsp;here.
+                      <p class="text-xs font-medium text-white/90">images/portrait.jpg or .png</p>
+                      <p class="text-[11px] text-white/50 max-w-[220px] mx-auto leading-relaxed">
+                        Upload your portrait into the /images folder in your repo to display&nbsp;here.
                       </p>
                     </div>
                     <div class="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.08em] text-white/45 tabular">
                       <span>DARWIN</span>
-                      <span>HCMC · EN / VI</span>
+                      <span>HCMC | EN / VI</span>
                     </div>
                   </div>
                 </div>
@@ -451,27 +522,41 @@
         </div>
       </div>
 
-      <!-- Quiet 4-Column Quick Stats Strip -->
-      <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-        <div class="py-7 sm:px-6 first:sm:pl-0 last:sm:pr-0">
+      <!-- IMMEDIATELY BELOW HERO: MINIMALIST PARTNER LOGO MARQUEE STRIP -->
+      <div class="reveal-item py-8 border-t border-b border-hairline space-y-6">
+        <div class="flex items-center justify-between">
+          <p class="text-[13px] font-normal text-lead tracking-[0.01em]">
+            Selected partners, past and&nbsp;present
+          </p>
+          <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro tabular">13 Partners</span>
+        </div>
+
+        <div class="marquee-viewport py-2" aria-label="Selected partners past and present">
+          <div id="partner-marquee-track" class="marquee-track"></div>
+        </div>
+      </div>
+
+      <!-- QUICK STATS STRIP (4 Columns, Quiet Hairline Borders) -->
+      <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline pb-2">
+        <div class="py-6 sm:px-6 first:sm:pl-0">
           <div class="font-semibold text-3xl tracking-[-0.03em] text-ink tabular">3+ Years</div>
-          <p class="text-[14px] text-body mt-1.5">Hands-on Content &amp; Social&nbsp;Media</p>
+          <p class="text-[14px] text-body mt-1.5">Content &amp; Social Media&nbsp;Partnerships</p>
         </div>
-        <div class="py-7 sm:px-6">
-          <div class="font-semibold text-3xl tracking-[-0.03em] text-ink tabular">7+ Brands</div>
-          <p class="text-[14px] text-body mt-1.5">Hospitality, Fintech, B2B,&nbsp;Education</p>
+        <div class="py-6 sm:px-6">
+          <div class="font-semibold text-3xl tracking-[-0.03em] text-ink tabular">10+ Partners</div>
+          <p class="text-[14px] text-body mt-1.5">Hospitality, Fintech, B2B, Education &amp;&nbsp;Media</p>
         </div>
-        <div class="py-7 sm:px-6">
+        <div class="py-6 sm:px-6">
           <div class="font-semibold text-3xl tracking-[-0.03em] text-cobalt tabular">+150%</div>
-          <p class="text-[14px] text-body mt-1.5">Reach increase at Bino Chem Tieng Anh, 10K+ reactions&nbsp;posts</p>
+          <p class="text-[14px] text-body mt-1.5">Reach growth partnering with Bino Chém Tiếng Anh (10K+ reactions&nbsp;posts)</p>
         </div>
-        <div class="py-7 sm:px-6 last:sm:pr-0">
+        <div class="py-6 sm:px-6 last:sm:pr-0">
           <div class="font-semibold text-3xl tracking-[-0.03em] text-ink tabular">IELTS 7.5</div>
           <p class="text-[14px] text-body mt-1.5">Bilingual English &amp;&nbsp;Vietnamese</p>
         </div>
       </div>
 
-      <!-- Clean Editorial Directory Index (Minimal Hairline-Divided Rows) -->
+      <!-- MINIMAL PORTFOLIO DIRECTORY -->
       <div class="reveal-item space-y-4">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro">Portfolio Directory</span>
@@ -482,25 +567,25 @@
           <button
             type="button"
             onclick="navigateTo('about')"
-            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/60 transition-colors px-2 -mx-2 rounded-lg"
+            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/70 transition-colors px-2 -mx-2 rounded-lg"
           >
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">01 / About</span>
-              <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">About &amp; Case&nbsp;Studies</span>
-              <span class="md:col-span-6 text-[15px] text-body">Biography, 5 interactive case study folders, and RMIT&nbsp;endorsement.</span>
+              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">01 About</span>
+              <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Partnership Approach &amp;&nbsp;Bio</span>
+              <span class="md:col-span-6 text-[15px] text-body">Background, 4 core partnership capabilities, and RMIT&nbsp;endorsement.</span>
             </div>
             <span class="text-ink text-lg arrow-shift shrink-0">→</span>
           </button>
 
           <button
             type="button"
-            onclick="navigateTo('experiences')"
-            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/60 transition-colors px-2 -mx-2 rounded-lg"
+            onclick="navigateTo('experience')"
+            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/70 transition-colors px-2 -mx-2 rounded-lg"
           >
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">02 / Experiences</span>
-              <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Professional&nbsp;Experiences</span>
-              <span class="md:col-span-6 text-[15px] text-body">RMIT communication roots and 7 visual brand roles from 2021 to&nbsp;present.</span>
+              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">02 Experiences</span>
+              <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Professional Experiences &amp;&nbsp;Folders</span>
+              <span class="md:col-span-6 text-[15px] text-body">7 visual partner engagements, RMIT roots, and 5 interactive case study&nbsp;folders.</span>
             </div>
             <span class="text-ink text-lg arrow-shift shrink-0">→</span>
           </button>
@@ -508,12 +593,12 @@
           <button
             type="button"
             onclick="navigateTo('skills')"
-            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/60 transition-colors px-2 -mx-2 rounded-lg"
+            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/70 transition-colors px-2 -mx-2 rounded-lg"
           >
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">03 / Skills</span>
-              <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Skills &amp;&nbsp;Craft</span>
-              <span class="md:col-span-6 text-[15px] text-body">4 core capabilities, tools stack, and before/after copywriting&nbsp;rewrites.</span>
+              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">03 Skills</span>
+              <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Capabilities, Tools &amp;&nbsp;Copy</span>
+              <span class="md:col-span-6 text-[15px] text-body">Structured tools matrix and real before/after copywriting&nbsp;rewrites.</span>
             </div>
             <span class="text-ink text-lg arrow-shift shrink-0">→</span>
           </button>
@@ -521,11 +606,11 @@
           <button
             type="button"
             onclick="navigateTo('achievements')"
-            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/60 transition-colors px-2 -mx-2 rounded-lg"
+            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/70 transition-colors px-2 -mx-2 rounded-lg"
           >
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">04 / Achievements</span>
-              <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Achievements &amp;&nbsp;Credentials</span>
+              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">04 Achievements</span>
+              <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Credentials &amp;&nbsp;Milestones</span>
               <span class="md:col-span-6 text-[15px] text-body">Verified growth metrics, AI hackathons, and formal&nbsp;certifications.</span>
             </div>
             <span class="text-ink text-lg arrow-shift shrink-0">→</span>
@@ -533,11 +618,11 @@
 
           <button
             type="button"
-            onclick="navigateTo('contributions')"
-            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/60 transition-colors px-2 -mx-2 rounded-lg"
+            onclick="navigateTo('social')"
+            class="w-full py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface/70 transition-colors px-2 -mx-2 rounded-lg"
           >
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">05 / Contributions</span>
+              <span class="md:col-span-2 text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">05 Contributions</span>
               <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Social&nbsp;Contributions</span>
               <span class="md:col-span-6 text-[15px] text-body">Google Student Ambassador, learner communities, and AI&nbsp;literacy.</span>
             </div>
@@ -551,50 +636,73 @@
     <!-- VIEW 2: ABOUT (#about)                                              -->
     <!-- =================================================================== -->
     <section id="view-about" class="page-view hidden space-y-16 sm:space-y-20">
-      <!-- Two-Tier Advant-Style Page Header -->
+      <!-- Editorial Hero Header -->
       <div class="pt-4 pb-12 border-b border-hairline max-w-4xl space-y-4">
         <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">01 / About</p>
-        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.06] tracking-[-0.035em] text-ink">
-          About.
+        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-[-0.03em] text-ink">
+          Between editorial craft and practical&nbsp;execution.
         </h1>
-        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.32] tracking-[-0.02em] text-lead text-balance-editorial">
-          Working between editorial craft and practical execution across luxury hospitality, fintech, B2B, and&nbsp;education.
+        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.35] tracking-[-0.015em] text-lead text-balance-editorial">
+          Partnering with brands across luxury hospitality, fintech, B2B, and education from Ho Chi Minh&nbsp;City.
         </p>
       </div>
 
-      <!-- Biography Section -->
+      <!-- Biography -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
         <div class="md:col-span-3">
           <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro">Biography</span>
         </div>
         <div class="md:col-span-9 max-w-3xl">
           <p class="text-[16px] sm:text-[17px] leading-[1.72] text-body">
-            I graduated from RMIT University Vietnam with a Bachelor of Professional Communication and now work full-time in social media strategy and copywriting in Ho Chi Minh City. My job sits between editorial writing and practical execution: I audit what is not working on a channel, pick content angles tied to real audience behavior, and use AI visual tools to keep design output consistent when product footage is scarce. I care about work that reads clearly, stays true to the brand voice, and actually moves account&nbsp;metrics.
+            I graduated from RMIT University Vietnam with a Bachelor of Professional Communication and now work full-time in social media strategy and copywriting in Ho Chi Minh City. I treat every brand engagement as a working partnership: I audit what is not working on a channel, pick content angles tied to real audience behavior, and build AI-assisted visual workflows to keep design output consistent when product footage is scarce. I care about work that reads clearly, stays true to our partner's voice, and actually moves account&nbsp;metrics.
           </p>
         </div>
       </div>
 
-      <!-- Selected Case Studies (5 Interactive Stepped Cobalt Folder Cards) -->
-      <div class="pt-4 space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-5">
-          <div class="space-y-1.5">
-            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">Selected Case Studies</span>
-            <h2 class="font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-ink">
-              Five folders built on real&nbsp;constraints.
-            </h2>
-          </div>
-          <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro tabular">05 Folders</span>
+      <!-- 4 Core Partnership Capabilities (Clean Hairline 2x2 Grid) -->
+      <div class="space-y-6">
+        <div class="flex items-end justify-between border-b border-hairline pb-4">
+          <h2 class="font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-ink">Core Partnership&nbsp;Capabilities</h2>
+          <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro tabular">04 Disciplines</span>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div id="work-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter case studies by category"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 border border-hairline rounded-2xl bg-surface overflow-hidden divide-y md:divide-y-0">
+          <div class="p-7 sm:p-8 md:border-b md:border-r border-hairline space-y-3">
+            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">01</span>
+            <h3 class="font-medium text-lg sm:text-xl text-ink">Social Content&nbsp;Strategy</h3>
+            <p class="text-[15px] leading-[1.68] text-body">
+              Build multi-channel content calendars, map content pillars to the customer journey, localize VI/EN copy, and optimize partner performance through regular analytics reviews across Meta Business Suite, TikTok Studio, and YouTube&nbsp;Studio.
+            </p>
+          </div>
 
-        <!-- 5 Stepped Cobalt Folder Cards -->
-        <div id="case-studies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+          <div class="p-7 sm:p-8 md:border-b border-hairline space-y-3">
+            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">02</span>
+            <h3 class="font-medium text-lg sm:text-xl text-ink">Copywriting &amp; Brand&nbsp;Storytelling</h3>
+            <p class="text-[15px] leading-[1.68] text-body">
+              Write editorial captions, SEO blog posts, email newsletters in Mailchimp and WordPress, Reels and TikTok scripts, and UX microcopy in a natural, clutter-free&nbsp;voice.
+            </p>
+          </div>
+
+          <div class="p-7 sm:p-8 md:border-r border-hairline space-y-3">
+            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">03</span>
+            <h3 class="font-medium text-lg sm:text-xl text-ink">Paid Ad Creatives &amp; Channel&nbsp;Audits</h3>
+            <p class="text-[15px] leading-[1.68] text-body">
+              Produce creative decks for Meta and Google Ads, run full fanpage audits, and refresh brand positioning for B2B, fintech, and luxury hospitality&nbsp;partners.
+            </p>
+          </div>
+
+          <div class="p-7 sm:p-8 space-y-3">
+            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">04</span>
+            <h3 class="font-medium text-lg sm:text-xl text-ink">AI-Assisted Visual &amp; Production&nbsp;Workflow</h3>
+            <p class="text-[15px] leading-[1.68] text-body">
+              Build consistent AI image and video prompting workflows when real footage is unavailable, and edit short-form videos, statics, and carousels using Canva, CapCut, Premiere Pro, and After&nbsp;Effects.
+            </p>
+          </div>
+        </div>
       </div>
 
       <!-- Endorsement Folder Card -->
-      <div class="pt-4 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
+      <div class="pt-2 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
         <div class="md:col-span-3">
           <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro">Endorsement</span>
         </div>
@@ -620,139 +728,134 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experiences)                     -->
+    <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience)                      -->
     <!-- =================================================================== -->
-    <section id="view-experiences" class="page-view hidden space-y-14">
-      <!-- Two-Tier Advant-Style Page Header -->
+    <section id="view-experience" class="page-view hidden space-y-16">
+      <!-- Editorial Hero Header -->
       <div class="pt-4 pb-12 border-b border-hairline max-w-4xl space-y-4">
         <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">02 / Professional Experiences</p>
-        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.06] tracking-[-0.035em] text-ink">
-          Professional&nbsp;Experiences.
+        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-[-0.03em] text-ink">
+          Partnerships &amp; Track&nbsp;Record.
         </h1>
-        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.32] tracking-[-0.02em] text-lead text-balance-editorial">
-          Communication foundations at RMIT followed by seven agency, in-house, and AI media roles from 2021 to&nbsp;present.
+        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.35] tracking-[-0.015em] text-lead text-balance-editorial">
+          Partnering across agency, in-house, and AI media teams from 2021 to&nbsp;present.
         </p>
       </div>
 
-      <!-- Compact RMIT Academic Foundation Block -->
+      <!-- Concise Academic Foundation Card (RMIT) -->
       <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
         <div class="md:col-span-3 space-y-1">
           <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt">Academic Foundation</span>
-          <p class="text-xs text-micro">Saigon South Campus</p>
+          <p class="text-xs text-micro">RMIT University Vietnam</p>
         </div>
         <div class="md:col-span-9 space-y-2">
           <h2 class="font-medium text-lg sm:text-xl text-ink">
-            Bachelor of Professional Communication, RMIT University&nbsp;Vietnam
+            Bachelor of Professional&nbsp;Communication
           </h2>
           <p class="text-[15px] leading-[1.68] text-body">
-            Built a practical grounding in communication theory, audience research, and Asian popular culture analysis. That academic lens shaped how I audit brand channels and translate cultural insights into clear social strategy and editorial&nbsp;copy.
+            Grounded in communication theory, audience research, and Asian popular culture analysis at RMIT Ho Chi Minh City, shaping how I audit partner channels and build clear editorial&nbsp;systems.
           </p>
         </div>
       </div>
 
-      <!-- Filter Pills + Order Toggle -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div id="exp-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter experience by type"></div>
+      <!-- Interactive Filter Pills + Chronological Order Toggle -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div id="exp-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter partnerships by type"></div>
 
-        <button
-          type="button"
-          id="exp-order-btn"
-          onclick="toggleExpOrder()"
-          class="self-start sm:self-auto px-4 py-2 rounded-lg text-xs font-medium tracking-[0.02em] subtle-btn bg-surface text-ink tabular"
-        >
-          Order: Newest First ↓
-        </button>
+          <button
+            type="button"
+            id="exp-order-btn"
+            onclick="toggleExpOrder()"
+            class="self-start sm:self-auto px-4 py-2 rounded-lg text-xs font-medium tracking-[0.02em] subtle-btn bg-surface text-ink tabular"
+          >
+            Order: Newest First ↓
+          </button>
+        </div>
+
+        <!-- 7 Visual Partner Experience Rows -->
+        <div id="exp-list" class="divide-y divide-hairline border-t border-b border-hairline"></div>
       </div>
 
-      <!-- 7 Visual Experience Rows -->
-      <div id="exp-list" class="divide-y divide-hairline border-t border-b border-hairline"></div>
+      <!-- Selected Partner Case Study Folders (5 Interactive 3-Tab Cobalt Folders) -->
+      <div class="pt-6 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-5">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">Partner Case Study Folders</span>
+            <h2 class="font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-ink">
+              Five folders built on real&nbsp;constraints.
+            </h2>
+          </div>
+          <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro tabular">05 Folders</span>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="work-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter partner case studies by category"></div>
+
+        <!-- 5 Interactive Stepped Cobalt Folder Cards -->
+        <div id="case-studies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
     </section>
 
     <!-- =================================================================== -->
     <!-- VIEW 4: SKILLS (#skills)                                            -->
     <!-- =================================================================== -->
     <section id="view-skills" class="page-view hidden space-y-16 sm:space-y-20">
-      <!-- Two-Tier Advant-Style Page Header -->
+      <!-- Editorial Hero Header -->
       <div class="pt-4 pb-12 border-b border-hairline max-w-4xl space-y-4">
         <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">03 / Skills</p>
-        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.06] tracking-[-0.035em] text-ink">
-          Skills &amp;&nbsp;Craft.
+        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-[-0.03em] text-ink">
+          Skills, Tools &amp;&nbsp;Craft.
         </h1>
-        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.32] tracking-[-0.02em] text-lead text-balance-editorial">
-          Core disciplines, everyday production tools, and real copy rewrites that cut away generic&nbsp;filler.
+        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.35] tracking-[-0.015em] text-lead text-balance-editorial">
+          Everyday strategy, publishing, and AI production tools paired with real copy&nbsp;rewrites.
         </p>
       </div>
 
-      <!-- 4 Core Capabilities in a Refined 2x2 Hairline Grid -->
+      <!-- Structured Capabilities & Tools Matrix (3 Clean Columns) -->
       <div class="space-y-6">
         <div class="flex items-end justify-between border-b border-hairline pb-4">
-          <h2 class="font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-ink">Core&nbsp;Capabilities</h2>
-          <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro tabular">04 Disciplines</span>
+          <h2 class="font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-ink">Capabilities &amp; Tools&nbsp;Matrix</h2>
+          <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro tabular">03 Stacks</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 border border-hairline rounded-2xl bg-surface overflow-hidden divide-y md:divide-y-0">
-          <div class="p-7 sm:p-8 md:border-b md:border-r border-hairline space-y-3">
-            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">01</span>
-            <h3 class="font-medium text-lg sm:text-xl text-ink">Social Content&nbsp;Strategy</h3>
-            <p class="text-[15px] leading-[1.68] text-body">
-              Build multi-channel content calendars, map content pillars to the customer journey, localize VI/EN copy, and optimize performance using regular analytics reviews across Meta Business Suite, TikTok Studio, and YouTube&nbsp;Studio.
-            </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 border border-hairline rounded-2xl bg-surface overflow-hidden divide-y md:divide-y-0 md:divide-x divide-hairline">
+          <div class="p-7 sm:p-8 space-y-4">
+            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">01 / Strategy &amp; Analytics</span>
+            <h3 class="font-medium text-lg text-ink">Channel Audits &amp;&nbsp;Growth</h3>
+            <ul class="space-y-2 text-[14.5px] text-body">
+              <li>Meta Business Suite</li>
+              <li>TikTok Studio &amp; YouTube Studio</li>
+              <li>On-page SEO &amp; Organic Discovery</li>
+              <li>Full Fanpage &amp; Channel Audits</li>
+            </ul>
           </div>
 
-          <div class="p-7 sm:p-8 md:border-b border-hairline space-y-3">
-            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">02</span>
-            <h3 class="font-medium text-lg sm:text-xl text-ink">Copywriting &amp; Brand&nbsp;Storytelling</h3>
-            <p class="text-[15px] leading-[1.68] text-body">
-              Write editorial captions, SEO blog posts, email newsletters in Mailchimp and WordPress, Reels and TikTok scripts, and UX microcopy in a natural, clutter-free&nbsp;voice.
-            </p>
+          <div class="p-7 sm:p-8 space-y-4">
+            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">02 / Writing &amp; Publishing</span>
+            <h3 class="font-medium text-lg text-ink">Editorial &amp; Bilingual&nbsp;Systems</h3>
+            <ul class="space-y-2 text-[14.5px] text-body">
+              <li>Editorial Copy &amp; Brand Voice</li>
+              <li>Mailchimp &amp; WordPress</li>
+              <li>Notion Production Systems</li>
+              <li>Bilingual VI / EN Localization</li>
+            </ul>
           </div>
 
-          <div class="p-7 sm:p-8 md:border-r border-hairline space-y-3">
-            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">03</span>
-            <h3 class="font-medium text-lg sm:text-xl text-ink">Paid Ad Creatives &amp; Channel&nbsp;Audits</h3>
-            <p class="text-[15px] leading-[1.68] text-body">
-              Produce creative decks for Meta and Google Ads, run full fanpage audits, and refresh brand positioning for B2B, fintech, and luxury hospitality&nbsp;audiences.
-            </p>
-          </div>
-
-          <div class="p-7 sm:p-8 space-y-3">
-            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">04</span>
-            <h3 class="font-medium text-lg sm:text-xl text-ink">AI-Assisted Visual &amp; Production&nbsp;Workflow</h3>
-            <p class="text-[15px] leading-[1.68] text-body">
-              Build consistent AI image and video prompting workflows when real footage is unavailable, and edit short-form videos, statics, and carousels using Canva, CapCut, Premiere Pro, and After&nbsp;Effects.
-            </p>
+          <div class="p-7 sm:p-8 space-y-4">
+            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">03 / AI &amp; Visual Production</span>
+            <h3 class="font-medium text-lg text-ink">AI Workflows &amp;&nbsp;Editing</h3>
+            <ul class="space-y-2 text-[14.5px] text-body">
+              <li>Gemini Scripting &amp; Workflow SOPs</li>
+              <li>AI Image &amp; Video Prompting</li>
+              <li>Canva &amp; CapCut</li>
+              <li>Premiere Pro &amp; After Effects</li>
+            </ul>
           </div>
         </div>
       </div>
 
-      <!-- Compact Tools & Platforms Strip -->
-      <div class="space-y-6">
-        <div class="flex items-end justify-between border-b border-hairline pb-4">
-          <h2 class="font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-ink">Tools &amp;&nbsp;Platforms</h2>
-          <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro tabular">04 Stacks</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-          <div class="py-6 sm:px-5 first:sm:pl-0">
-            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt">Analytics</span>
-            <p class="text-[14.5px] leading-[1.68] text-body mt-2">Meta Business Suite, TikTok Studio, YouTube&nbsp;Studio</p>
-          </div>
-          <div class="py-6 sm:px-5">
-            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt">Editorial &amp; Web</span>
-            <p class="text-[14.5px] leading-[1.68] text-body mt-2">WordPress, Mailchimp, Notion, Google&nbsp;Docs</p>
-          </div>
-          <div class="py-6 sm:px-5">
-            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt">Production</span>
-            <p class="text-[14.5px] leading-[1.68] text-body mt-2">Canva, CapCut, Premiere Pro, After&nbsp;Effects</p>
-          </div>
-          <div class="py-6 sm:px-5 last:sm:pr-0">
-            <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt">AI Systems</span>
-            <p class="text-[14.5px] leading-[1.68] text-body mt-2">Gemini, AI Visual &amp; Video&nbsp;Prompting</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Copywriting Spotlight -->
+      <!-- Interactive Copywriting Spotlight -->
       <div class="space-y-8">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
           <div class="space-y-1">
@@ -804,45 +907,31 @@
     <!-- VIEW 5: ACHIEVEMENTS (#achievements)                                -->
     <!-- =================================================================== -->
     <section id="view-achievements" class="page-view hidden space-y-16">
-      <!-- Two-Tier Advant-Style Page Header -->
+      <!-- Editorial Hero Header -->
       <div class="pt-4 pb-12 border-b border-hairline max-w-4xl space-y-4">
         <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">04 / Achievements</p>
-        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.06] tracking-[-0.035em] text-ink">
+        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-[-0.03em] text-ink">
           Achievements &amp;&nbsp;Credentials.
         </h1>
-        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.32] tracking-[-0.02em] text-lead text-balance-editorial">
-          Measurable account outcomes, AI marketing workshops, and formal communication&nbsp;training.
+        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.35] tracking-[-0.015em] text-lead text-balance-editorial">
+          Measurable partner outcomes, AI marketing hackathons, and formal communication&nbsp;training.
         </p>
       </div>
 
-      <!-- Highlight Metrics Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-        <div class="py-7 sm:px-6 first:sm:pl-0">
-          <div class="font-semibold text-3xl tracking-[-0.03em] text-cobalt tabular">+150%</div>
-          <p class="text-[14px] text-body mt-1.5">Organic reach growth and 10K+ reactions posts at Bino Chem Tieng&nbsp;Anh</p>
-        </div>
-        <div class="py-7 sm:px-6">
-          <div class="font-semibold text-3xl tracking-[-0.03em] text-ink tabular">30</div>
-          <p class="text-[14px] text-body mt-1.5">Season 3 podcast episodes produced via AI-assisted&nbsp;SOP</p>
-        </div>
-        <div class="py-7 sm:px-6">
-          <div class="font-semibold text-3xl tracking-[-0.03em] text-ink tabular">7+</div>
-          <p class="text-[14px] text-body mt-1.5">Brand accounts managed across luxury hospitality, fintech, B2B, and&nbsp;education</p>
-        </div>
-        <div class="py-7 sm:px-6 last:sm:pr-0">
-          <div class="font-semibold text-3xl tracking-[-0.03em] text-ink tabular">IELTS 7.5</div>
-          <p class="text-[14px] text-body mt-1.5">Bilingual English and Vietnamese&nbsp;proficiency</p>
-        </div>
-      </div>
-
-      <!-- Verified Certifications & Training Rows -->
+      <!-- Verified Credentials & Milestones List -->
       <div class="space-y-6">
         <div class="flex items-end justify-between border-b border-hairline pb-4">
-          <h2 class="font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-ink">Certifications &amp;&nbsp;Training</h2>
-          <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro tabular">05 Entries</span>
+          <h2 class="font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-ink">Verified Credentials &amp;&nbsp;Milestones</h2>
+          <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro tabular">06 Entries</span>
         </div>
 
         <div class="divide-y divide-hairline border-b border-hairline">
+          <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+            <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">Growth Metric</div>
+            <div class="md:col-span-4 font-medium text-base text-ink">+150% Reach &amp; 10K+ Reactions&nbsp;Posts</div>
+            <div class="md:col-span-6 text-[15px] text-body">Partnering with Bino Chém Tiếng Anh on English-learning and lifestyle content across Facebook, TikTok, and Bino&nbsp;Academy.</div>
+          </div>
+
           <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
             <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">Alumnus</div>
             <div class="md:col-span-4 font-medium text-base text-ink">RMIT University&nbsp;Vietnam</div>
@@ -852,13 +941,13 @@
           <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
             <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">Apr &amp; May 2026</div>
             <div class="md:col-span-4 font-medium text-base text-ink">Alibaba Cloud AI Hackathon &amp; Fullstack AI Marketing&nbsp;Workshop</div>
-            <div class="md:col-span-6 text-[15px] text-body">Applied AI workflows to marketing and creative production, hosted by Run By&nbsp;Linh.</div>
+            <div class="md:col-span-6 text-[15px] text-body">Applied AI workflows to marketing and creative production (Run By&nbsp;Linh).</div>
           </div>
 
           <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
             <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">2025</div>
             <div class="md:col-span-4 font-medium text-base text-ink">Deep Writing Mastery&nbsp;K01</div>
-            <div class="md:col-span-6 text-[15px] text-body">Completed intensive editorial and persuasive writing program at Vu Tru&nbsp;Creator.</div>
+            <div class="md:col-span-6 text-[15px] text-body">Completed intensive editorial writing program at Vũ Trụ&nbsp;Creator.</div>
           </div>
 
           <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
@@ -870,44 +959,44 @@
           <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
             <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">Certified</div>
             <div class="md:col-span-4 font-medium text-base text-ink">IELTS 7.5 &amp; TESOL&nbsp;Certificate</div>
-            <div class="md:col-span-6 text-[15px] text-body">Language and English teaching qualification from Australian International&nbsp;TESOL.</div>
+            <div class="md:col-span-6 text-[15px] text-body">Bilingual English proficiency and teaching certification from Australian International&nbsp;TESOL.</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#contributions)                       -->
+    <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social)                              -->
     <!-- =================================================================== -->
-    <section id="view-contributions" class="page-view hidden space-y-14">
-      <!-- Two-Tier Advant-Style Page Header -->
+    <section id="view-social" class="page-view hidden space-y-14">
+      <!-- Editorial Hero Header -->
       <div class="pt-4 pb-12 border-b border-hairline max-w-4xl space-y-4">
         <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">05 / Social Contributions</p>
-        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.06] tracking-[-0.035em] text-ink">
-          Social&nbsp;Contributions.
+        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-[-0.03em] text-ink">
+          Community &amp;&nbsp;Mentorship.
         </h1>
-        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.32] tracking-[-0.02em] text-lead text-balance-editorial">
+        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.35] tracking-[-0.015em] text-lead text-balance-editorial">
           Peer training, learner communities, and making AI literacy practical for students and&nbsp;educators.
         </p>
       </div>
 
-      <!-- 3 Clean Subtle Folder Cards -->
+      <!-- 3 Clean Stepped Cobalt Folder Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
         <article class="folder-card flex flex-col">
           <div class="flex items-end pl-3">
             <div class="bg-cobalt text-white text-[10px] font-medium uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-t-lg tabular">
-              01 · 2026
+              01 | 2026
             </div>
           </div>
           <div class="folder-surface flex-1 bg-surface border border-hairline rounded-b-2xl rounded-tr-2xl p-7 flex flex-col justify-between space-y-6">
             <div class="space-y-3">
               <h2 class="font-medium text-xl text-ink leading-snug">Google Student Ambassador &amp;&nbsp;Trainer</h2>
               <p class="text-[15px] leading-[1.68] text-body">
-                Represented RMIT University Vietnam in Ho Chi Minh City, coordinating campus events and leading peer training sessions under the Google Student Ambassador Vietnam&nbsp;Program.
+                Represented RMIT Ho Chi Minh City in event coordination and peer training under the Google Student Ambassador Vietnam&nbsp;Program.
               </p>
             </div>
             <div class="pt-4 border-t border-hairline text-xs text-micro">
-              RMIT University Vietnam · GSA Program
+              RMIT Ho Chi Minh City | GSA Program
             </div>
           </div>
         </article>
@@ -915,18 +1004,18 @@
         <article class="folder-card flex flex-col">
           <div class="flex items-end pl-3">
             <div class="bg-cobalt text-white text-[10px] font-medium uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-t-lg tabular">
-              02 · 2023 - 2026
+              02 | 2023 - 2024
             </div>
           </div>
           <div class="folder-surface flex-1 bg-surface border border-hairline rounded-b-2xl rounded-tr-2xl p-7 flex flex-col justify-between space-y-6">
             <div class="space-y-3">
-              <h2 class="font-medium text-xl text-ink leading-snug">Educator &amp; Learner&nbsp;Communities</h2>
+              <h2 class="font-medium text-xl text-ink leading-snug">English Learning Community&nbsp;Support</h2>
               <p class="text-[15px] leading-[1.68] text-body">
-                Supported English learners directly on Discord at Bino Academy and ran community education initiatives including TESOL in Action, Educator's Edge, and Experience Day at&nbsp;Educap.
+                Guided learners on Bino Academy Discord, moderated community discussions, and created accessible daily English-learning&nbsp;touchpoints.
               </p>
             </div>
             <div class="pt-4 border-t border-hairline text-xs text-micro">
-              Bino Academy &amp; Educap | AIT TESOL
+              Bino Academy Discord Community
             </div>
           </div>
         </article>
@@ -934,18 +1023,18 @@
         <article class="folder-card flex flex-col">
           <div class="flex items-end pl-3">
             <div class="bg-cobalt text-white text-[10px] font-medium uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-t-lg tabular">
-              03 · 2026 - Present
+              03 | 2026 - Present
             </div>
           </div>
           <div class="folder-surface flex-1 bg-surface border border-hairline rounded-b-2xl rounded-tr-2xl p-7 flex flex-col justify-between space-y-6">
             <div class="space-y-3">
               <h2 class="font-medium text-xl text-ink leading-snug">Higher Education AI&nbsp;Literacy</h2>
               <p class="text-[15px] leading-[1.68] text-body">
-                Partnered with Adjunct Intelligence (connected with GAILE and RMIT) to distill complex AI and higher education discussions into accessible short-form media for students and&nbsp;educators.
+                Partnered with Adjunct Intelligence to translate complex AI-in-education discussions into digestible short-form clips for educators and&nbsp;students.
               </p>
             </div>
             <div class="pt-4 border-t border-hairline text-xs text-micro">
-              Adjunct Intelligence · GAILE &amp; RMIT
+              Adjunct Intelligence | AI in Higher Ed
             </div>
           </div>
         </article>
@@ -956,18 +1045,18 @@
     <!-- VIEW 7: CONTACT (#contact)                                          -->
     <!-- =================================================================== -->
     <section id="view-contact" class="page-view hidden space-y-14">
-      <!-- Two-Tier Advant-Style Page Header -->
+      <!-- Editorial Hero Header -->
       <div class="pt-4 pb-12 border-b border-hairline max-w-4xl space-y-4">
         <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">06 / Contact</p>
-        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.06] tracking-[-0.035em] text-ink">
-          Contact.
+        <h1 class="font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-[-0.03em] text-ink">
+          Let's partner on content that&nbsp;works.
         </h1>
-        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.32] tracking-[-0.02em] text-lead text-balance-editorial">
-          Open for senior content roles and select freelance projects in social strategy, copywriting, and AI-assisted&nbsp;production.
+        <p class="text-xl sm:text-2xl lg:text-[26px] font-normal leading-[1.35] tracking-[-0.015em] text-lead text-balance-editorial">
+          Open for senior content roles and select freelance partnerships in social strategy, copywriting, and AI-assisted&nbsp;production.
         </p>
       </div>
 
-      <!-- Clean Architectural 2x2 Hairline Grid -->
+      <!-- Direct Action Cards (2x2 Hairline Grid) -->
       <div class="grid grid-cols-1 md:grid-cols-2 border border-hairline rounded-2xl bg-surface overflow-hidden divide-y md:divide-y-0">
         <!-- Work Email -->
         <div class="p-7 sm:p-9 md:border-b md:border-r border-hairline flex flex-col justify-between gap-7">
@@ -979,9 +1068,9 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <!-- REPLACE: Update your.email@example.com with your real work email -->
+            <!-- REPLACE: Update YOUR_EMAIL with your real work email -->
             <a
-              href="mailto:your.email@example.com"
+              href="mailto:YOUR_EMAIL"
               class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.03em] px-5 py-2.5 rounded-lg primary-btn"
             >
               Send Email <span class="arrow-shift">→</span>
@@ -1033,7 +1122,7 @@
               Download Latest CV (PDF) ↗
             </p>
             <p class="text-[14.5px] text-body mt-2">
-              ATS-friendly summary of roles, metrics, and&nbsp;credentials.
+              ATS-friendly summary of partnerships, metrics, and&nbsp;credentials.
             </p>
           </div>
           <span class="text-xs font-medium text-ink inline-flex items-center gap-1.5">
@@ -1046,7 +1135,7 @@
           <div>
             <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-micro">Location &amp; Timezone</span>
             <p class="font-medium text-xl sm:text-2xl text-ink mt-2">Ho Chi Minh City,&nbsp;Vietnam</p>
-            <p class="text-[14.5px] text-body mt-1">Indochina Time (GMT+7)</p>
+            <p class="text-[14.5px] text-body mt-1">Indochina Time (ICT / GMT+7)</p>
           </div>
           <div class="pt-4 border-t border-hairline flex items-center justify-between text-xs text-micro">
             <span>Local Time</span>
@@ -1065,7 +1154,7 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-micro">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 tabular">
         <span class="font-medium text-ink">© 2026 Dat Nguyen (Darwin)</span>
-        <span>·</span>
+        <span>|</span>
         <span>Ho Chi Minh City (GMT+7)</span>
       </div>
 
@@ -1073,7 +1162,7 @@
         type="button"
         id="footer-next-btn"
         onclick="goToNextView()"
-        class="inline-flex items-center gap-2 bg-surface text-ink text-xs font-medium tracking-[0.02em] px-4 py-2 rounded-lg subtle-btn hover:bg-ink hover:text-white"
+        class="inline-flex items-center gap-2 bg-surface text-ink text-xs font-medium tracking-[0.02em] px-4 py-2 rounded-lg subtle-btn hover:bg-cobalt hover:text-white hover:border-cobalt"
       >
         Next: About <span class="arrow-shift">→</span>
       </button>
@@ -1081,7 +1170,7 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE 3-TAB CASE STUDY FOLDER MODAL                             -->
+  <!-- INTERACTIVE 3-TAB PARTNER CASE STUDY FOLDER MODAL                     -->
   <!-- ===================================================================== -->
   <div
     id="case-modal"
@@ -1107,7 +1196,7 @@
           role="tab"
           id="modal-tab-1"
           onclick="selectModalTab(1)"
-          class="px-3.5 sm:px-4 py-2 rounded-t-xl text-[11px] font-medium tracking-[0.04em] border border-b-0 border-cobalt bg-cobaltHover text-white/95 hover:text-white cursor-pointer"
+          class="px-3.5 sm:px-4 py-2 rounded-t-xl text-[11px] font-medium tracking-[0.04em] border border-b-0 border-cobalt bg-cobaltBright text-white/95 hover:text-white cursor-pointer"
         >
           02 Copy &amp; Approach
         </button>
@@ -1171,7 +1260,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- EXPERIENCE VISUAL LIGHTBOX MODAL                                      -->
+  <!-- PARTNER VISUAL LIGHTBOX MODAL                                         -->
   <!-- ===================================================================== -->
   <div
     id="lightbox-modal"
@@ -1184,7 +1273,7 @@
       <!-- Stepped Tab -->
       <div class="flex items-end pl-3">
         <div id="lightbox-tab" class="bg-cobalt text-white text-[11px] font-medium uppercase tracking-[0.08em] px-4 py-1.5 rounded-t-xl tabular">
-          VISUAL PREVIEW
+          PARTNER VISUAL
         </div>
       </div>
 
@@ -1210,14 +1299,17 @@
             <img
               id="lightbox-img"
               src=""
+              data-base=""
+              data-try-index="0"
+              data-fallback-id="lightbox-fallback"
               alt=""
               class="w-full h-full object-cover"
-              onerror="handleLightboxImgError()"
+              onerror="tryNextImageSource(this)"
             />
             <div id="lightbox-fallback" class="hidden absolute inset-0 bg-ink text-white p-8 flex-col justify-between">
               <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-white/45 tabular">
-                <span id="lightbox-fb-company">EXPERIENCE VISUAL</span>
-                <span>16 : 10 SHOWCASE</span>
+                <span id="lightbox-fb-company">PARTNER SHOWCASE</span>
+                <span>16 : 10</span>
               </div>
               <div class="text-center space-y-2 my-auto">
                 <p id="lightbox-fb-path" class="text-sm font-medium text-white/90"></p>
@@ -1226,7 +1318,7 @@
                 </p>
               </div>
               <div class="text-[11px] uppercase tracking-[0.08em] text-white/45 text-right tabular">
-                DAT NGUYEN · DARWIN
+                DAT NGUYEN | DARWIN
               </div>
             </div>
           </div>
@@ -1241,7 +1333,7 @@
             rel="noopener noreferrer"
             class="hidden inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.02em] px-4 py-2 rounded-lg primary-btn"
           >
-            Visit Brand <span>↗</span>
+            Visit Partner <span>↗</span>
           </a>
         </div>
       </div>
@@ -1253,16 +1345,74 @@
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // 1. CLIENT-SIDE HASH ROUTER (7 VIEWS)
+    // 1. SMART RESILIENT IMAGE LOADER (AUTO-CYCLES PATHS & EXTENSIONS)
     // =========================================================================
-    const ROUTES = ['home', 'about', 'experiences', 'skills', 'achievements', 'contributions', 'contact'];
+    function getImageCandidates(base) {
+      const list = [
+        `images/${base}.jpg`,
+        `images/${base}.png`,
+        `images/${base}.jpeg`,
+        `images/${base}.webp`,
+        `images/${base}.JPG`,
+        `images/${base}.PNG`,
+        `Images/${base}.jpg`,
+        `Images/${base}.png`,
+        `${base}.jpg`,
+        `${base}.png`,
+        `${base}.jpeg`,
+        `${base}.webp`,
+        `${base}.JPG`,
+        `${base}.PNG`,
+      ];
+
+      if (base === 'portrait') {
+        list.push(
+          'images/avatar.jpg',
+          'images/avatar.png',
+          'avatar.jpg',
+          'avatar.png'
+        );
+      }
+
+      return list;
+    }
+
+    function tryNextImageSource(imgEl) {
+      const base = imgEl.dataset.base;
+      if (!base) return;
+
+      const candidates = getImageCandidates(base);
+      const currentIndex = parseInt(imgEl.dataset.tryIndex || '0', 10);
+      const nextIndex = currentIndex + 1;
+
+      if (nextIndex < candidates.length) {
+        imgEl.dataset.tryIndex = String(nextIndex);
+        imgEl.src = candidates[nextIndex];
+      } else {
+        // All candidates exhausted: show clean editorial fallback
+        imgEl.classList.add('hidden');
+        const fallbackId = imgEl.dataset.fallbackId;
+        if (fallbackId) {
+          const fb = document.getElementById(fallbackId);
+          if (fb) {
+            fb.classList.remove('hidden');
+            fb.classList.add('flex');
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 2. CLIENT-SIDE HASH ROUTER (7 VIEWS)
+    // =========================================================================
+    const ROUTES = ['home', 'about', 'experience', 'skills', 'achievements', 'social', 'contact'];
     const ROUTE_LABELS = {
       home: 'Home',
       about: 'About',
-      experiences: 'Professional Experiences',
+      experience: 'Professional Experiences',
       skills: 'Skills',
       achievements: 'Achievements',
-      contributions: 'Social Contributions',
+      social: 'Social Contributions',
       contact: 'Contact',
     };
 
@@ -1328,7 +1478,7 @@
     });
 
     // =========================================================================
-    // 2. MOBILE MENU TOGGLE
+    // 3. MOBILE MENU TOGGLE
     // =========================================================================
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileNav = document.getElementById('mobile-nav');
@@ -1345,136 +1495,178 @@
     }
 
     // =========================================================================
-    // 3. IMAGE FALLBACK HANDLERS
+    // 4. HOME VIEW: PARTNER LOGO MARQUEE STRIP (13 REAL PARTNERS)
     // =========================================================================
-    function handlePortraitError(imgEl) {
-      imgEl.classList.add('hidden');
-      const fallback = document.getElementById('portrait-fallback');
-      if (fallback) {
-        fallback.classList.remove('hidden');
-        fallback.classList.add('flex');
-      }
+    const marqueePartners = [
+      { name: 'ADVANT LABS', sub: '', style: 'font-bold text-[19px] tracking-[-0.03em]' },
+      { name: 'SONG SAA', sub: 'PRIVATE ISLAND', style: 'font-medium text-[15px] tracking-[0.22em]' },
+      { name: 'INTERCONTINENTAL', sub: 'ISHIGAKI RESORT', style: 'font-semibold text-[13.5px] tracking-[0.16em]' },
+      { name: 'SIX SENSES', sub: 'SHAHARUT', style: 'font-normal text-[16px] tracking-[0.2em]' },
+      { name: "COTTAR'S", sub: 'SAFARIS', style: 'font-semibold text-[16px] tracking-[0.14em]' },
+      { name: 'OXYFI', sub: '', style: 'font-bold text-[18px] tracking-[0.12em]' },
+      { name: 'TDSTAMP', sub: 'VIETNAM', style: 'font-semibold text-[15px] tracking-[0.18em]' },
+      { name: 'EDUCAP', sub: 'AIT TESOL', style: 'font-bold text-[16px] tracking-[0.1em]' },
+      { name: 'ADJUNCT INTELLIGENCE', sub: '', style: 'font-medium text-[14px] tracking-[0.14em]' },
+      { name: 'BROOKLYN KỂ CHUYỆN', sub: '', style: 'font-semibold text-[14.5px] tracking-[0.06em]' },
+      { name: 'BINO CHÉM TIẾNG ANH', sub: '', style: 'font-bold text-[14.5px] tracking-[0.04em]' },
+      { name: 'NINA GROUP', sub: '', style: 'font-medium text-[15.5px] tracking-[0.2em]' },
+      { name: 'E-FUTURE', sub: '', style: 'font-semibold text-[16px] tracking-[0.12em]' },
+    ];
+
+    function renderPartnerMarquee() {
+      const track = document.getElementById('partner-marquee-track');
+      if (!track) return;
+
+      const buildGroup = () =>
+        marqueePartners
+          .map(
+            (p) => `
+          <button
+            type="button"
+            onclick="navigateTo('experience')"
+            class="partner-logo-btn mx-8 sm:mx-11 flex flex-col items-center justify-center text-center shrink-0"
+            title="View partnership with ${p.name}"
+          >
+            <span class="${p.style} leading-none whitespace-nowrap">${p.name}</span>
+            ${
+              p.sub
+                ? `<span class="text-[9px] font-medium tracking-[0.24em] uppercase mt-1.5 opacity-75 whitespace-nowrap">${p.sub}</span>`
+                : ''
+            }
+          </button>
+        `
+          )
+          .join('');
+
+      // Duplicate track once for seamless infinite -50% loop
+      track.innerHTML = `<div class="flex items-center">${buildGroup()}</div><div class="flex items-center" aria-hidden="true">${buildGroup()}</div>`;
     }
 
-    function handleExpImageError(imgEl, fallbackId) {
-      imgEl.classList.add('hidden');
-      const fb = document.getElementById(fallbackId);
-      if (fb) {
-        fb.classList.remove('hidden');
-        fb.classList.add('flex');
-      }
-    }
-
     // =========================================================================
-    // 4. PROFESSIONAL EXPERIENCES: 7 ROLES, FILTERS & LIGHTBOX
+    // 5. PROFESSIONAL EXPERIENCES: 7 PARTNER ENGAGEMENTS & LIGHTBOX
     // =========================================================================
     const experiences = [
       {
         id: 'advant',
         period: 'Jun 2026 - Present',
-        role: 'Social Media & Communication Associate',
-        company: 'Advant Labs',
-        location: 'Ho Chi Minh City (On-site, full-time)',
-        type: 'Full-time',
+        partner: 'Advant Labs',
+        scope: 'Social Media & Communication Associate',
+        location: 'Ho Chi Minh City',
+        type: 'Full-time Partnerships',
+        typeLabel: 'Full-time Partnership',
         current: true,
-        url: 'https://www.advant.ai/',
-        image: 'images/exp-advant.jpg',
+        url: 'https://advant.ai',
+        imageBase: 'exp-advant',
         tag: 'HOSPITALITY & AGENCY',
-        summary: "Built monthly social calendars, content hooks, and event-driven campaigns for luxury resort clients (<strong>InterContinental Ishigaki, Six Senses Shaharut, Cottar's Safaris, Song Saa Private Island</strong>). Managed SEO blogs, copywriting, and Mailchimp/WordPress newsletters, and led client performance reviews.",
+        summary:
+          "Partnered with Advant Labs and luxury hospitality partners including <strong>InterContinental Ishigaki, Six Senses Shaharut, Cottar's Safaris, and Song Saa Private Island</strong> on monthly social calendars, hooks, event campaigns, SEO blogs, Mailchimp/WordPress newsletters, and performance reviews.",
       },
       {
         id: 'adjunct',
         period: 'Mar 2026 - Present',
-        role: 'Freelance Social Media Manager & Editor',
-        company: 'Adjunct Intelligence Podcast',
+        partner: 'Adjunct Intelligence Podcast',
+        scope: 'Social Media Manager & Audio/Video Editor',
         location: 'Remote',
-        type: 'Freelance / Part-time',
+        type: 'Freelance & Part-time',
+        typeLabel: 'Freelance Partnership',
         current: true,
-        url: 'https://adjunctintelligence.com/',
-        image: 'images/exp-adjunct.jpg',
+        url: 'https://adjunctintelligence.com',
+        imageBase: 'exp-adjunct',
         tag: 'AI MEDIA & PODCAST',
-        summary: 'Managed end-to-end audio and video post-production per SOP and coordinated Season 3 (30 episodes) via Notion. <strong>Used AI (Gemini)</strong> to script short clips, draft hooks and captions, and generate visual prompts illustrating AI filmmaking and creative workflow topics.',
+        summary:
+          'Partnered with Adjunct Intelligence on end-to-end post-production per SOP and Season 3 (30 episodes) via Notion. <strong>Integrated Gemini</strong> to script short clips, hooks, captions, and AI visual B-roll prompts.',
       },
       {
         id: 'educap',
         period: 'Mar 2025 - Mar 2026',
-        role: 'Marketing Executive',
-        company: 'EDUCAP | AIT TESOL',
-        location: 'Ho Chi Minh City (On-site, full-time)',
-        type: 'Full-time',
+        partner: 'EDUCAP | AIT TESOL',
+        scope: 'Marketing Executive',
+        location: 'Ho Chi Minh City',
+        type: 'Full-time Partnerships',
+        typeLabel: 'Full-time Partnership',
         current: false,
         url: 'https://www.facebook.com/AustralianTESOLVN',
-        image: 'images/exp-educap.jpg',
+        imageBase: 'exp-educap',
         tag: 'EDUCATION MARKETING',
-        summary: 'Built multi-channel content strategies across website, social, email, PR, video, and landing pages grounded in market, competitor, and audience research. Produced TESOL content with on-page SEO and analytics tracking to improve search visibility.',
+        summary:
+          'Partnered with EDUCAP on multi-channel content strategies (website, social, email, PR, video, landing pages), five-pillar messaging, on-page SEO, and recurring TESOL campaigns.',
       },
       {
         id: 'brooklyn',
         period: 'Jun 2024 - Jul 2025',
-        role: 'Social Media Manager',
-        company: 'Brooklyn Ke Chuyen',
-        location: 'Hanoi (Hybrid, full-time)',
-        type: 'Full-time',
+        partner: 'Brooklyn Kể Chuyện',
+        scope: 'Social Media Manager',
+        location: 'Hanoi, Hybrid',
+        type: 'Full-time Partnerships',
+        typeLabel: 'Full-time Partnership',
         current: false,
         url: 'https://www.facebook.com/brooklynkechuyen',
-        image: 'images/exp-brooklyn.jpg',
+        imageBase: 'exp-brooklyn',
         tag: 'SHORT-FORM VIDEO',
-        summary: 'Managed educational and lifestyle content across Facebook, TikTok, and YouTube via Meta Business Suite, TikTok Studio, and YouTube Studio. Edited Reels, TikToks, and YouTube Shorts using CapCut, Canva, and Premiere Pro.',
+        summary:
+          'Partnered across Facebook, TikTok, and YouTube (Meta Business Suite, TikTok Studio, YouTube Studio) and edited Reels, TikToks, and Shorts in CapCut, Canva, and Premiere Pro.',
       },
       {
         id: 'nina',
         period: 'Nov 2024 - Feb 2025',
-        role: 'Content Marketing Intern',
-        company: 'NINA Group',
+        partner: 'NINA Group',
+        scope: 'Content Marketing Intern',
         location: 'Ho Chi Minh City',
-        type: 'Internship',
+        type: 'Early Partnerships',
+        typeLabel: 'Early Partnership',
         current: false,
         url: '',
-        image: 'images/exp-nina.jpg',
+        imageBase: 'exp-nina',
         tag: 'STUDIO & PRODUCTION',
-        summary: 'Managed Facebook content for Nina Studio & Venue and supported on-set production and behind-the-scenes photography with Vietnamese artists.',
+        summary:
+          'Partnered on Facebook content for Nina Studio & Venue and supported on-set production and BTS photography with Vietnamese artists.',
       },
       {
         id: 'bino',
         period: 'Sep 2023 - Jun 2024',
-        role: 'Content Moderator / Social Media',
-        company: 'Bino Chem Tieng Anh',
-        location: 'Hanoi (Remote, part-time)',
-        type: 'Freelance / Part-time',
+        partner: 'Bino Chém Tiếng Anh',
+        scope: 'Content Moderator & Social Media',
+        location: 'Hanoi, Remote',
+        type: 'Freelance & Part-time',
+        typeLabel: 'Part-time Partnership',
         current: false,
         url: 'https://www.facebook.com/binochemtienganh',
-        image: 'images/exp-bino.jpg',
-        tag: '+150% REACH · 10K+ REACTIONS',
-        summary: 'Planned and produced English-learning and lifestyle content for Facebook, TikTok, and Bino Academy, contributing to a <strong>150% reach increase</strong> with multiple posts exceeding <strong>10K reactions</strong>. Created AI-assisted advertorial copy for General English courses and supported learners on Discord.',
+        imageBase: 'exp-bino',
+        tag: '+150% REACH | 10K+ REACTIONS',
+        summary:
+          'Partnered on English-learning and lifestyle content for Facebook, TikTok, and Bino Academy, contributing to a <strong>150% reach increase</strong> and multiple posts exceeding <strong>10K reactions</strong>, plus AI-assisted advertorial copy and Discord community support.',
       },
       {
         id: 'efuture',
         period: 'Jul 2021 - Feb 2022',
-        role: 'Marketing Intern',
-        company: 'E-Future',
+        partner: 'E-Future',
+        scope: 'Marketing Intern',
         location: 'Remote / On-site',
-        type: 'Internship',
+        type: 'Early Partnerships',
+        typeLabel: 'Early Partnership',
         current: false,
         url: 'https://www.facebook.com/Efuture.vn',
-        image: 'images/exp-efuture.jpg',
+        imageBase: 'exp-efuture',
         tag: 'CROSS-BORDER E-COMMERCE',
-        summary: 'Conducted cross-border e-commerce market research and supported product copy and visual preparation for Amazon and website listings.',
+        summary:
+          'Partnered on cross-border e-commerce market research and product copy/visual preparation for Amazon and website listings.',
       },
     ];
 
-    const expTypes = ['All', 'Full-time', 'Freelance / Part-time', 'Internship'];
+    const expTypes = ['All', 'Full-time Partnerships', 'Freelance & Part-time', 'Early Partnerships'];
     let activeExpFilter = 'All';
     let expNewestFirst = true;
 
     function renderExpFilters() {
       const container = document.getElementById('exp-filters');
-      container.innerHTML = expTypes.map((type) => {
-        const label = type === 'All' ? `All (${experiences.length})` : type;
-        const isActive = activeExpFilter === type;
-        const styleClass = isActive
-          ? 'bg-ink text-white border-ink'
-          : 'bg-surface text-body hover:text-ink';
-        return `
+      container.innerHTML = expTypes
+        .map((type) => {
+          const label = type === 'All' ? `All (${experiences.length})` : type;
+          const isActive = activeExpFilter === type;
+          const styleClass = isActive
+            ? 'bg-ink text-white border-ink'
+            : 'bg-surface text-body hover:text-ink';
+          return `
           <button
             type="button"
             onclick="setExpFilter('${type}')"
@@ -1483,7 +1675,8 @@
             ${label}
           </button>
         `;
-      }).join('');
+        })
+        .join('');
     }
 
     function setExpFilter(type) {
@@ -1497,7 +1690,7 @@
       const btn = document.getElementById('exp-order-btn');
       btn.textContent = expNewestFirst
         ? 'Order: Newest First ↓'
-        : 'Order: Chronological (2021 - Present) ↑';
+        : 'Order: 2021 to Present ↑';
       renderExperiences();
     }
 
@@ -1508,32 +1701,37 @@
         items = [...items].reverse();
       }
 
-      list.innerHTML = items.map((item) => {
-        const fallbackId = `exp-fb-${item.id}`;
-        const brandBtn = item.url
-          ? `<a
+      list.innerHTML = items
+        .map((item) => {
+          const fallbackId = `exp-fb-${item.id}`;
+          const brandBtn = item.url
+            ? `<a
               href="${item.url}"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 bg-surface text-ink text-xs font-medium tracking-[0.02em] px-4 py-2 rounded-lg subtle-btn hover:bg-ink hover:text-white"
             >
-              Visit Brand <span>↗</span>
+              Visit Partner <span>↗</span>
             </a>`
-          : '';
+            : '';
 
-        return `
+          return `
           <article class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <!-- Left: Role Metadata & Summary -->
+            <!-- Left: Partner Metadata & Summary -->
             <div class="lg:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center gap-2.5 text-xs">
                 <span class="font-medium tabular ${item.current ? 'text-cobalt' : 'text-micro'}">${item.period}</span>
                 <span class="text-hairline">|</span>
-                <span class="text-micro">${item.type}</span>
+                <span class="text-micro">${item.typeLabel}</span>
+                <span class="text-hairline">|</span>
+                <span class="text-micro">${item.location}</span>
               </div>
 
               <div>
-                <h2 class="font-medium text-xl sm:text-2xl tracking-[-0.02em] text-ink leading-snug">${item.role}</h2>
-                <p class="text-sm font-medium text-cobalt mt-1">${item.company} <span class="text-micro font-normal">· ${item.location}</span></p>
+                <h2 class="font-medium text-xl sm:text-2xl tracking-[-0.02em] text-ink leading-snug">
+                  Partner: ${item.partner}
+                </h2>
+                <p class="text-sm font-medium text-cobalt mt-1">Scope: ${item.scope}</p>
               </div>
 
               <p class="text-[15px] leading-[1.68] text-body">
@@ -1552,7 +1750,7 @@
               </div>
             </div>
 
-            <!-- Right: Clean 16:10 Stepped Cobalt Folder Visual Frame -->
+            <!-- Right: Clean 16:10 Stepped Cobalt Folder Visual Showcase -->
             <div class="lg:col-span-5">
               <div class="folder-stack group">
                 <div class="flex items-end pl-3 relative z-10">
@@ -1566,25 +1764,29 @@
                     type="button"
                     onclick="openLightbox('${item.id}')"
                     class="relative z-10 block w-full text-left bg-surface border border-hairline group-hover:border-ink transition-colors duration-300 rounded-b-xl rounded-tr-xl p-2 cursor-pointer"
-                    aria-label="Expand visual showcase for ${item.company}"
+                    aria-label="Expand visual showcase for ${item.partner}"
                   >
                     <div class="aspect-[16/10] bg-ink rounded-lg overflow-hidden relative">
                       <img
-                        src="${item.image}"
-                        alt="${item.company} | ${item.role} visual showcase"
+                        id="exp-img-${item.id}"
+                        src="images/${item.imageBase}.jpg"
+                        data-base="${item.imageBase}"
+                        data-try-index="0"
+                        data-fallback-id="${fallbackId}"
+                        alt="${item.partner} | ${item.scope} visual showcase"
                         class="w-full h-full object-cover showcase-img"
-                        onerror="handleExpImageError(this, '${fallbackId}')"
+                        onerror="tryNextImageSource(this)"
                       />
                       <div id="${fallbackId}" class="hidden absolute inset-0 bg-ink text-white p-5 flex-col justify-between">
                         <div class="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.08em] text-white/45 tabular">
-                          <span>${item.company}</span>
+                          <span>${item.partner}</span>
                           <span>16 : 10</span>
                         </div>
                         <div class="text-center space-y-1 my-auto">
-                          <p class="text-xs font-medium text-white/90">${item.image}</p>
-                          <p class="text-[11px] text-white/50">Click to preview · Drop image in /images</p>
+                          <p class="text-xs font-medium text-white/90">images/${item.imageBase}.jpg or .png</p>
+                          <p class="text-[11px] text-white/50">Click to preview | Upload to /images</p>
                         </div>
-                        <div class="text-[10px] font-medium uppercase tracking-[0.08em] text-cobaltHover text-right">
+                        <div class="text-[10px] font-medium uppercase tracking-[0.08em] text-cobaltBright text-right">
                           EXPAND ↗
                         </div>
                       </div>
@@ -1595,7 +1797,8 @@
             </div>
           </article>
         `;
-      }).join('');
+        })
+        .join('');
     }
 
     function openLightbox(expId) {
@@ -1603,19 +1806,29 @@
       if (!item) return;
 
       document.getElementById('lightbox-tab').textContent = item.tag;
-      document.getElementById('lightbox-title').textContent = `${item.company} | ${item.role}`;
-      document.getElementById('lightbox-subtitle').textContent = item.location;
-      document.getElementById('lightbox-period').textContent = `${item.period} · ${item.type}`;
-      document.getElementById('lightbox-fb-company').textContent = item.company.toUpperCase();
-      document.getElementById('lightbox-fb-path').textContent = item.image;
+      document.getElementById('lightbox-title').textContent = `Partner: ${item.partner}`;
+      document.getElementById('lightbox-subtitle').textContent = `Scope: ${item.scope} | ${item.location}`;
+      document.getElementById('lightbox-period').textContent = `${item.period} | ${item.typeLabel}`;
+      document.getElementById('lightbox-fb-company').textContent = item.partner.toUpperCase();
+      document.getElementById('lightbox-fb-path').textContent = `images/${item.imageBase}.jpg or .png`;
 
       const img = document.getElementById('lightbox-img');
       const fb = document.getElementById('lightbox-fallback');
       img.classList.remove('hidden');
       fb.classList.add('hidden');
       fb.classList.remove('flex');
-      img.src = item.image;
-      img.alt = `${item.company} visual showcase`;
+
+      // Reuse already-resolved src from the card if it loaded successfully
+      const cardImg = document.getElementById(`exp-img-${item.id}`);
+      img.dataset.base = item.imageBase;
+      if (cardImg && !cardImg.classList.contains('hidden') && cardImg.complete && cardImg.naturalWidth > 0) {
+        img.dataset.tryIndex = cardImg.dataset.tryIndex || '0';
+        img.src = cardImg.src;
+      } else {
+        img.dataset.tryIndex = '0';
+        img.src = `images/${item.imageBase}.jpg`;
+      }
+      img.alt = `${item.partner} visual showcase`;
 
       const link = document.getElementById('lightbox-brand-link');
       if (item.url) {
@@ -1633,14 +1846,6 @@
       document.body.style.overflow = 'hidden';
     }
 
-    function handleLightboxImgError() {
-      const img = document.getElementById('lightbox-img');
-      const fb = document.getElementById('lightbox-fallback');
-      img.classList.add('hidden');
-      fb.classList.remove('hidden');
-      fb.classList.add('flex');
-    }
-
     function closeLightbox() {
       const modal = document.getElementById('lightbox-modal');
       modal.classList.add('hidden');
@@ -1653,47 +1858,47 @@
     });
 
     // =========================================================================
-    // 5. ABOUT VIEW: SELECTED CASE STUDIES (5 FOLDERS + 3-TAB MODAL)
+    // 6. PARTNER CASE STUDY FOLDERS (5 INTERACTIVE 3-TAB FOLDERS)
     // =========================================================================
     const caseStudies = [
       {
         num: '01',
-        title: 'Luxury Hospitality Portfolio (Advant Labs)',
+        title: 'Luxury Hospitality Partners (via Advant Labs)',
         category: 'Hospitality',
         period: 'Jun 2026 - Present',
         role: 'Social Media & Communication Associate',
         brands: "Song Saa Private Island, InterContinental Ishigaki Resort, Six Senses Shaharut, Cottar's Safaris",
-        summary: 'Restrained, emotionally resonant editorial copy and seasonal campaigns for international luxury resorts.',
+        summary: 'Restrained, emotionally resonant editorial copy and seasonal campaigns for international luxury hospitality partners.',
         tabs: [
           {
             heading: '01 / Context & Problem',
-            body: 'Luxury resorts require restrained, emotionally resonant copy without cliches, while adhering to strict brand guidelines across multiple international markets.',
+            body: 'Luxury hospitality partners require restrained, emotionally resonant copy without cliches, while adhering to strict brand guidelines across multiple international markets.',
           },
           {
-            heading: '02 / Copy & Creative Approach',
+            heading: '02 / Copy & Approach',
             body: 'Paired seasonal, event-driven campaigns with crisp editorial writing that highlights concrete guest experiences (architecture, nature, local culture) instead of generic promotional adjectives.',
           },
           {
             heading: '03 / Deliverables & Results',
-            body: 'Monthly social calendars, campaign hooks, SEO blog posts, email newsletters in Mailchimp and WordPress, and regular client performance reviews translating data into next-cycle optimizations.',
+            body: 'Monthly social calendars, campaign hooks, SEO blog posts, email newsletters in Mailchimp and WordPress, and regular partner performance reviews translating data into next-cycle optimizations.',
           },
         ],
       },
       {
         num: '02',
-        title: 'OxyFi',
+        title: 'OxyFi (Fintech Rebrand & UX/UI Partnership)',
         category: 'Fintech',
         period: '2026',
         role: 'Brand Positioning & UX/UI Contributor',
         brands: '',
-        summary: 'Minimalist bamboo visual direction, modernized palette, and hero USP restructuring for Vietnamese fintech.',
+        summary: 'Minimalist bamboo visual direction, modernized palette, and hero USP restructuring for a Vietnamese fintech partner.',
         tabs: [
           {
             heading: '01 / Context & Problem',
-            body: 'The existing website and visual identity lacked the trust signals needed for a Vietnamese fintech brand, and the legacy color palette risked visual confusion with major transport and finance competitors.',
+            body: 'The existing website and visual identity lacked the trust signals needed for a Vietnamese fintech partner, and the legacy color palette risked visual confusion with major transport and finance competitors.',
           },
           {
-            heading: '02 / Copy & Creative Approach',
+            heading: '02 / Copy & Approach',
             body: 'Proposed a minimalist bamboo visual direction symbolizing resilience and steady growth, modernized the color palette, and restructured core USPs for immediate clarity in the hero slider.',
           },
           {
@@ -1704,7 +1909,7 @@
       },
       {
         num: '03',
-        title: 'TDStamp Vietnam',
+        title: 'TDStamp Vietnam (B2B Bilingual Content Partnership)',
         category: 'B2B',
         period: '2026 - 2027',
         role: 'Social Strategy & Bilingual Copywriter',
@@ -1713,10 +1918,10 @@
         tabs: [
           {
             heading: '01 / Context & Problem',
-            body: 'The brand did not have a library of real product or lifestyle footage, while AI video generation carried tight quota limits and required time-consuming iterations.',
+            body: 'Our B2B partner did not have a library of real product or lifestyle footage, while AI video generation carried tight quota limits and required time-consuming iterations.',
           },
           {
-            heading: '02 / Copy & Creative Approach',
+            heading: '02 / Copy & Approach',
             body: 'Recommended shifting production to bilingual (Vietnamese/English) Static and Carousel posts on Facebook and repurposing them directly for TikTok Photo Mode, protecting visual quality and publishing consistency.',
           },
           {
@@ -1727,19 +1932,19 @@
       },
       {
         num: '04',
-        title: 'Educap | AIT TESOL Vietnam',
+        title: 'Educap | AIT TESOL Vietnam (Education Brand Narrative Partnership)',
         category: 'Education',
         period: 'Mar 2025 - Mar 2026',
         role: 'Marketing Executive',
         brands: '',
-        summary: 'Five-pillar brand narrative, on-page SEO, and recurring TESOL campaigns across Hanoi and HCMC.',
+        summary: 'Five-pillar brand narrative, on-page SEO, and recurring TESOL campaigns across Hanoi and Ho Chi Minh City.',
         tabs: [
           {
             heading: '01 / Context & Problem',
-            body: 'Needed a cohesive brand narrative for flagship TESOL certification programs across Hanoi and Ho Chi Minh City, targeting young professionals and career changers.',
+            body: 'Our education partner needed a cohesive brand narrative for flagship TESOL certification programs across Hanoi and Ho Chi Minh City, targeting young professionals and career changers.',
           },
           {
-            heading: '02 / Copy & Creative Approach',
+            heading: '02 / Copy & Approach',
             body: 'Structured all messaging around five core pillars (Method, Outcome, Program, Credential, Community) and applied on-page SEO to strengthen organic discovery.',
           },
           {
@@ -1750,10 +1955,10 @@
       },
       {
         num: '05',
-        title: 'Adjunct Intelligence Podcast',
+        title: 'Adjunct Intelligence Podcast (AI & Media Production Partnership)',
         category: 'AI & Media',
         period: 'Mar 2026 - Present',
-        role: 'Freelance Social Media Manager & Audio/Video Editor',
+        role: 'Social Media Manager & Audio/Video Editor',
         brands: '',
         summary: 'Gemini-integrated post-production workflow converting 30 Season 3 podcast episodes into social clips.',
         tabs: [
@@ -1762,8 +1967,8 @@
             body: 'A 30-episode Season 3 podcast focused on AI in higher education needed long-form technical discussions converted into accessible, visually engaging social clips.',
           },
           {
-            heading: '02 / Copy & Creative Approach',
-            body: 'Integrated Gemini directly into production to extract highlights, draft short-clip scripts, write on-screen hooks and captions, and generate visual prompts for AI-illustrated B-roll. Topics focused on AI filmmaking efficiency, shifting creative workflows, and the domain expertise needed to direct AI outputs.',
+            heading: '02 / Copy & Approach',
+            body: 'Integrated Gemini directly into our partner workflow to extract highlights, draft short-clip scripts, write on-screen hooks and captions, and generate visual prompts for AI-illustrated B-roll.',
           },
           {
             heading: '03 / Deliverables & Results',
@@ -1779,13 +1984,14 @@
 
     function renderWorkFilters() {
       const container = document.getElementById('work-filters');
-      container.innerHTML = workCategories.map((cat) => {
-        const label = cat === 'All' ? `All (${caseStudies.length})` : cat;
-        const isActive = activeWorkFilter === cat;
-        const styleClass = isActive
-          ? 'bg-ink text-white border-ink'
-          : 'bg-surface text-body hover:text-ink';
-        return `
+      container.innerHTML = workCategories
+        .map((cat) => {
+          const label = cat === 'All' ? `All (${caseStudies.length})` : cat;
+          const isActive = activeWorkFilter === cat;
+          const styleClass = isActive
+            ? 'bg-ink text-white border-ink'
+            : 'bg-surface text-body hover:text-ink';
+          return `
           <button
             type="button"
             onclick="setWorkFilter('${cat}')"
@@ -1794,7 +2000,8 @@
             ${label}
           </button>
         `;
-      }).join('');
+        })
+        .join('');
     }
 
     function setWorkFilter(cat) {
@@ -1809,11 +2016,13 @@
         .map((item, idx) => ({ ...item, originalIndex: idx }))
         .filter((item) => activeWorkFilter === 'All' || item.category === activeWorkFilter);
 
-      grid.innerHTML = filtered.map((study) => `
+      grid.innerHTML = filtered
+        .map(
+          (study) => `
         <article class="folder-card flex flex-col">
           <div class="flex items-end pl-3">
             <div class="bg-cobalt text-white text-[10px] font-medium uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-t-lg tabular">
-              ${study.num} · ${study.category}
+              ${study.num} | ${study.category}
             </div>
           </div>
 
@@ -1840,7 +2049,9 @@
             </div>
           </div>
         </article>
-      `).join('');
+      `
+        )
+        .join('');
     }
 
     function openCaseModal(index) {
@@ -1854,14 +2065,14 @@
 
     function populateModal() {
       const study = caseStudies[activeStudyIndex];
-      document.getElementById('modal-meta').textContent = `${study.num} · ${study.category} · ${study.period}`;
+      document.getElementById('modal-meta').textContent = `${study.num} | ${study.category} | ${study.period}`;
       document.getElementById('modal-title').textContent = study.title;
-      document.getElementById('modal-role').textContent = `Role: ${study.role}`;
+      document.getElementById('modal-role').textContent = `Scope: ${study.role}`;
       document.getElementById('modal-counter').textContent = `${activeStudyIndex + 1} / ${caseStudies.length}`;
 
       const brandsEl = document.getElementById('modal-brands');
       if (study.brands) {
-        brandsEl.textContent = `Brands: ${study.brands}`;
+        brandsEl.textContent = `Partners: ${study.brands}`;
         brandsEl.classList.remove('hidden');
       } else {
         brandsEl.classList.add('hidden');
@@ -1876,12 +2087,13 @@
       document.getElementById('modal-tab-heading').textContent = tab.heading;
       document.getElementById('modal-tab-body').textContent = tab.body;
 
-      const inactiveColors = ['bg-ink border-ink', 'bg-cobaltHover border-cobaltHover', 'bg-cobalt border-cobalt'];
+      const inactiveColors = ['bg-ink border-ink', 'bg-cobaltBright border-cobaltBright', 'bg-cobalt border-cobalt'];
       for (let i = 0; i < 3; i++) {
         const btn = document.getElementById('modal-tab-' + i);
         if (i === tabIdx) {
           btn.setAttribute('aria-selected', 'true');
-          btn.className = 'px-3.5 sm:px-4 py-2 rounded-t-xl text-[11px] font-medium tracking-[0.04em] border border-b-0 border-hairline bg-surface text-cobalt -mb-[1px] z-30 cursor-pointer';
+          btn.className =
+            'px-3.5 sm:px-4 py-2 rounded-t-xl text-[11px] font-medium tracking-[0.04em] border border-b-0 border-hairline bg-surface text-cobalt -mb-[1px] z-30 cursor-pointer';
         } else {
           btn.setAttribute('aria-selected', 'false');
           btn.className = `px-3.5 sm:px-4 py-2 rounded-t-xl text-[11px] font-medium tracking-[0.04em] border border-b-0 ${inactiveColors[i]} text-white/90 hover:text-white cursor-pointer`;
@@ -1913,21 +2125,25 @@
     });
 
     // =========================================================================
-    // 6. SKILLS VIEW: COPYWRITING SPOTLIGHT
+    // 7. SKILLS VIEW: COPYWRITING SPOTLIGHT (PARTNER FRAMING)
     // =========================================================================
     const copySamples = [
       {
         num: 'Sample 01',
         title: 'Service Positioning / Social Strategy',
-        before: '"In today\'s fast-paced digital landscape, brands need to seamlessly leverage data-driven storytelling to unlock engagement and elevate their online presence."',
-        after: '"We cut a client\'s posting schedule from five times a week to two, kept only the angles tied to real buyer questions, and let the data decide what stayed."',
-        why: 'Removes hollow buzzwords and leads directly with a concrete decision and outcome.',
+        before:
+          '"In today\'s fast-paced digital landscape, brands need to seamlessly leverage data-driven storytelling to unlock engagement and elevate their online presence."',
+        after:
+          '"We cut a partner\'s posting schedule from five times a week to two, kept only the angles tied to real buyer questions, and let the data decide what stayed."',
+        why: 'Removes hollow buzzwords and leads directly with a concrete partnership decision and outcome.',
       },
       {
         num: 'Sample 02',
         title: 'Content Format Proposal (TDStamp)',
-        before: '"Leveraging cutting-edge AI video tools can be a game-changer, though challenges remain in balancing time, quota, and creative excellence."',
-        after: '"Since TDStamp doesn\'t have real product footage yet, pushing AI video wastes quota and misses our visual bar. Let\'s run Static and Carousel posts on Facebook and repurpose them for TikTok Photo Mode until a real shoot is ready."',
+        before:
+          '"Leveraging cutting-edge AI video tools can be a game-changer, though challenges remain in balancing time, quota, and creative excellence."',
+        after:
+          '"Since TDStamp doesn\'t have real product footage yet, pushing AI video wastes quota and misses our visual bar. Let\'s run Static and Carousel posts on Facebook and repurpose them for TikTok Photo Mode until a real shoot is ready."',
         why: 'Names the real constraint upfront, states a practical alternative, and makes the decision easy to approve.',
       },
     ];
@@ -1959,9 +2175,10 @@
     function renderCopySamples() {
       const container = document.getElementById('copy-samples-container');
 
-      container.innerHTML = copySamples.map((sample, idx) => {
-        if (copyDisplayMode === 'split') {
-          return `
+      container.innerHTML = copySamples
+        .map((sample, idx) => {
+          if (copyDisplayMode === 'split') {
+            return `
             <article class="bg-surface border border-hairline rounded-2xl overflow-hidden">
               <div class="px-6 sm:px-8 py-4 border-b border-hairline flex items-center justify-between gap-4 bg-paper">
                 <span class="text-[11px] font-medium uppercase tracking-[0.08em] text-cobalt tabular">${sample.num}</span>
@@ -1985,10 +2202,10 @@
               </div>
             </article>
           `;
-        } else {
-          const state = copyToggleStates[idx];
-          const isAfter = state === 'after';
-          return `
+          } else {
+            const state = copyToggleStates[idx];
+            const isAfter = state === 'after';
+            return `
             <article class="bg-surface border border-hairline rounded-2xl overflow-hidden">
               <div class="px-6 sm:px-8 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-3 bg-paper">
                 <div>
@@ -2028,12 +2245,13 @@
               </div>
             </article>
           `;
-        }
-      }).join('');
+          }
+        })
+        .join('');
     }
 
     // =========================================================================
-    // 7. CONTACT: COPY EMAIL & LIVE HCMC CLOCK
+    // 8. CONTACT: COPY EMAIL & LIVE HCMC CLOCK
     // =========================================================================
     function copyWorkEmail(btnId = 'copy-email-btn') {
       const emailEl = document.getElementById('work-email-text');
@@ -2087,7 +2305,7 @@
     }
 
     // =========================================================================
-    // 8. SCROLL-TRIGGERED REVEAL (INTERSECTION OBSERVER)
+    // 9. SCROLL-TRIGGERED REVEAL (INTERSECTION OBSERVER)
     // =========================================================================
     let revealObserver = null;
 
@@ -2109,7 +2327,7 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
 
       items.forEach((el) => {
@@ -2119,9 +2337,10 @@
     }
 
     // =========================================================================
-    // 9. INITIALIZE APPLICATION
+    // 10. INITIALIZE APPLICATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      renderPartnerMarquee();
       renderExpFilters();
       renderExperiences();
       renderWorkFilters();
