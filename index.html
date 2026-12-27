@@ -416,64 +416,28 @@
     <!-- VIEW 1: HOME (#home)                                                -->
     <!-- =================================================================== -->
     <section id="view-home" class="page-view hidden space-y-16 sm:space-y-20">
-      <!-- Asymmetric Hero Grid: Dominant Portrait Right, Highlighted Manifesto Left -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Column -->
-        <div class="lg:col-span-6 space-y-6 order-2 lg:order-1">
-          <!-- Eyebrow with Pulsing Cobalt Dot -->
-          <div class="stagger-1 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.09em] text-cobalt tabular">
-            <span class="w-2 h-2 rounded-full bg-cobalt status-dot shrink-0" aria-hidden="true"></span>
-            <span>SOCIAL MEDIA · COPYWRITING · AI-LED VISUALS · HCMC (GMT+7)</span>
-          </div>
-
-          <!-- Bold Animated H1 -->
-          <h1 class="stagger-2 font-bold text-4xl sm:text-5xl xl:text-[52px] leading-[1.06] tracking-[-0.035em] text-ink">
-            AI in content &amp; marketing isn't about making more noise—it's leverage for sharper work.
-          </h1>
-
-          <!-- Highlighted Client-Attracting Manifesto Block -->
-          <div class="stagger-3 bg-white border-[1.5px] border-ink border-l-[5px] border-l-cobalt rounded-2xl p-5 sm:p-6 shadow-[3px_3px_0_#111111]">
-            <p class="text-base sm:text-[17px] leading-relaxed text-ink/95">
-              “I believe applying AI to content creation—and marketing as a whole—is the smartest way to turn clear strategy into
-              <span class="cobalt-underline font-semibold text-ink">consistent, high-converting storytelling without losing human taste.</span>
-              If you see it the same way—hi, I'm <span class="font-semibold text-cobalt">Darwin</span>. Great to connect.”
+      <!-- Minimalist 2-Element Hero: ONLY Quote Left + Dominant Portrait Folder Right -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center py-2 sm:py-6">
+        <!-- Left Column: Sole Typographic Focal Point (Quote Only) -->
+        <div class="md:col-span-6 order-2 md:order-1">
+          <blockquote class="stagger-1 space-y-6 max-w-xl">
+            <p class="font-medium text-2xl sm:text-3xl lg:text-[34px] leading-[1.28] tracking-[-0.025em] text-ink">
+              “I believe applying AI to content creation—and Marketing as a whole—isn’t about replacing the human voice, but
+              <span class="cobalt-underline font-semibold text-ink">turning sharp strategy into consistent, high-performing execution at scale.</span>”
             </p>
-          </div>
-
-          <!-- Clean Scannable Service Tags -->
-          <div class="stagger-3 flex flex-wrap items-center gap-2 pt-1">
-            <span class="px-3 py-1 rounded-full bg-white border border-hairline text-xs font-medium text-ink">Social Strategy</span>
-            <span class="px-3 py-1 rounded-full bg-white border border-hairline text-xs font-medium text-ink">Brand Copywriting</span>
-            <span class="px-3 py-1 rounded-full bg-white border border-hairline text-xs font-medium text-ink">Paid Ad Creatives</span>
-            <span class="px-3 py-1 rounded-full bg-white border border-hairline text-xs font-medium text-ink">AI Visual Workflows</span>
-          </div>
-
-          <!-- Tactile CTA Buttons -->
-          <div class="stagger-4 pt-2 flex flex-wrap items-center gap-3.5">
-            <button
-              type="button"
-              onclick="navigateTo('experiences')"
-              class="inline-flex items-center gap-2 bg-cobalt text-white text-xs font-semibold uppercase tracking-[0.06em] px-6 py-3.5 rounded-lg tactile-btn btn-sheen hover:bg-cobaltBright"
-            >
-              Explore Experiences <span class="arrow-shift">→</span>
-            </button>
-            <button
-              type="button"
-              onclick="navigateTo('contact')"
-              class="inline-flex items-center gap-2 bg-white text-ink text-xs font-semibold uppercase tracking-[0.06em] px-6 py-3.5 rounded-lg tactile-btn hover:bg-paper"
-            >
-              Let's Connect
-            </button>
-          </div>
+            <p class="stagger-2 text-lg sm:text-xl lg:text-[22px] leading-relaxed text-muted">
+              If you think so too—hello, <span class="font-semibold text-cobalt">I’m Darwin</span>. Good to meet you.
+            </p>
+          </blockquote>
         </div>
 
         <!-- Right Column: Dominant Editorial Folder Portrait Frame -->
-        <div class="lg:col-span-6 order-1 lg:order-2">
-          <div class="w-full max-w-[480px] mx-auto lg:ml-auto lg:mr-0">
+        <div class="md:col-span-6 order-1 md:order-2">
+          <div class="w-full max-w-[460px] mx-auto md:ml-auto md:mr-0">
             <!-- Stepped Cobalt Folder Tab -->
             <div class="flex items-end pl-3.5 relative z-10">
               <div class="bg-cobalt text-white text-[11px] font-semibold uppercase tracking-[0.09em] px-4 py-1.5 rounded-t-xl border-[1.5px] border-b-0 border-ink tabular">
-                DAT NGUYEN · DARWIN · HCMC
+                Dat Nguyen · Darwin
               </div>
             </div>
 
@@ -485,8 +449,8 @@
                   <!-- REPLACE: Upload your B&W portrait to images/portrait.jpg in your GitHub repo -->
                   <img
                     src="images/portrait.jpg"
-                    alt="Dat Nguyen (Darwin) — High-contrast black and white portrait"
-                    class="w-full h-full object-cover grayscale contrast-110 showcase-img"
+                    alt="Dat Nguyen (Darwin) portrait"
+                    class="w-full h-full object-cover grayscale contrast-110 transition-transform duration-500 group-hover:scale-[1.03]"
                     onerror="handlePortraitError(this)"
                   />
                   <!-- Graceful Dark Editorial Fallback -->
