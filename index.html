@@ -31,8 +31,8 @@
             body: '#484D57',
             hairline: '#E2E5EC',
             cobalt: '#256EFF',
-            cobaltBright: '#4D94FF',
-            cobaltIce: '#93C5FD',
+            cobaltBright: '#60A5FA',
+            cobaltIce: '#BFDBFE',
           },
           fontFamily: {
             sans: ['"PP Neue Montreal"', '"Neue Montreal"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
@@ -55,26 +55,26 @@
       --hairline: #E2E5EC;
       --hairline-strong: rgba(17, 17, 17, 0.34);
       --cobalt: #256EFF;
-      --cobalt-bright: #4D94FF;
-      --cobalt-ice: #93C5FD;
+      --cobalt-bright: #60A5FA;
+      --cobalt-ice: #BFDBFE;
       --panel-gap: 16px;
       --panel-radius: 4px;
       --page-inset: 20px;
       --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Multi-layered radial + linear Hero Blue gradients */
+      /* Lighter, brighter Hero Blue multi-layered gradient */
       --grad-hero-blue:
-        radial-gradient(108% 82% at 22% 8%, rgba(77, 148, 255, 0.62) 0%, rgba(77, 148, 255, 0) 56%),
-        radial-gradient(96% 84% at 88% 96%, #070C17 0%, rgba(7, 12, 23, 0) 64%),
-        linear-gradient(168deg, #256EFF 0%, #153B9A 46%, #0B1222 100%);
+        radial-gradient(96% 78% at 18% 10%, rgba(147, 197, 253, 0.52) 0%, rgba(147, 197, 253, 0) 56%),
+        radial-gradient(88% 76% at 86% 92%, #1D4ED8 0%, rgba(29, 78, 216, 0) 64%),
+        linear-gradient(156deg, #4F8BFF 0%, #2F74FF 44%, #1E4EC7 100%);
 
       --grad-deep-blue:
-        radial-gradient(65% 115% at 78% 45%, rgba(77, 148, 255, 0.28) 0%, rgba(77, 148, 255, 0) 68%),
-        linear-gradient(112deg, #0C1018 0%, #111B33 38%, #183782 76%, #256EFF 100%);
+        radial-gradient(65% 115% at 78% 45%, rgba(96, 165, 250, 0.34) 0%, rgba(96, 165, 250, 0) 68%),
+        linear-gradient(112deg, #101A33 0%, #17306B 44%, #256EFF 100%);
 
       --grad-mist-blue:
-        radial-gradient(82% 62% at 84% 88%, rgba(37, 110, 255, 0.14) 0%, rgba(37, 110, 255, 0) 62%),
-        linear-gradient(180deg, #F8F8F6 0%, #EFF4FD 62%, #E1ECFE 100%);
+        radial-gradient(82% 62% at 84% 88%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0) 62%),
+        linear-gradient(180deg, #F8F8F6 0%, #EFF5FF 62%, #DFECFF 100%);
     }
 
     @media (max-width: 1023px) {
@@ -203,7 +203,7 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      opacity: 0.16;
+      opacity: 0.14;
       mix-blend-mode: soft-light;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       background-size: 160px 160px;
@@ -228,21 +228,31 @@
     }
 
     /* ======================================================================= */
-    /* FROSTED DARK STICKY HEADER                                              */
+    /* FIXED HEADER: TRANSPARENT OVER FULL-BLEED HERO, FROSTED ON SCROLL       */
     /* ======================================================================= */
     .site-header {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 40;
       background: rgba(12, 15, 20, 0.88);
       border-bottom: 1px solid rgba(255, 255, 255, 0.11);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.28s var(--ease-settle), border-color 0.28s var(--ease-settle), backdrop-filter 0.28s var(--ease-settle);
+    }
+
+    .site-header.is-hero-top {
+      background: transparent;
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
 
     .nav-link {
       position: relative;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.82);
       transition: color 0.18s var(--ease-settle);
       padding: 6px 0;
     }
@@ -258,10 +268,14 @@
       right: 0;
       bottom: 0;
       height: 2px;
-      background-color: var(--cobalt-bright);
+      background-color: #FFFFFF;
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.22s var(--ease-settle);
+    }
+
+    .site-header:not(.is-hero-top) .nav-link::after {
+      background-color: var(--cobalt-bright);
     }
 
     .nav-link:hover::after,
@@ -272,6 +286,74 @@
     .nav-link.is-active {
       color: #FFFFFF;
       font-weight: 500;
+    }
+
+    /* ======================================================================= */
+    /* CONTINUOUS FLOATING ANIMATIONS (ENTRANCE + PERMANENT GENTLE FLOAT)      */
+    /* ======================================================================= */
+    @keyframes heroEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .hero-enter {
+      opacity: 0;
+      animation: heroEntrance 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 0ms) forwards;
+    }
+
+    @keyframes floatPortrait {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes floatDarwin {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes floatNameFlank {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .float-portrait {
+      animation: floatPortrait 5.8s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .float-darwin {
+      animation: floatDarwin 7.2s ease-in-out 0.5s infinite;
+      will-change: transform;
+    }
+
+    .float-name-left {
+      animation: floatNameFlank 6.4s ease-in-out 0.25s infinite;
+      will-change: transform;
+    }
+
+    .float-name-right {
+      animation: floatNameFlank 6.4s ease-in-out 1.05s infinite;
+      will-change: transform;
     }
 
     /* ======================================================================= */
@@ -304,15 +386,15 @@
       border-radius: 2px;
       background: #FFFFFF;
       color: var(--ink);
-      box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px rgba(17, 17, 17, 0.26);
+      box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px rgba(17, 17, 17, 0.24);
       transition: background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle), box-shadow 0.18s var(--ease-settle), transform 0.14s var(--ease-settle);
       cursor: pointer;
     }
 
     .btn-arch-light:hover {
-      background: var(--cobalt);
+      background: var(--ink);
       color: #FFFFFF;
-      box-shadow: inset 0 0 0 3px var(--cobalt), inset 0 0 0 4px rgba(255, 255, 255, 0.38);
+      box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(255, 255, 255, 0.34);
       transform: translateY(-1px);
     }
 
@@ -322,15 +404,15 @@
       justify-content: center;
       gap: 0.55rem;
       border-radius: 2px;
-      background: rgba(11, 18, 34, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.52);
+      background: rgba(15, 36, 92, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.62);
       color: #FFFFFF;
       transition: background-color 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle), transform 0.14s var(--ease-settle);
       cursor: pointer;
     }
 
     .btn-hero-outline:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       border-color: #FFFFFF;
       transform: translateY(-1px);
     }
@@ -353,8 +435,8 @@
       gap: 6px;
       padding: 5px 11px;
       border-radius: 2px;
-      background: rgba(11, 18, 34, 0.34);
-      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(15, 36, 92, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.48);
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 500;
@@ -388,17 +470,17 @@
       top: 0;
       bottom: 0;
       width: 3px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.22);
       transform-origin: left center;
       transition: background-color 0.2s var(--ease-settle), transform 0.2s var(--ease-settle);
     }
 
     .ledger-key-item:hover::before {
-      background: rgba(147, 197, 253, 0.65);
+      background: rgba(191, 219, 254, 0.72);
     }
 
     .ledger-key-item.is-active::before {
-      background: var(--cobalt-bright);
+      background: var(--cobalt-ice);
       transform: scaleX(2);
     }
 
@@ -522,12 +604,18 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blur-fade {
+      .blur-fade,
+      .hero-enter {
         opacity: 1;
         filter: none;
         transform: none;
         transition: none;
+        animation: none;
       }
+      .float-portrait,
+      .float-darwin,
+      .float-name-left,
+      .float-name-right,
       .carousel-slide-enter {
         animation: none;
       }
@@ -569,9 +657,9 @@
 <body class="bg-ground text-ink min-h-screen flex flex-col selection:bg-cobalt selection:text-white">
 
   <!-- ===================================================================== -->
-  <!-- TOP STICKY FROSTED ARCHITECTURAL HEADER                               -->
+  <!-- FIXED ARCHITECTURAL HEADER (TRANSPARENT OVER HERO, FROSTED ON SCROLL) -->
   <!-- ===================================================================== -->
-  <header class="site-header">
+  <header id="site-header" class="site-header is-hero-top">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center shrink-0">
         <a
@@ -596,7 +684,7 @@
           href="#contact"
           data-route="contact"
           onclick="navigateTo('contact'); return false;"
-          class="hidden sm:inline-flex items-center h-9 px-4 rounded-[2px] bg-white text-ink text-[11.5px] font-semibold uppercase tracking-[0.08em] hover:bg-cobalt hover:text-white transition-colors"
+          class="hidden sm:inline-flex items-center h-9 px-4 rounded-[2px] bg-white text-ink text-[11.5px] font-semibold uppercase tracking-[0.08em] hover:bg-ink hover:text-white transition-colors"
         >
           Let's Talk
         </a>
@@ -604,7 +692,7 @@
         <button
           id="mobile-menu-btn"
           type="button"
-          class="lg:hidden w-10 h-10 rounded-[2px] border border-white/35 text-white flex flex-col items-center justify-center gap-1.5 hover:bg-white/10 transition-colors cursor-pointer"
+          class="lg:hidden w-10 h-10 rounded-[2px] border border-white/45 text-white flex flex-col items-center justify-center gap-1.5 hover:bg-white/15 transition-colors cursor-pointer"
           aria-expanded="false"
           aria-controls="mobile-nav"
           aria-label="Toggle navigation menu"
@@ -616,8 +704,8 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav" class="hidden lg:hidden bg-[#111622] border-t border-white/15">
-      <nav class="max-w-[1440px] mx-auto px-5 py-5 flex flex-col gap-1 text-xs uppercase tracking-[0.08em] text-white/75" aria-label="Mobile Navigation">
+    <div id="mobile-nav" class="hidden lg:hidden bg-[#101828]/95 backdrop-blur-md border-t border-white/15">
+      <nav class="max-w-[1440px] mx-auto px-5 py-5 flex flex-col gap-1 text-xs uppercase tracking-[0.08em] text-white/80" aria-label="Mobile Navigation">
         <a href="#home" data-mobile-route="home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-white/10 hover:text-white">Home</a>
         <a href="#about" data-mobile-route="about" onclick="navigateTo('about'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-white/10 hover:text-white">About</a>
         <a href="#experience" data-mobile-route="experience" onclick="navigateTo('experience'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-white/10 hover:text-white">Professional Experiences</a>
@@ -647,25 +735,29 @@
     <!-- =================================================================== -->
     <section id="view-home" class="page-view hidden">
 
-      <!-- FULL-BLEED EDGE-TO-EDGE HERO BLUE SCREEN (100% VIEWPORT SCALE) -->
-      <div class="w-full min-h-[calc(100dvh-64px)] surface-hero-blue has-grain flex flex-col justify-between overflow-hidden">
-        <!-- Main Hero Content Container -->
-        <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex flex-col justify-evenly py-6 sm:py-8 gap-6 sm:gap-8">
+      <!-- FULL-SCREEN HERO BLUE GRADIENT (SPILLS BEHIND TOP NAV TO Y=0) -->
+      <div class="w-full min-h-[100dvh] pt-16 surface-hero-blue has-grain flex flex-col justify-between overflow-hidden">
 
-          <!-- Centerpiece: Giant DAR / WIN Display Typography + Clean 4:5 Portrait -->
+        <!-- Main Centered Hero Stage -->
+        <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex flex-col justify-center gap-7 sm:gap-9 py-6 sm:py-8">
+
+          <!-- Layered Visual Centerpiece: DARWIN Behind + Floating Portrait + DAT / NGUYEN Flanking Lower Sides -->
           <div class="w-full relative flex items-center justify-center py-2 sm:py-4">
+
+            <!-- Back Layer: Unified DARWIN spanning behind the portrait (permanent gentle float) -->
             <div
               aria-hidden="true"
-              class="w-full flex items-center justify-between select-none pointer-events-none font-semibold tracking-[-0.04em] leading-none text-[16vw] sm:text-[12.5vw] lg:text-[9.5vw] text-white/95"
+              class="hero-enter absolute inset-0 z-10 flex items-center justify-center select-none pointer-events-none"
+              style="--enter-delay: 40ms;"
             >
-              <span>DAR</span>
-              <span class="text-cobaltIce font-normal">/</span>
-              <span>WIN</span>
+              <div class="float-darwin font-semibold uppercase tracking-[0.04em] sm:tracking-[0.07em] leading-none text-[18vw] sm:text-[15vw] lg:text-[13vw] xl:text-[185px] text-white/90 whitespace-nowrap drop-shadow-[0_10px_30px_rgba(12,35,96,0.22)]">
+                DARWIN
+              </div>
             </div>
 
-            <!-- Centered 4:5 Avatar Portrait -->
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-auto">
-              <div class="w-[140px] sm:w-[175px] lg:w-[205px] xl:w-[225px] aspect-[4/5] rounded-[2px] bg-[#0B1222] overflow-hidden shadow-2xl shadow-black/30">
+            <!-- Middle Layer: Floating Centered 4:5 Avatar Portrait -->
+            <div class="hero-enter relative z-20" style="--enter-delay: 140ms;">
+              <div class="float-portrait w-[152px] sm:w-[192px] lg:w-[218px] xl:w-[238px] aspect-[4/5] rounded-[3px] bg-[#163682] overflow-hidden shadow-[0_28px_64px_-12px_rgba(9,24,68,0.52)] ring-1 ring-white/25">
                 <img
                   src="images/portrait.jpg"
                   data-base="portrait"
@@ -675,54 +767,70 @@
                   class="w-full h-full object-cover object-top block"
                   onerror="tryNextImageSource(this, 'portrait')"
                 />
-                <div id="hero-portrait-fallback" class="hidden w-full h-full bg-[#0B1222] items-center justify-center px-4 text-center">
-                  <span class="text-xs text-white/45 tracking-[0.02em]">images/portrait.jpg</span>
+                <div id="hero-portrait-fallback" class="hidden w-full h-full bg-[#163682] items-center justify-center px-4 text-center">
+                  <span class="text-xs text-white/60 tracking-[0.02em]">images/portrait.jpg</span>
                 </div>
+              </div>
+            </div>
+
+            <!-- Lower Flanking Layer: Smaller DAT (left) & NGUYEN (right) below-flanking the portrait (permanent gentle float) -->
+            <div
+              aria-hidden="true"
+              class="hero-enter absolute inset-x-0 bottom-1 sm:bottom-2 z-30 grid grid-cols-[1fr_auto_1fr] items-end pointer-events-none select-none"
+              style="--enter-delay: 240ms;"
+            >
+              <div class="text-right pr-4 sm:pr-8 lg:pr-12">
+                <span class="float-name-left inline-block text-xs sm:text-sm lg:text-base font-medium uppercase tracking-[0.26em] text-white/95 drop-shadow-[0_2px_10px_rgba(12,35,96,0.3)]">
+                  DAT
+                </span>
+              </div>
+
+              <!-- Spacer matching portrait width so DAT & NGUYEN always flank cleanly -->
+              <div class="w-[152px] sm:w-[192px] lg:w-[218px] xl:w-[238px]"></div>
+
+              <div class="text-left pl-4 sm:pl-8 lg:pl-12">
+                <span class="float-name-right inline-block text-xs sm:text-sm lg:text-base font-medium uppercase tracking-[0.26em] text-white/95 drop-shadow-[0_2px_10px_rgba(12,35,96,0.3)]">
+                  NGUYEN
+                </span>
               </div>
             </div>
           </div>
 
-          <!-- Highlighted Editorial Quote Split (Immediately Visible Above the Fold) -->
-          <div class="w-full border-t border-white/15 pt-6 sm:pt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
-            <div class="lg:col-span-7 space-y-3">
-              <h1 class="blur-fade text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-semibold leading-[1.1] tracking-[-0.03em] text-white editorial-balance" style="--delay: 80ms;">
-                AI scales the system. Human taste makes people&nbsp;care.
-              </h1>
-              <p class="blur-fade text-xl sm:text-2xl lg:text-[26px] font-medium leading-[1.25] tracking-[-0.02em] text-white/95" style="--delay: 220ms;">
-                If that feels right, hi. <span class="text-cobaltIce">I'm&nbsp;Darwin.</span>
-              </p>
-            </div>
+          <!-- Unified Combined Editorial Quote + CTAs (Immediately Visible Above the Fold) -->
+          <div class="w-full max-w-4xl mx-auto text-center border-t border-white/20 pt-6 sm:pt-7 space-y-5">
+            <h1 class="blur-fade text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-semibold leading-[1.26] tracking-[-0.025em] text-white drop-shadow-[0_2px_14px_rgba(12,35,96,0.16)]" style="--delay: 140ms;">
+              AI scales the system.<br />
+              Human taste makes people care<span class="font-normal text-white/90"> — so I work with brands as <span class="font-semibold text-white">partners</span>, never just clients, because real growth only happens when both sides move forward&nbsp;together.</span>
+            </h1>
 
-            <div class="lg:col-span-5 space-y-5">
-              <p class="blur-fade text-[15.5px] sm:text-base lg:text-[17px] leading-[1.6] text-white/85 editorial-balance" style="--delay: 320ms;">
-                I work with brands as <span class="text-white font-medium">partners</span>, never just clients, because real growth only happens when both sides move forward&nbsp;together.
+            <div class="blur-fade flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 pt-1" style="--delay: 300ms;">
+              <p class="w-full sm:w-auto text-sm sm:text-[15.5px] font-medium text-white/90 sm:mr-2">
+                If that feels right, hi. <span class="text-white font-semibold underline decoration-white/60 underline-offset-4">I'm&nbsp;Darwin.</span>
               </p>
 
-              <div class="blur-fade flex flex-wrap items-center gap-3" style="--delay: 440ms;">
-                <button
-                  type="button"
-                  onclick="navigateTo('about')"
-                  class="btn-arch-light px-6 py-3 text-xs font-semibold uppercase tracking-[0.08em]"
-                >
-                  <span>More About Me</span>
-                  <span class="arrow-glide" aria-hidden="true">→</span>
-                </button>
+              <button
+                type="button"
+                onclick="navigateTo('about')"
+                class="btn-arch-light px-6 py-3 text-xs font-semibold uppercase tracking-[0.08em]"
+              >
+                <span>More About Me</span>
+                <span class="arrow-glide" aria-hidden="true">→</span>
+              </button>
 
-                <button
-                  type="button"
-                  onclick="navigateTo('experience')"
-                  class="btn-hero-outline px-6 py-3 text-xs font-medium uppercase tracking-[0.08em]"
-                >
-                  <span>Explore Experiences</span>
-                  <span class="arrow-glide" aria-hidden="true">↗</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onclick="navigateTo('experience')"
+                class="btn-hero-outline px-6 py-3 text-xs font-medium uppercase tracking-[0.08em]"
+              >
+                <span>Explore Experiences</span>
+                <span class="arrow-glide" aria-hidden="true">↗</span>
+              </button>
             </div>
           </div>
         </div>
 
         <!-- Integrated Hero Sliding Partner Rail (Edge-to-Edge Marquee) -->
-        <div class="w-full border-t border-white/15 bg-black/20 backdrop-blur-[4px] py-4">
+        <div class="w-full border-t border-white/20 bg-[#0E245C]/30 backdrop-blur-[4px] py-3.5 sm:py-4">
           <div class="partner-marquee" aria-label="Selected partners past and present">
             <div id="partner-marquee-track" class="partner-track"></div>
           </div>
@@ -785,7 +893,7 @@
 
                 <div class="sm:col-span-9 space-y-3.5 min-h-[144px]">
                   <h3 id="cap-active-title" class="text-2xl sm:text-[26px] font-medium tracking-[-0.02em] text-white leading-snug"></h3>
-                  <p id="cap-active-desc" class="text-[15px] leading-[1.68] text-white/80"></p>
+                  <p id="cap-active-desc" class="text-[15px] leading-[1.68] text-white/85"></p>
                   <div id="cap-active-tools" class="pt-1 flex flex-wrap gap-2"></div>
                 </div>
               </div>
@@ -871,7 +979,7 @@
     <!-- =================================================================== -->
     <!-- VIEW 2: ABOUT (#about)                                              -->
     <!-- =================================================================== -->
-    <section id="view-about" class="page-view hidden">
+    <section id="view-about" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
@@ -880,7 +988,7 @@
               <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Between editorial craft and practical&nbsp;execution.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/80 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
                 RMIT Bachelor of Professional Communication alumnus in Ho Chi Minh City, partnering with brands across luxury hospitality, fintech, B2B, and&nbsp;education.
               </p>
             </div>
@@ -959,7 +1067,7 @@
     <!-- =================================================================== -->
     <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience)                      -->
     <!-- =================================================================== -->
-    <section id="view-experience" class="page-view hidden">
+    <section id="view-experience" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
@@ -968,13 +1076,12 @@
               <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Partnerships &amp; Track&nbsp;Record.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/80 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
                 Working alongside agency, in-house, and AI media partners from 2021 to&nbsp;present.
               </p>
             </div>
           </div>
 
-          <!-- RMIT Education Panel -->
           <div class="col-span-12 panel surface-mist-blue has-grain p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
             <div class="md:col-span-3 md:border-r md:border-ink/15 md:pr-6">
               <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Education</span>
@@ -989,7 +1096,6 @@
             </div>
           </div>
 
-          <!-- Filterable Partner Timeline Panel (7 Roles, 1:1 Square Visuals) -->
           <div class="col-span-12 panel surface-paper p-7 sm:p-10 lg:p-12 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div id="exp-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter partnerships by type"></div>
@@ -1013,7 +1119,7 @@
     <!-- =================================================================== -->
     <!-- VIEW 3B: OUR COLLABORATIONS DETAIL VIEW (#collab/:id)               -->
     <!-- =================================================================== -->
-    <section id="view-collab" class="page-view hidden">
+    <section id="view-collab" class="page-view hidden pt-16">
       <div class="page-shell">
         <div id="collab-root" class="panel-grid"></div>
       </div>
@@ -1022,7 +1128,7 @@
     <!-- =================================================================== -->
     <!-- VIEW 4: SKILLS (#skills)                                            -->
     <!-- =================================================================== -->
-    <section id="view-skills" class="page-view hidden">
+    <section id="view-skills" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
@@ -1031,7 +1137,7 @@
               <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Tools, AI Stack &amp;&nbsp;Craft.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/80 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
                 Everyday strategy, publishing, and AI production systems paired with real copy&nbsp;rewrites.
               </p>
             </div>
@@ -1133,7 +1239,7 @@
     <!-- =================================================================== -->
     <!-- VIEW 5: ACHIEVEMENTS (#achievements) — CLEAN BENTO 7/5 + 5/7        -->
     <!-- =================================================================== -->
-    <section id="view-achievements" class="page-view hidden">
+    <section id="view-achievements" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
@@ -1142,13 +1248,12 @@
               <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Credentials &amp;&nbsp;Milestones.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/80 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
                 Leadership recognition, intensive writing mastery, community building, and formal language&nbsp;certifications.
               </p>
             </div>
           </div>
 
-          <!-- 01: Featured Deep Blue Gradient Card (7 cols) -->
           <article class="col-span-12 md:col-span-7 panel bento-card bento-dark surface-deep-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltIce tabular">2026</span>
@@ -1156,17 +1261,16 @@
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-white">
                   Google Student Ambassador &amp;&nbsp;Trainer
                 </h2>
-                <p class="text-[15.5px] leading-[1.7] text-white/80 max-w-xl">
+                <p class="text-[15.5px] leading-[1.7] text-white/85 max-w-xl">
                   Represented RMIT Ho Chi Minh City in event coordination and peer training under the Google Student Ambassador Vietnam&nbsp;Program.
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-white/15 text-[11px] uppercase tracking-[0.08em] text-white/60">
+            <div class="pt-4 border-t border-white/15 text-[11px] uppercase tracking-[0.08em] text-white/65">
               Google Student Ambassador Vietnam · RMIT HCMC
             </div>
           </article>
 
-          <!-- 02: Crisp Paper Card (5 cols) -->
           <article class="col-span-12 md:col-span-5 panel bento-card surface-paper p-8 sm:p-10 flex flex-col justify-between gap-10 group">
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">2025</span>
@@ -1184,7 +1288,6 @@
             </div>
           </article>
 
-          <!-- 03: Crisp Surface Card (5 cols) -->
           <article class="col-span-12 md:col-span-5 panel bento-card surface-surface p-8 sm:p-10 flex flex-col justify-between gap-10 group">
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">Completed</span>
@@ -1202,7 +1305,6 @@
             </div>
           </article>
 
-          <!-- 04: Mist Blue Gradient Card (7 cols) -->
           <article class="col-span-12 md:col-span-7 panel bento-card surface-mist-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">Certified</span>
@@ -1227,7 +1329,7 @@
     <!-- =================================================================== -->
     <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social) — 3 ITEMS (12 + 5/7 BENTO)   -->
     <!-- =================================================================== -->
-    <section id="view-social" class="page-view hidden">
+    <section id="view-social" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
@@ -1236,13 +1338,12 @@
               <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Speaking, Community &amp;&nbsp;Volunteering.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/80 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
                 Guest speaking, learner communities, and hands-on volunteering that shaped how I communicate and&nbsp;collaborate.
               </p>
             </div>
           </div>
 
-          <!-- 01: Full-Width Featured Deep Blue Anchor Card (12 cols) -->
           <article class="col-span-12 panel bento-card bento-dark surface-deep-blue has-grain p-8 sm:p-10 lg:p-12 group">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div class="lg:col-span-5 space-y-3">
@@ -1252,17 +1353,16 @@
                 </h2>
               </div>
               <div class="lg:col-span-7 space-y-6">
-                <p class="text-[15.5px] leading-[1.72] text-white/80">
+                <p class="text-[15.5px] leading-[1.72] text-white/85">
                   Invited by Mrs. Trang Phan for my first guest speaker role to share practical lessons from creating podcasts for beginners. It sharpened how I organize information, present clearly, and respond flexibly to live audience&nbsp;questions.
                 </p>
-                <div class="pt-4 border-t border-white/15 text-[11px] uppercase tracking-[0.08em] text-white/60">
+                <div class="pt-4 border-t border-white/15 text-[11px] uppercase tracking-[0.08em] text-white/65">
                   Invited by Mrs. Trang Phan
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 02: Crisp Paper Card (5 cols) -->
           <article class="col-span-12 md:col-span-5 panel bento-card surface-paper p-8 sm:p-10 flex flex-col justify-between gap-10 group">
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">2023 – 2024</span>
@@ -1280,7 +1380,6 @@
             </div>
           </article>
 
-          <!-- 03: Mist Blue Gradient Card (7 cols) -->
           <article class="col-span-12 md:col-span-7 panel bento-card surface-mist-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">Nov 2019</span>
@@ -1309,7 +1408,7 @@
     <!-- =================================================================== -->
     <!-- VIEW 7: CONTACT (#contact)                                          -->
     <!-- =================================================================== -->
-    <section id="view-contact" class="page-view hidden">
+    <section id="view-contact" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
@@ -1318,7 +1417,7 @@
               <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Let's build something that moves&nbsp;forward.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/80 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
                 Open for senior content roles and select brand partnerships in social strategy, copywriting, and AI-assisted&nbsp;production.
               </p>
             </div>
@@ -1525,8 +1624,20 @@
     }
 
     // =========================================================================
-    // 2. BLUR FADE-IN OBSERVER (HERO QUOTE & SECTION HEADERS)
+    // 2. HEADER TRANSPARENCY OVER FULL-BLEED HERO & BLUR FADE-IN OBSERVER
     // =========================================================================
+    const siteHeaderEl = document.getElementById('site-header');
+
+    function updateHeaderAppearance() {
+      if (!siteHeaderEl) return;
+      const mobileNavEl = document.getElementById('mobile-nav');
+      const isMobileOpen = mobileNavEl && !mobileNavEl.classList.contains('hidden');
+      const isTransparentHero = currentRoute === 'home' && window.scrollY < 32 && !isMobileOpen;
+      siteHeaderEl.classList.toggle('is-hero-top', isTransparentHero);
+    }
+
+    window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
+
     let blurFadeObserver = null;
     let blurFadeRunId = 0;
 
@@ -1845,6 +1956,15 @@
         }
       });
 
+      // Replay hero entrance cleanly when returning to Home
+      if (route === 'home' && activeViewEl) {
+        activeViewEl.querySelectorAll('.hero-enter').forEach((el) => {
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+        });
+      }
+
       const activeNavRoute = route === 'collab' ? 'experience' : route;
 
       document.querySelectorAll('.nav-link').forEach((link) => {
@@ -1868,6 +1988,7 @@
       }
 
       window.scrollTo(0, 0);
+      updateHeaderAppearance();
       initBlurFadeForView(activeViewEl);
     }
 
@@ -1897,11 +2018,13 @@
       const isOpen = !mobileNav.classList.contains('hidden');
       mobileNav.classList.toggle('hidden');
       mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      updateHeaderAppearance();
     });
 
     function closeMobileMenu() {
       mobileNav.classList.add('hidden');
       mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      updateHeaderAppearance();
     }
 
     // =========================================================================
@@ -1935,11 +2058,11 @@
             <button
               type="button"
               onclick="openCollaboration('${item.targetId}', ${item.slide})"
-              class="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-white/85 hover:text-cobaltIce transition-colors px-5 sm:px-7 whitespace-nowrap cursor-pointer"
+              class="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-white/90 hover:text-cobaltIce transition-colors px-5 sm:px-7 whitespace-nowrap cursor-pointer"
             >
               ${item.name}
             </button>
-            <span class="text-cobaltIce/60 font-normal text-xs select-none" aria-hidden="true">/</span>
+            <span class="text-white/45 font-normal text-xs select-none" aria-hidden="true">/</span>
           </div>
         `
           )
@@ -1993,7 +2116,7 @@
       document.getElementById('cap-active-tools').innerHTML = cap.tools
         .map(
           (t) =>
-            `<span class="text-[11px] uppercase tracking-[0.06em] px-3 py-1 rounded-[2px] border border-white/25 bg-white/5 text-white/85">${t}</span>`
+            `<span class="text-[11px] uppercase tracking-[0.06em] px-3 py-1 rounded-[2px] border border-white/25 bg-white/10 text-white/90">${t}</span>`
         )
         .join('');
 
@@ -2012,14 +2135,14 @@
             onclick="selectCapability(${idx})"
             onmouseenter="selectCapability(${idx})"
             class="ledger-key-item w-full py-3.5 pr-2 border-b border-white/15 flex items-center justify-between text-left transition-colors cursor-pointer ${
-              isActive ? 'is-active text-white bg-white/[0.06]' : 'text-white/55 hover:text-white/90 hover:bg-white/[0.03]'
+              isActive ? 'is-active text-white bg-white/[0.08]' : 'text-white/60 hover:text-white/95 hover:bg-white/[0.04]'
             }"
           >
             <span class="inline-flex items-center gap-3">
-              <span class="text-[11px] tabular ${isActive ? 'text-cobaltIce' : 'text-white/35'}">${cap.num}</span>
+              <span class="text-[11px] tabular ${isActive ? 'text-cobaltIce' : 'text-white/40'}">${cap.num}</span>
               <span class="text-xs font-medium uppercase tracking-[0.1em]">${cap.label}</span>
             </span>
-            <span class="cap-plus text-sm leading-none ${isActive ? 'text-cobaltIce' : 'text-white/35'}" aria-hidden="true">+</span>
+            <span class="cap-plus text-sm leading-none ${isActive ? 'text-cobaltIce' : 'text-white/40'}" aria-hidden="true">+</span>
           </button>
         `;
         })
@@ -2190,7 +2313,6 @@
         ? `
           <div class="col-span-12 lg:col-span-8 panel surface-surface p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
             <div class="space-y-6">
-              <!-- Agency Carousel Controls -->
               <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-5">
                 <div id="agency-carousel-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Agency projects"></div>
                 <div class="inline-flex items-center gap-2">
@@ -2210,7 +2332,6 @@
                 </div>
               </div>
 
-              <!-- Dynamic Active Project Slide -->
               <div id="agency-slide-stage"></div>
             </div>
           </div>
@@ -2235,7 +2356,6 @@
         `;
 
       root.innerHTML = `
-        <!-- Hero Blue Gradient Collaboration Header -->
         <div class="col-span-12 panel surface-hero-blue has-grain py-12 sm:py-16 px-6 sm:px-10 lg:px-12 space-y-8">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <button
@@ -2256,13 +2376,12 @@
             <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] text-white" style="--delay: 110ms;">
               ${item.partner}
             </h1>
-            <p class="blur-fade text-lg sm:text-2xl text-white/80 leading-[1.4]" style="--delay: 220ms;">
+            <p class="blur-fade text-lg sm:text-2xl text-white/85 leading-[1.4]" style="--delay: 220ms;">
               ${item.role}
             </p>
           </div>
         </div>
 
-        <!-- Left Partner Summary & 1:1 Visual (4 cols) -->
         <div class="col-span-12 lg:col-span-4 panel surface-paper p-7 sm:p-8 flex flex-col justify-between gap-7">
           <div class="space-y-6">
             <div class="w-full max-w-[340px] lg:max-w-none aspect-square rounded-[2px] bg-[#0B1222] overflow-hidden relative">
@@ -2290,10 +2409,8 @@
           </div>
         </div>
 
-        <!-- Right Collaboration Breakdown or Agency Projects Carousel (8 cols) -->
         ${rightPanelHtml}
 
-        <!-- Bottom Partner Navigation Strip -->
         <div class="col-span-12 panel surface-paper px-6 sm:px-10 py-5 flex flex-wrap items-center justify-between gap-4">
           <button
             type="button"
