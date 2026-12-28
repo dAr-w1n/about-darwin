@@ -57,16 +57,15 @@
       --cobalt: #256EFF;
       --cobalt-bright: #4D94FF;
       --cobalt-ice: #93C5FD;
-      --dark-line: rgba(255, 255, 255, 0.16);
       --panel-gap: 16px;
       --panel-radius: 4px;
       --page-inset: 20px;
       --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Archkiln-style multi-layered radial + linear gradients in Hero Blue / Ink Black / White */
+      /* Multi-layered radial + linear Hero Blue gradients */
       --grad-hero-blue:
-        radial-gradient(108% 82% at 22% 8%, rgba(77, 148, 255, 0.56) 0%, rgba(77, 148, 255, 0) 54%),
-        radial-gradient(92% 80% at 88% 98%, #070C17 0%, rgba(7, 12, 23, 0) 64%),
+        radial-gradient(108% 82% at 22% 8%, rgba(77, 148, 255, 0.62) 0%, rgba(77, 148, 255, 0) 56%),
+        radial-gradient(96% 84% at 88% 96%, #070C17 0%, rgba(7, 12, 23, 0) 64%),
         linear-gradient(168deg, #256EFF 0%, #153B9A 46%, #0B1222 100%);
 
       --grad-deep-blue:
@@ -104,7 +103,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 84px;
+      scroll-padding-top: 80px;
       background-color: var(--ground);
     }
 
@@ -136,13 +135,13 @@
     }
 
     /* ======================================================================= */
-    /* ARCHKILN-INSPIRED PANEL SHELL & SURFACE SYSTEM                          */
+    /* PANEL SHELL & SURFACE SYSTEM                                            */
     /* ======================================================================= */
     .page-shell {
       max-width: 1440px;
       width: 100%;
       margin: 0 auto;
-      padding: var(--panel-gap) var(--page-inset) var(--panel-gap);
+      padding: var(--panel-gap) var(--page-inset);
     }
 
     .panel-grid {
@@ -193,7 +192,11 @@
       color: var(--ink);
     }
 
-    /* Subtle tactile film-grain overlay for gradient surfaces */
+    /* Tactile film-grain overlay for gradient surfaces */
+    .has-grain {
+      position: relative;
+    }
+
     .has-grain::after {
       content: "";
       position: absolute;
@@ -213,26 +216,19 @@
       z-index: 2;
     }
 
-    /* Archkiln Mounted Sheet Inset Frame */
-    .panel-mounted {
-      box-shadow: inset 0 0 0 10px var(--paper), inset 0 0 0 11px var(--ink);
-    }
-
+    /* Mounted Sheet Inset Frame */
     .panel-mounted-white {
       box-shadow: inset 0 0 0 10px var(--surface), inset 0 0 0 11px var(--ink);
     }
 
     @media (max-width: 767px) {
-      .panel-mounted {
-        box-shadow: inset 0 0 0 7px var(--paper), inset 0 0 0 8px var(--ink);
-      }
       .panel-mounted-white {
         box-shadow: inset 0 0 0 7px var(--surface), inset 0 0 0 8px var(--ink);
       }
     }
 
     /* ======================================================================= */
-    /* FROSTED DARK STICKY HEADER (ARCHKILN STYLE)                             */
+    /* FROSTED DARK STICKY HEADER                                              */
     /* ======================================================================= */
     .site-header {
       position: sticky;
@@ -279,13 +275,13 @@
     }
 
     /* ======================================================================= */
-    /* ARCHKILN BUTTONS, CHIPS & LEDGER ELEMENTS                               */
+    /* BUTTONS, CHIPS & LEDGER ELEMENTS                                        */
     /* ======================================================================= */
     .btn-arch-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       border-radius: 2px;
       background: var(--ink);
       color: #FFFFFF;
@@ -304,11 +300,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       border-radius: 2px;
       background: #FFFFFF;
       color: var(--ink);
-      box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px rgba(17, 17, 17, 0.28);
+      box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px rgba(17, 17, 17, 0.26);
       transition: background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle), box-shadow 0.18s var(--ease-settle), transform 0.14s var(--ease-settle);
       cursor: pointer;
     }
@@ -317,6 +313,25 @@
       background: var(--cobalt);
       color: #FFFFFF;
       box-shadow: inset 0 0 0 3px var(--cobalt), inset 0 0 0 4px rgba(255, 255, 255, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border-radius: 2px;
+      background: rgba(11, 18, 34, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      color: #FFFFFF;
+      transition: background-color 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle), transform 0.14s var(--ease-settle);
+      cursor: pointer;
+    }
+
+    .btn-hero-outline:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #FFFFFF;
       transform: translateY(-1px);
     }
 
@@ -354,36 +369,13 @@
 
     .group:hover .arrow-glide,
     .arch-btn:hover .arrow-glide,
-    .btn-arch-primary:hover .arrow-glide {
+    .btn-arch-primary:hover .arrow-glide,
+    .btn-arch-light:hover .arrow-glide,
+    .btn-hero-outline:hover .arrow-glide {
       transform: translateX(4px);
     }
 
-    /* Dotted Leader Ledger Row (Archkiln L7 style) */
-    .ledger-row {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding: 14px 0;
-      border-top: 1px solid var(--hairline);
-    }
-
-    .ledger-row:last-child {
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .ledger-leader {
-      flex: 1;
-      min-width: 16px;
-      border-bottom: 1px dotted rgba(17, 17, 17, 0.28);
-      transform: translateY(-3px);
-      transition: border-color 0.2s var(--ease-settle);
-    }
-
-    .ledger-row:hover .ledger-leader {
-      border-bottom-color: var(--cobalt);
-    }
-
-    /* Left Color Key Bar (Archkiln L5 Ledger Tab style) */
+    /* Left Color Key Bar */
     .ledger-key-item {
       position: relative;
       padding-left: 16px;
@@ -451,7 +443,7 @@
       display: flex;
       align-items: center;
       width: max-content;
-      animation: partnerMarquee 32s linear infinite;
+      animation: partnerMarquee 34s linear infinite;
       will-change: transform;
     }
 
@@ -468,7 +460,7 @@
       }
     }
 
-    /* Architectural Bento Card Top Sweep (Achievements & Social) */
+    /* Architectural Bento Card Top Sweep */
     .bento-card {
       position: relative;
       overflow: hidden;
@@ -494,11 +486,27 @@
       width: 100%;
     }
 
+    /* Agency Project Carousel Slide Transition */
+    @keyframes slideSwap {
+      from {
+        opacity: 0;
+        transform: translateX(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .carousel-slide-enter {
+      animation: slideSwap 0.28s var(--ease-settle) forwards;
+    }
+
     /* Soft Editorial Blur Fade-In (Hero Quote & Section Headers) */
     .blur-fade {
       opacity: 0;
       filter: blur(10px);
-      transform: translateY(16px);
+      transform: translateY(14px);
       transition:
         opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
         filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
@@ -520,6 +528,9 @@
         transform: none;
         transition: none;
       }
+      .carousel-slide-enter {
+        animation: none;
+      }
     }
 
     /* Smooth View Entrance */
@@ -538,7 +549,7 @@
       animation: viewFadeIn 0.26s var(--ease-settle) forwards;
     }
 
-    /* Subtle Image Zoom on Unframed Showcase */
+    /* Subtle Image Zoom */
     .clean-zoom {
       transition: transform 0.55s var(--ease-settle);
     }
@@ -558,11 +569,10 @@
 <body class="bg-ground text-ink min-h-screen flex flex-col selection:bg-cobalt selection:text-white">
 
   <!-- ===================================================================== -->
-  <!-- TOP STICKY FROSTED ARCHITECTURAL HEADER (ARCHKILN STYLE)              -->
+  <!-- TOP STICKY FROSTED ARCHITECTURAL HEADER                               -->
   <!-- ===================================================================== -->
   <header class="site-header">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-4">
-      <!-- Left: DARWIN -->
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center shrink-0">
         <a
           href="#home"
@@ -573,7 +583,6 @@
         </a>
       </div>
 
-      <!-- Center: 5 Clean Uppercase Tracked Links -->
       <nav class="hidden lg:flex items-center gap-7 text-[11.5px] font-normal uppercase tracking-[0.08em]" aria-label="Primary Navigation">
         <a href="#about" data-route="about" onclick="navigateTo('about'); return false;" class="nav-link">About</a>
         <a href="#experience" data-route="experience" onclick="navigateTo('experience'); return false;" class="nav-link">Professional Experiences</a>
@@ -582,7 +591,6 @@
         <a href="#social" data-route="social" onclick="navigateTo('social'); return false;" class="nav-link">Social Contributions</a>
       </nav>
 
-      <!-- Right: Let's Talk + Mobile Toggle -->
       <div class="flex items-center gap-3 shrink-0">
         <a
           href="#contact"
@@ -630,105 +638,71 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MAIN PANEL-GRID SHELL (7 HASH-ROUTED SPA VIEWS)                       -->
+  <!-- MAIN VIEW CONTAINER (8 HASH-ROUTED SPA VIEWS)                         -->
   <!-- ===================================================================== -->
-  <div class="page-shell flex-1 flex flex-col gap-[var(--panel-gap)]">
-    <main class="flex-1 w-full">
+  <main class="flex-1 w-full">
 
-      <!-- =================================================================== -->
-      <!-- VIEW 1: HOME (#home)                                                -->
-      <!-- =================================================================== -->
-      <section id="view-home" class="page-view hidden">
-        <div class="panel-grid">
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HOME (#home)                                                -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="page-view hidden">
 
-          <!-- PANEL 1: HERO BLUE GRADIENT + GRAIN ARCHITECTURAL HERO -->
-          <div class="col-span-12 panel surface-hero-blue has-grain min-h-[78vh] flex flex-col justify-between px-6 sm:px-10 lg:px-12 py-8 sm:py-10">
-            <!-- Top Corner Metadata -->
-            <div class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-white/70">
-              <span>DAT NGUYEN</span>
-              <span class="pill-hero-outline">PORTFOLIO</span>
+      <!-- FULL-BLEED EDGE-TO-EDGE HERO BLUE SCREEN (100% VIEWPORT SCALE) -->
+      <div class="w-full min-h-[calc(100dvh-64px)] surface-hero-blue has-grain flex flex-col justify-between overflow-hidden">
+        <!-- Main Hero Content Container -->
+        <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex flex-col justify-evenly py-6 sm:py-8 gap-6 sm:gap-8">
+
+          <!-- Centerpiece: Giant DAR / WIN Display Typography + Clean 4:5 Portrait -->
+          <div class="w-full relative flex items-center justify-center py-2 sm:py-4">
+            <div
+              aria-hidden="true"
+              class="w-full flex items-center justify-between select-none pointer-events-none font-semibold tracking-[-0.04em] leading-none text-[16vw] sm:text-[12.5vw] lg:text-[9.5vw] text-white/95"
+            >
+              <span>DAR</span>
+              <span class="text-cobaltIce font-normal">/</span>
+              <span>WIN</span>
             </div>
 
-            <!-- Centerpiece: Giant DAR / WIN Display Typography + Clean Unframed 4:5 Portrait -->
-            <div class="w-full my-auto py-8 sm:py-12 relative flex items-center justify-center">
-              <div
-                aria-hidden="true"
-                class="w-full flex items-center justify-between select-none pointer-events-none font-semibold tracking-[-0.04em] leading-none text-[17vw] sm:text-[14vw] lg:text-[12.5vw] text-white/95"
-              >
-                <span>DAR</span>
-                <span class="text-cobaltIce font-normal">/</span>
-                <span>WIN</span>
-              </div>
-
-              <!-- Centered Raw Rectangular Avatar Portrait (4:5 vertical) -->
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-auto">
-                <div class="w-[180px] sm:w-[240px] lg:w-[285px] aspect-[4/5] rounded-[2px] bg-[#0B1222] overflow-hidden">
-                  <img
-                    src="images/portrait.jpg"
-                    data-base="portrait"
-                    data-try-index="0"
-                    data-fallback-id="hero-portrait-fallback"
-                    alt="Dat Nguyen (Darwin)"
-                    class="w-full h-full object-cover object-top block"
-                    onerror="tryNextImageSource(this, 'portrait')"
-                  />
-                  <div id="hero-portrait-fallback" class="hidden w-full h-full bg-[#0B1222] items-center justify-center px-4 text-center">
-                    <span class="text-xs text-white/45 tracking-[0.02em]">images/portrait.jpg</span>
-                  </div>
+            <!-- Centered 4:5 Avatar Portrait -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-auto">
+              <div class="w-[140px] sm:w-[175px] lg:w-[205px] xl:w-[225px] aspect-[4/5] rounded-[2px] bg-[#0B1222] overflow-hidden shadow-2xl shadow-black/30">
+                <img
+                  src="images/portrait.jpg"
+                  data-base="portrait"
+                  data-try-index="0"
+                  data-fallback-id="hero-portrait-fallback"
+                  alt="Dat Nguyen (Darwin)"
+                  class="w-full h-full object-cover object-top block"
+                  onerror="tryNextImageSource(this, 'portrait')"
+                />
+                <div id="hero-portrait-fallback" class="hidden w-full h-full bg-[#0B1222] items-center justify-center px-4 text-center">
+                  <span class="text-xs text-white/45 tracking-[0.02em]">images/portrait.jpg</span>
                 </div>
               </div>
             </div>
-
-            <!-- Bottom Corner Metadata + Smooth Scroll Button -->
-            <div class="w-full flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.1em] text-white/80">
-              <span>SOCIAL MEDIA &amp; CONTENT STRATEGIST</span>
-              <button
-                type="button"
-                onclick="scrollToHeroQuote()"
-                class="inline-flex items-center gap-1.5 text-white hover:text-cobaltIce transition-colors cursor-pointer uppercase tracking-[0.1em]"
-              >
-                SCROLL DOWN <span class="text-cobaltIce">↓</span>
-              </button>
-            </div>
           </div>
 
-          <!-- PANEL 2: HERO SLIDING PARTNER RAIL (MARQUEE) -->
-          <div class="col-span-12 panel surface-surface py-7 sm:py-8">
-            <div class="px-6 sm:px-10 lg:px-12 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
-              <p class="text-sm sm:text-[15px] font-medium text-ink">
-                Selected partners, past and present
-              </p>
-              <p class="text-xs text-muted">
-                And looking forward to many more partnerships&nbsp;<span class="text-cobalt font-medium">ahead.</span>
-              </p>
-            </div>
-
-            <div class="partner-marquee py-1.5" aria-label="Selected partners past and present">
-              <div id="partner-marquee-track" class="partner-track"></div>
-            </div>
-          </div>
-
-          <!-- PANEL 3: EDITORIAL HERO QUOTE (MOUNTED SHEET + SCROLL BLUR FADE-IN) -->
-          <div id="home-quote-band" class="col-span-12 panel surface-paper panel-mounted py-16 sm:py-24 px-7 sm:px-12">
-            <div class="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
-              <h1 class="blur-fade text-2xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.18] tracking-[-0.03em] text-ink editorial-balance" style="--delay: 0ms;">
+          <!-- Highlighted Editorial Quote Split (Immediately Visible Above the Fold) -->
+          <div class="w-full border-t border-white/15 pt-6 sm:pt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <h1 class="blur-fade text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-semibold leading-[1.1] tracking-[-0.03em] text-white editorial-balance" style="--delay: 80ms;">
                 AI scales the system. Human taste makes people&nbsp;care.
               </h1>
+              <p class="blur-fade text-xl sm:text-2xl lg:text-[26px] font-medium leading-[1.25] tracking-[-0.02em] text-white/95" style="--delay: 220ms;">
+                If that feels right, hi. <span class="text-cobaltIce">I'm&nbsp;Darwin.</span>
+              </p>
+            </div>
 
-              <p class="blur-fade text-xl sm:text-3xl lg:text-[31px] font-normal leading-[1.32] tracking-[-0.02em] text-body editorial-balance" style="--delay: 180ms;">
-                I work with brands as <span class="text-ink font-medium">partners</span>, never just clients, because real growth only happens when both sides move forward&nbsp;together.
+            <div class="lg:col-span-5 space-y-5">
+              <p class="blur-fade text-[15.5px] sm:text-base lg:text-[17px] leading-[1.6] text-white/85 editorial-balance" style="--delay: 320ms;">
+                I work with brands as <span class="text-white font-medium">partners</span>, never just clients, because real growth only happens when both sides move forward&nbsp;together.
               </p>
 
-              <p class="blur-fade text-2xl sm:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-0.025em] text-ink editorial-balance" style="--delay: 360ms;">
-                If that feels right, hi. <span class="text-cobalt">I'm&nbsp;Darwin.</span>
-              </p>
-
-              <!-- Archkiln Double-Inset Primary CTA + Outline Secondary CTA -->
-              <div class="blur-fade pt-4 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4" style="--delay: 500ms;">
+              <div class="blur-fade flex flex-wrap items-center gap-3" style="--delay: 440ms;">
                 <button
                   type="button"
                   onclick="navigateTo('about')"
-                  class="btn-arch-primary px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.08em]"
+                  class="btn-arch-light px-6 py-3 text-xs font-semibold uppercase tracking-[0.08em]"
                 >
                   <span>More About Me</span>
                   <span class="arrow-glide" aria-hidden="true">→</span>
@@ -737,49 +711,55 @@
                 <button
                   type="button"
                   onclick="navigateTo('experience')"
-                  class="arch-btn bg-surface px-7 py-3.5 text-xs font-medium uppercase tracking-[0.08em] text-ink hover:bg-paper2 inline-flex items-center gap-2 group"
+                  class="btn-hero-outline px-6 py-3 text-xs font-medium uppercase tracking-[0.08em]"
                 >
                   <span>Explore Experiences</span>
-                  <span class="arrow-glide">↗</span>
+                  <span class="arrow-glide" aria-hidden="true">↗</span>
                 </button>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- PANEL 4A (5 COLS): STANDOUT METRICS IN ARCHKILN LEDGER LAYOUT -->
+        <!-- Integrated Hero Sliding Partner Rail (Edge-to-Edge Marquee) -->
+        <div class="w-full border-t border-white/15 bg-black/20 backdrop-blur-[4px] py-4">
+          <div class="partner-marquee" aria-label="Selected partners past and present">
+            <div id="partner-marquee-track" class="partner-track"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BELOW-THE-FOLD PANEL GRID -->
+      <div class="page-shell">
+        <div class="panel-grid">
+
+          <!-- PANEL A (5 COLS): STANDOUT METRICS -->
           <div class="col-span-12 lg:col-span-5 panel surface-paper p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-10">
-            <div class="space-y-8">
-              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-muted">
-                <span>TRACK RECORD</span>
-                <span class="tabular">AT A GLANCE</span>
+            <div class="divide-y divide-hairline border-t border-b border-hairline">
+              <div class="py-7">
+                <div class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.035em] text-ink tabular">
+                  4+ Years
+                </div>
+                <p class="text-[15.5px] text-body mt-2.5 leading-relaxed">
+                  Hands-on experience in content strategy, copywriting &amp; social&nbsp;media.
+                </p>
               </div>
 
-              <div class="divide-y divide-hairline border-t border-b border-hairline">
-                <div class="py-7">
-                  <div class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.035em] text-ink tabular">
-                    4+ Years
-                  </div>
-                  <p class="text-[15.5px] text-body mt-2.5 leading-relaxed">
-                    Hands-on experience in content strategy, copywriting &amp; social&nbsp;media.
-                  </p>
+              <div class="py-7">
+                <div class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.035em] text-cobalt tabular">
+                  10+ Brands
                 </div>
-
-                <div class="py-7">
-                  <div class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.035em] text-cobalt tabular">
-                    10+ Brands
-                  </div>
-                  <p class="text-[15.5px] text-body mt-2.5 leading-relaxed">
-                    Shaped across luxury hospitality, fintech, B2B, education &amp; AI&nbsp;media.
-                  </p>
-                </div>
+                <p class="text-[15.5px] text-body mt-2.5 leading-relaxed">
+                  Shaped across luxury hospitality, fintech, B2B, education &amp; AI&nbsp;media.
+                </p>
               </div>
             </div>
 
-            <div class="pt-2">
+            <div>
               <button
                 type="button"
                 onclick="navigateTo('experience')"
-                class="text-xs font-medium uppercase tracking-[0.08em] text-ink hover:text-cobalt transition-colors inline-flex items-center gap-2 group cursor-pointer underline underline-offset-4 decoration-cobalt"
+                class="text-xs font-semibold uppercase tracking-[0.08em] text-ink hover:text-cobalt transition-colors inline-flex items-center gap-2 group cursor-pointer underline underline-offset-4 decoration-cobalt"
               >
                 <span>Explore Experiences</span>
                 <span class="arrow-glide">→</span>
@@ -787,30 +767,23 @@
             </div>
           </div>
 
-          <!-- PANEL 4B (7 COLS): INTERACTIVE CAPABILITIES (DEEP BLUE GRADIENT + LEDGER STACK) -->
+          <!-- PANEL B (7 COLS): INTERACTIVE CAPABILITIES -->
           <div class="col-span-12 lg:col-span-7 panel surface-deep-blue has-grain p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-10">
             <div class="space-y-8">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-5">
+              <div class="border-b border-white/15 pb-5">
                 <h2 class="text-2xl sm:text-3xl font-semibold uppercase tracking-[-0.02em] text-white editorial-balance">
                   Here is what I bring to the&nbsp;table
                 </h2>
-                <span class="text-[11px] uppercase tracking-[0.1em] text-white/60 tabular shrink-0">
-                  CAPABILITIES / 04
-                </span>
               </div>
 
-              <!-- Active Capability Showcase Card -->
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-                <div class="sm:col-span-4">
+                <div class="sm:col-span-3">
                   <div id="cap-active-index" class="text-4xl sm:text-5xl font-light tracking-[-0.03em] text-white tabular">
                     01 <span class="text-cobaltIce">/</span> <span class="text-white/35">04</span>
                   </div>
-                  <p class="text-[11px] uppercase tracking-[0.1em] text-white/55 mt-2">
-                    Hover or click to explore
-                  </p>
                 </div>
 
-                <div class="sm:col-span-8 space-y-3.5 min-h-[152px]">
+                <div class="sm:col-span-9 space-y-3.5 min-h-[144px]">
                   <h3 id="cap-active-title" class="text-2xl sm:text-[26px] font-medium tracking-[-0.02em] text-white leading-snug"></h3>
                   <p id="cap-active-desc" class="text-[15px] leading-[1.68] text-white/80"></p>
                   <div id="cap-active-tools" class="pt-1 flex flex-wrap gap-2"></div>
@@ -818,17 +791,11 @@
               </div>
             </div>
 
-            <!-- 4 Interactive Ledger Rows (Archkiln Left Key Bar) -->
             <div id="cap-list" class="flex flex-col border-t border-white/15"></div>
           </div>
 
-          <!-- PANEL 5: PORTFOLIO INDEX (ARCHKILN DIRECTORY PANEL) -->
-          <div class="col-span-12 panel surface-paper p-7 sm:p-10 lg:p-12 space-y-6">
-            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-muted">
-              <span>PORTFOLIO INDEX</span>
-              <span class="tabular">05 SECTIONS</span>
-            </div>
-
+          <!-- PANEL C: PORTFOLIO DIRECTORY -->
+          <div class="col-span-12 panel surface-paper p-7 sm:p-10 lg:p-12">
             <div class="border-t border-b border-hairline divide-y divide-hairline">
               <button
                 type="button"
@@ -851,7 +818,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
                   <span class="md:col-span-2 text-xs font-medium uppercase tracking-[0.08em] text-cobalt tabular">02 / Experiences</span>
                   <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Professional Experiences</span>
-                  <span class="md:col-span-6 text-[15px] text-body">7 partner engagements, RMIT foundation, and 5 case&nbsp;studies.</span>
+                  <span class="md:col-span-6 text-[15px] text-body">7 partner engagements, agency collaborations, and RMIT&nbsp;foundation.</span>
                 </div>
                 <span class="text-lg text-ink group-hover:text-cobalt arrow-glide shrink-0">→</span>
               </button>
@@ -890,7 +857,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
                   <span class="md:col-span-2 text-xs font-medium uppercase tracking-[0.08em] text-cobalt tabular">05 / Social</span>
                   <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Social Contributions</span>
-                  <span class="md:col-span-6 text-[15px] text-body">Google Student Ambassador, guest speaking, learner communities &amp;&nbsp;volunteering.</span>
+                  <span class="md:col-span-6 text-[15px] text-body">Guest speaking, learner communities, and&nbsp;volunteering.</span>
                 </div>
                 <span class="text-lg text-ink group-hover:text-cobalt arrow-glide shrink-0">→</span>
               </button>
@@ -898,14 +865,15 @@
           </div>
 
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 2: ABOUT (#about)                                              -->
-      <!-- =================================================================== -->
-      <section id="view-about" class="page-view hidden">
+    <!-- =================================================================== -->
+    <!-- VIEW 2: ABOUT (#about)                                              -->
+    <!-- =================================================================== -->
+    <section id="view-about" class="page-view hidden">
+      <div class="page-shell">
         <div class="panel-grid">
-          <!-- Hero Blue Gradient Header -->
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
             <div class="max-w-5xl space-y-5">
               <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">01 / ABOUT</p>
@@ -918,20 +886,18 @@
             </div>
           </div>
 
-          <!-- Biography Panel (7 Cols) -->
-          <div class="col-span-12 lg:col-span-7 panel surface-paper p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+          <div class="col-span-12 lg:col-span-7 panel surface-paper p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
             <div class="space-y-4">
-              <span class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt">BIOGRAPHY</span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Biography</span>
               <p class="text-base sm:text-lg leading-[1.78] text-body">
                 I graduated from RMIT University Vietnam with a Bachelor of Professional Communication and now work full-time in social media strategy and copywriting in Ho Chi Minh City. I treat every brand engagement as a working partnership: I audit what is not working on a channel, pick content angles tied to real audience behavior, and build AI-assisted visual workflows to keep design output consistent when product footage is scarce. I care about work that reads clearly, stays true to our partner's voice, and actually moves account&nbsp;metrics.
               </p>
             </div>
           </div>
 
-          <!-- Endorsement Mounted Sheet Panel (5 Cols — Archkiln L9 Quote Style) -->
           <div class="col-span-12 lg:col-span-5 panel surface-surface panel-mounted-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
             <div class="space-y-5">
-              <span class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt">ENDORSEMENT</span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Endorsement</span>
               <blockquote class="text-lg sm:text-xl leading-[1.6] text-ink font-normal">
                 "Thanh Dat demonstrated a deep understanding of Asian popular culture and articulated his insights in a clear and concise manner. He is a creative thinker who comes up with original ideas and works effectively with&nbsp;others."
               </blockquote>
@@ -947,16 +913,14 @@
             </div>
           </div>
 
-          <!-- 4 Core Capabilities (Archkiln 4-Column Vertical-Rule Pillar Grid) -->
           <div class="col-span-12 panel surface-paper p-7 sm:p-10 lg:p-12 space-y-8">
-            <div class="flex items-end justify-between border-b border-hairline pb-4">
+            <div class="border-b border-hairline pb-4">
               <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">Core Partnership&nbsp;Capabilities</h2>
-              <span class="text-[11px] uppercase tracking-[0.1em] text-muted tabular">04 DISCIPLINES</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 lg:divide-x divide-hairline">
               <div class="py-6 lg:py-2 lg:pr-7 space-y-3">
-                <span class="text-xs font-semibold text-cobalt tabular">01 /</span>
+                <span class="text-xs font-semibold text-cobalt tabular">01</span>
                 <h3 class="text-xl font-medium text-ink">Social Content&nbsp;Strategy</h3>
                 <p class="text-[15px] leading-[1.68] text-body">
                   Build multi-channel content calendars, map content pillars to the customer journey, localize VI/EN copy, and optimize partner performance through regular analytics reviews across Meta Business Suite, TikTok Studio, and YouTube&nbsp;Studio.
@@ -964,7 +928,7 @@
               </div>
 
               <div class="py-6 lg:py-2 md:pl-6 lg:px-7 space-y-3">
-                <span class="text-xs font-semibold text-cobalt tabular">02 /</span>
+                <span class="text-xs font-semibold text-cobalt tabular">02</span>
                 <h3 class="text-xl font-medium text-ink">Copywriting &amp; Brand&nbsp;Storytelling</h3>
                 <p class="text-[15px] leading-[1.68] text-body">
                   Write editorial captions, SEO blog posts, email newsletters in Mailchimp and WordPress, Reels and TikTok scripts, and UX microcopy in a natural, clutter-free&nbsp;voice.
@@ -972,7 +936,7 @@
               </div>
 
               <div class="py-6 lg:py-2 lg:px-7 md:border-t lg:border-t-0 border-hairline space-y-3">
-                <span class="text-xs font-semibold text-cobalt tabular">03 /</span>
+                <span class="text-xs font-semibold text-cobalt tabular">03</span>
                 <h3 class="text-xl font-medium text-ink">Paid Ad Creatives &amp; Channel&nbsp;Audits</h3>
                 <p class="text-[15px] leading-[1.68] text-body">
                   Produce creative decks for Meta and Google Ads, run full fanpage audits, and refresh brand positioning for B2B, fintech, and luxury hospitality&nbsp;partners.
@@ -980,7 +944,7 @@
               </div>
 
               <div class="py-6 lg:py-2 md:pl-6 lg:pl-7 md:border-t lg:border-t-0 border-hairline space-y-3">
-                <span class="text-xs font-semibold text-cobalt tabular">04 /</span>
+                <span class="text-xs font-semibold text-cobalt tabular">04</span>
                 <h3 class="text-xl font-medium text-ink">AI-Assisted Visual &amp; Production&nbsp;Workflow</h3>
                 <p class="text-[15px] leading-[1.68] text-body">
                   Build consistent AI image and video prompting workflows when real footage is unavailable, and edit short-form videos, statics, and carousels using Canva, CapCut, Premiere Pro, and After&nbsp;Effects.
@@ -989,14 +953,15 @@
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience)                      -->
-      <!-- =================================================================== -->
-      <section id="view-experience" class="page-view hidden">
+    <!-- =================================================================== -->
+    <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience)                      -->
+    <!-- =================================================================== -->
+    <section id="view-experience" class="page-view hidden">
+      <div class="page-shell">
         <div class="panel-grid">
-          <!-- Hero Blue Gradient Header -->
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
             <div class="max-w-5xl space-y-5">
               <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">02 / PROFESSIONAL EXPERIENCES</p>
@@ -1009,15 +974,14 @@
             </div>
           </div>
 
-          <!-- RMIT Academic Foundation Panel (Archkiln L4 Split Note Style) -->
-          <div class="col-span-12 panel surface-mist-blue has-grain p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
-            <div class="md:col-span-4 space-y-1.5 md:border-r md:border-ink/15 md:pr-6">
-              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">ACADEMIC FOUNDATION</span>
-              <p class="text-base font-medium text-ink">RMIT University Vietnam</p>
+          <!-- RMIT Education Panel -->
+          <div class="col-span-12 panel surface-mist-blue has-grain p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
+            <div class="md:col-span-3 md:border-r md:border-ink/15 md:pr-6">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Education</span>
             </div>
-            <div class="md:col-span-8 space-y-2">
+            <div class="md:col-span-9 space-y-2">
               <h2 class="text-lg sm:text-xl font-medium text-ink">
-                RMIT University Vietnam | Bachelor of Professional&nbsp;Communication
+                RMIT University Vietnam — Bachelor of Professional&nbsp;Communication
               </h2>
               <p class="text-[15px] leading-[1.68] text-body">
                 Built a strong foundation in communication strategy, audience research, and cultural analysis at RMIT Ho Chi Minh City. That training directly shapes how I audit partner channels and design clear, repeatable editorial&nbsp;systems.
@@ -1042,32 +1006,25 @@
 
             <div id="exp-list" class="divide-y divide-hairline border-t border-b border-hairline"></div>
           </div>
-
-          <!-- Selected Partner Case Studies Panel (5 Clean Architectural Cards) -->
-          <div class="col-span-12 panel surface-paper-2 p-7 sm:p-10 lg:p-12 space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-5">
-              <div class="space-y-1">
-                <span class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt tabular">SELECTED PARTNER CASE STUDIES</span>
-                <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">
-                  Five engagements built on real&nbsp;constraints.
-                </h2>
-              </div>
-              <span class="text-[11px] uppercase tracking-[0.1em] text-muted tabular">05 STUDIES</span>
-            </div>
-
-            <div id="work-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter case studies by category"></div>
-
-            <div id="case-studies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 4: SKILLS (#skills)                                            -->
-      <!-- =================================================================== -->
-      <section id="view-skills" class="page-view hidden">
+    <!-- =================================================================== -->
+    <!-- VIEW 3B: OUR COLLABORATIONS DETAIL VIEW (#collab/:id)               -->
+    <!-- =================================================================== -->
+    <section id="view-collab" class="page-view hidden">
+      <div class="page-shell">
+        <div id="collab-root" class="panel-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: SKILLS (#skills)                                            -->
+    <!-- =================================================================== -->
+    <section id="view-skills" class="page-view hidden">
+      <div class="page-shell">
         <div class="panel-grid">
-          <!-- Hero Blue Gradient Header -->
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
             <div class="max-w-5xl space-y-5">
               <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">03 / SKILLS</p>
@@ -1080,11 +1037,9 @@
             </div>
           </div>
 
-          <!-- Tools & AI Stack Matrix Panel (Archkiln 4-Col Pillar Grid) -->
           <div class="col-span-12 panel surface-paper p-7 sm:p-10 lg:p-12 space-y-8">
-            <div class="flex items-end justify-between border-b border-hairline pb-4">
+            <div class="border-b border-hairline pb-4">
               <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">Tools &amp; AI Stack&nbsp;Matrix</h2>
-              <span class="text-[11px] uppercase tracking-[0.1em] text-muted tabular">04 STACKS</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-hairline">
@@ -1130,13 +1085,9 @@
             </div>
           </div>
 
-          <!-- Copywriting Spotlight Panel -->
           <div class="col-span-12 panel surface-paper p-7 sm:p-10 lg:p-12 space-y-8">
             <div class="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
-              <div class="space-y-1">
-                <span class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt">COPYWRITING SPOTLIGHT</span>
-                <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">Clarity over&nbsp;buzzwords.</h2>
-              </div>
+              <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">Clarity over&nbsp;buzzwords.</h2>
 
               <div class="inline-flex items-center gap-2" role="group" aria-label="Comparison display mode">
                 <button
@@ -1160,7 +1111,6 @@
 
             <div id="copy-samples-container" class="space-y-6"></div>
 
-            <!-- 3 Editorial Principles -->
             <div class="grid grid-cols-1 md:grid-cols-3 border-t border-b border-hairline divide-y md:divide-y-0 md:divide-x divide-hairline">
               <div class="py-6 md:pr-6">
                 <span class="text-xs font-semibold text-cobalt tabular">01.</span>
@@ -1177,14 +1127,15 @@
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 5: ACHIEVEMENTS (#achievements) — ARCHKILN BENTO 7/5 + 5/7     -->
-      <!-- =================================================================== -->
-      <section id="view-achievements" class="page-view hidden">
+    <!-- =================================================================== -->
+    <!-- VIEW 5: ACHIEVEMENTS (#achievements) — CLEAN BENTO 7/5 + 5/7        -->
+    <!-- =================================================================== -->
+    <section id="view-achievements" class="page-view hidden">
+      <div class="page-shell">
         <div class="panel-grid">
-          <!-- Hero Blue Gradient Header -->
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
             <div class="max-w-5xl space-y-5">
               <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">04 / ACHIEVEMENTS</p>
@@ -1197,17 +1148,10 @@
             </div>
           </div>
 
-          <!-- 01: Featured Hero Blue Gradient Card (7 cols) -->
+          <!-- 01: Featured Deep Blue Gradient Card (7 cols) -->
           <article class="col-span-12 md:col-span-7 panel bento-card bento-dark surface-deep-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
-            <div class="space-y-6">
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-1">
-                  <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltIce tabular">2026 / LEADERSHIP</span>
-                  <span class="block text-[11px] uppercase tracking-[0.08em] text-white/55">AMBASSADOR PROGRAM</span>
-                </div>
-                <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-white/20 group-hover:text-cobaltIce/55 transition-colors tabular select-none">01</span>
-              </div>
-
+            <div class="space-y-5">
+              <span class="inline-block text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltIce tabular">2026</span>
               <div class="space-y-3">
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-white">
                   Google Student Ambassador &amp;&nbsp;Trainer
@@ -1217,24 +1161,15 @@
                 </p>
               </div>
             </div>
-
-            <div class="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-white/60">
-              <span>Google Student Ambassador Vietnam</span>
-              <span class="text-cobaltIce">RMIT HCMC</span>
+            <div class="pt-4 border-t border-white/15 text-[11px] uppercase tracking-[0.08em] text-white/60">
+              Google Student Ambassador Vietnam · RMIT HCMC
             </div>
           </article>
 
           <!-- 02: Crisp Paper Card (5 cols) -->
           <article class="col-span-12 md:col-span-5 panel bento-card surface-paper p-8 sm:p-10 flex flex-col justify-between gap-10 group">
-            <div class="space-y-6">
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-1">
-                  <span class="block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">2025 / WRITING</span>
-                  <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">INTENSIVE PROGRAM</span>
-                </div>
-                <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/30 transition-colors tabular select-none">02</span>
-              </div>
-
+            <div class="space-y-5">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">2025</span>
               <div class="space-y-3">
                 <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
                   Deep Writing Mastery&nbsp;K01
@@ -1244,24 +1179,15 @@
                 </p>
               </div>
             </div>
-
-            <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-muted">
-              <span>Vũ Trụ Creator</span>
-              <span>Editorial Craft</span>
+            <div class="pt-4 border-t border-hairline text-[11px] uppercase tracking-[0.08em] text-muted">
+              Vũ Trụ Creator
             </div>
           </article>
 
           <!-- 03: Crisp Surface Card (5 cols) -->
           <article class="col-span-12 md:col-span-5 panel bento-card surface-surface p-8 sm:p-10 flex flex-col justify-between gap-10 group">
-            <div class="space-y-6">
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-1">
-                  <span class="block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">COMPLETED / COMMUNITY</span>
-                  <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">PRACTICAL COURSE</span>
-                </div>
-                <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/30 transition-colors tabular select-none">03</span>
-              </div>
-
+            <div class="space-y-5">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">Completed</span>
               <div class="space-y-3">
                 <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
                   Facebook Community&nbsp;Building
@@ -1271,24 +1197,15 @@
                 </p>
               </div>
             </div>
-
-            <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-muted">
-              <span>Facebook Communities</span>
-              <span>Operations &amp; Growth</span>
+            <div class="pt-4 border-t border-hairline text-[11px] uppercase tracking-[0.08em] text-muted">
+              Community Operations
             </div>
           </article>
 
           <!-- 04: Mist Blue Gradient Card (7 cols) -->
           <article class="col-span-12 md:col-span-7 panel bento-card surface-mist-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
-            <div class="space-y-6">
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-1">
-                  <span class="block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">CERTIFIED / LANGUAGE &amp; TEACHING</span>
-                  <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">DUAL CREDENTIALS</span>
-                </div>
-                <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/30 transition-colors tabular select-none">04</span>
-              </div>
-
+            <div class="space-y-5">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">Certified</span>
               <div class="space-y-3">
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-ink group-hover:text-cobalt transition-colors">
                   IELTS 7.5 &amp; Australian International&nbsp;TESOL
@@ -1298,101 +1215,57 @@
                 </p>
               </div>
             </div>
-
-            <div class="pt-5 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.08em] text-muted">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink font-medium tabular">IELTS 7.5</span>
-                <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink font-medium">AIT TESOL</span>
-              </div>
-              <span>Cross-Market Communication</span>
+            <div class="pt-4 border-t border-ink/15 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.08em]">
+              <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink font-medium tabular">IELTS 7.5</span>
+              <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink font-medium">AIT TESOL</span>
             </div>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social) — CONSISTENT BENTO 7/5 + 5/7 -->
-      <!-- =================================================================== -->
-      <section id="view-social" class="page-view hidden">
+    <!-- =================================================================== -->
+    <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social) — 3 ITEMS (12 + 5/7 BENTO)   -->
+    <!-- =================================================================== -->
+    <section id="view-social" class="page-view hidden">
+      <div class="page-shell">
         <div class="panel-grid">
-          <!-- Hero Blue Gradient Header -->
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
             <div class="max-w-5xl space-y-5">
               <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">05 / SOCIAL CONTRIBUTIONS</p>
               <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
-                Community, Speaking &amp;&nbsp;Volunteering.
+                Speaking, Community &amp;&nbsp;Volunteering.
               </h1>
               <p class="blur-fade text-lg sm:text-2xl text-white/80 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
-                Peer training, guest speaking, learner communities, and hands-on volunteering that shaped how I communicate and&nbsp;collaborate.
+                Guest speaking, learner communities, and hands-on volunteering that shaped how I communicate and&nbsp;collaborate.
               </p>
             </div>
           </div>
 
-          <!-- 01: Featured Deep Blue Gradient Card (7 cols) -->
-          <article class="col-span-12 md:col-span-7 panel bento-card bento-dark surface-deep-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
-            <div class="space-y-6">
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-1">
-                  <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltIce tabular">2026 / PEER TRAINING</span>
-                  <span class="block text-[11px] uppercase tracking-[0.08em] text-white/55">CAMPUS LEADERSHIP</span>
-                </div>
-                <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-white/20 group-hover:text-cobaltIce/55 transition-colors tabular select-none">01</span>
-              </div>
-
-              <div class="space-y-3">
+          <!-- 01: Full-Width Featured Deep Blue Anchor Card (12 cols) -->
+          <article class="col-span-12 panel bento-card bento-dark surface-deep-blue has-grain p-8 sm:p-10 lg:p-12 group">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <span class="inline-block text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltIce tabular">Oct 2024</span>
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-white">
-                  Google Student Ambassador&nbsp;Vietnam
+                  Guest Speaker — "Podcast for Beginners"&nbsp;Webinar
                 </h2>
-                <p class="text-[15.5px] leading-[1.7] text-white/80 max-w-xl">
-                  Led peer training sessions and coordinated campus events at RMIT Ho Chi Minh City under the Google Student Ambassador Vietnam&nbsp;Program.
-                </p>
               </div>
-            </div>
-
-            <div class="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-white/60">
-              <span>RMIT HCMC</span>
-              <span class="text-cobaltIce">Peer Training &amp; Events</span>
+              <div class="lg:col-span-7 space-y-6">
+                <p class="text-[15.5px] leading-[1.72] text-white/80">
+                  Invited by Mrs. Trang Phan for my first guest speaker role to share practical lessons from creating podcasts for beginners. It sharpened how I organize information, present clearly, and respond flexibly to live audience&nbsp;questions.
+                </p>
+                <div class="pt-4 border-t border-white/15 text-[11px] uppercase tracking-[0.08em] text-white/60">
+                  Invited by Mrs. Trang Phan
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- 02: Crisp Paper Card (5 cols) -->
           <article class="col-span-12 md:col-span-5 panel bento-card surface-paper p-8 sm:p-10 flex flex-col justify-between gap-10 group">
-            <div class="space-y-6">
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-1">
-                  <span class="block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">OCT 2024 / GUEST SPEAKER</span>
-                  <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">WEBINAR SESSION</span>
-                </div>
-                <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/30 transition-colors tabular select-none">02</span>
-              </div>
-
-              <div class="space-y-3">
-                <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
-                  "Podcast for Beginners"&nbsp;Webinar
-                </h2>
-                <p class="text-[15px] leading-[1.7] text-body">
-                  Invited by Mrs. Trang Phan for my first guest speaker role to share practical lessons from creating podcasts for beginners. It sharpened how I organize information, present clearly, and respond flexibly to live audience&nbsp;questions.
-                </p>
-              </div>
-            </div>
-
-            <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-muted">
-              <span>Invited by Mrs. Trang Phan</span>
-              <span>Public Speaking &amp; Q&amp;A</span>
-            </div>
-          </article>
-
-          <!-- 03: Crisp Surface Card (5 cols) -->
-          <article class="col-span-12 md:col-span-5 panel bento-card surface-surface p-8 sm:p-10 flex flex-col justify-between gap-10 group">
-            <div class="space-y-6">
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-1">
-                  <span class="block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">2023 – 2024 / COMMUNITY</span>
-                  <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">MENTORSHIP &amp; MODERATION</span>
-                </div>
-                <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/30 transition-colors tabular select-none">03</span>
-              </div>
-
+            <div class="space-y-5">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">2023 – 2024</span>
               <div class="space-y-3">
                 <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
                   English Learner Community &amp;&nbsp;Mentorship
@@ -1402,24 +1275,15 @@
                 </p>
               </div>
             </div>
-
-            <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-muted">
-              <span>Bino Academy</span>
-              <span>Discord Community</span>
+            <div class="pt-4 border-t border-hairline text-[11px] uppercase tracking-[0.08em] text-muted">
+              Bino Academy · Discord
             </div>
           </article>
 
-          <!-- 04: Mist Blue Gradient Card (7 cols) -->
+          <!-- 03: Mist Blue Gradient Card (7 cols) -->
           <article class="col-span-12 md:col-span-7 panel bento-card surface-mist-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
-            <div class="space-y-6">
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-1">
-                  <span class="block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">NOV 2019 / VOLUNTEERING</span>
-                  <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">TRANG AN, NINH BINH</span>
-                </div>
-                <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/30 transition-colors tabular select-none">04</span>
-              </div>
-
+            <div class="space-y-5">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">Nov 2019</span>
               <div class="space-y-3">
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-ink group-hover:text-cobalt transition-colors">
                   Volunteer Tour Guide for Australian&nbsp;Soldiers
@@ -1429,9 +1293,8 @@
                 </p>
               </div>
             </div>
-
-            <div class="pt-5 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.08em] text-muted">
-              <span>Mentor: Mrs. Trang Phan</span>
+            <div class="pt-4 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.08em] text-muted">
+              <span>Trang An, Ninh Binh · Mentor: Mrs. Trang Phan</span>
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink">Presentation</span>
                 <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink">Teamwork</span>
@@ -1440,14 +1303,15 @@
             </div>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 7: CONTACT (#contact)                                          -->
-      <!-- =================================================================== -->
-      <section id="view-contact" class="page-view hidden">
+    <!-- =================================================================== -->
+    <!-- VIEW 7: CONTACT (#contact)                                          -->
+    <!-- =================================================================== -->
+    <section id="view-contact" class="page-view hidden">
+      <div class="page-shell">
         <div class="panel-grid">
-          <!-- Hero Blue Gradient Header -->
           <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
             <div class="max-w-5xl space-y-5">
               <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">06 / CONTACT</p>
@@ -1460,10 +1324,9 @@
             </div>
           </div>
 
-          <!-- Work Email Panel (6 cols) -->
           <div class="col-span-12 md:col-span-6 panel surface-paper p-8 sm:p-10 flex flex-col justify-between gap-8">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">WORK EMAIL</span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Work Email</span>
               <p id="work-email-text" class="text-xl sm:text-2xl font-medium text-ink mt-2 break-all">
                 dat.work277@gmail.com
               </p>
@@ -1489,10 +1352,9 @@
             </div>
           </div>
 
-          <!-- Direct Channels Panel (6 cols): Phone, WhatsApp, Zalo, Facebook -->
           <div class="col-span-12 md:col-span-6 panel surface-surface p-8 sm:p-10 flex flex-col justify-between gap-8">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">DIRECT CHANNELS</span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Direct Channels</span>
               <p id="work-phone-text" class="text-xl sm:text-2xl font-medium text-ink mt-2 tabular">
                 0975 139 766
               </p>
@@ -1542,7 +1404,6 @@
             </div>
           </div>
 
-          <!-- LinkedIn Panel (6 cols) -->
           <a
             href="https://www.linkedin.com/in/dat-nguyen-479b2b215/"
             target="_blank"
@@ -1550,7 +1411,7 @@
             class="col-span-12 md:col-span-6 panel surface-surface p-8 sm:p-10 flex flex-col justify-between gap-8 group hover:bg-paper transition-colors"
           >
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">LINKEDIN</span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">LinkedIn</span>
               <p class="text-xl sm:text-2xl font-medium text-ink mt-2 group-hover:text-cobalt transition-colors">
                 Connect on LinkedIn ↗
               </p>
@@ -1563,7 +1424,6 @@
             </span>
           </a>
 
-          <!-- View & Download CV Panel (6 cols) -->
           <a
             href="https://drive.google.com/drive/folders/1vZr9IrxWe00qK8VnG7dNX_yFeyD9RfUe"
             target="_blank"
@@ -1571,7 +1431,7 @@
             class="col-span-12 md:col-span-6 panel surface-mist-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-8 group"
           >
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">CURRICULUM VITAE</span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Curriculum Vitae</span>
               <p class="text-xl sm:text-2xl font-medium text-ink mt-2 group-hover:text-cobalt transition-colors">
                 View &amp; Download CV ↗
               </p>
@@ -1584,13 +1444,15 @@
             </span>
           </a>
         </div>
-      </section>
+      </div>
+    </section>
 
-    </main>
+  </main>
 
-    <!-- ===================================================================== -->
-    <!-- COMPACT GLOBAL FOOTER PANEL                                           -->
-    <!-- ===================================================================== -->
+  <!-- ===================================================================== -->
+  <!-- COMPACT GLOBAL FOOTER PANEL                                           -->
+  <!-- ===================================================================== -->
+  <div class="page-shell pt-0">
     <footer class="panel surface-dark border border-white/10">
       <div class="px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
@@ -1610,152 +1472,6 @@
         </button>
       </div>
     </footer>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- CLEAN MINIMALIST 3-TAB CASE STUDY MODAL                               -->
-  <!-- ===================================================================== -->
-  <div
-    id="case-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ground/80 backdrop-blur-[3px]"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-  >
-    <div class="view-enter w-full max-w-2xl rounded-[4px] bg-surface border border-ink/20 max-h-[90vh] flex flex-col overflow-hidden">
-      <!-- Header -->
-      <div class="px-6 sm:px-8 py-6 border-b border-hairline flex items-start justify-between gap-4">
-        <div>
-          <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular" id="modal-meta"></div>
-          <h3 id="modal-title" class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink mt-1"></h3>
-          <p id="modal-role" class="text-xs text-muted mt-1"></p>
-          <p id="modal-brands" class="text-xs text-body mt-1 hidden"></p>
-        </div>
-        <button
-          type="button"
-          onclick="closeCaseModal()"
-          class="w-9 h-9 bg-surface text-ink text-sm font-medium flex items-center justify-center shrink-0 arch-btn"
-          aria-label="Close case study modal"
-        >
-          ✕
-        </button>
-      </div>
-
-      <!-- Clean Horizontal Underline Tab Bar -->
-      <div class="px-6 sm:px-8 border-b border-hairline flex flex-wrap gap-6 bg-paper" role="tablist">
-        <button
-          type="button"
-          role="tab"
-          id="modal-tab-0"
-          onclick="selectModalTab(0)"
-          class="py-3.5 text-[11px] font-semibold uppercase tracking-[0.08em] border-b-2 border-cobalt text-ink cursor-pointer"
-        >
-          01 Context &amp; Problem
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="modal-tab-1"
-          onclick="selectModalTab(1)"
-          class="py-3.5 text-[11px] font-medium uppercase tracking-[0.08em] border-b-2 border-transparent text-muted hover:text-ink cursor-pointer"
-        >
-          02 Copy &amp; Approach
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="modal-tab-2"
-          onclick="selectModalTab(2)"
-          class="py-3.5 text-[11px] font-medium uppercase tracking-[0.08em] border-b-2 border-transparent text-muted hover:text-ink cursor-pointer"
-        >
-          03 Deliverables &amp; Results
-        </button>
-      </div>
-
-      <!-- Tab Body -->
-      <div class="p-6 sm:p-8 overflow-y-auto flex-1">
-        <div id="modal-tab-heading" class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt mb-3"></div>
-        <p id="modal-tab-body" class="text-[15.5px] leading-[1.72] text-body"></p>
-      </div>
-
-      <!-- Prev / Next Controls -->
-      <div class="px-6 sm:px-8 py-4 border-t border-hairline bg-paper flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onclick="navigateCaseModal(-1)"
-          class="bg-surface text-ink text-xs font-medium uppercase tracking-[0.06em] px-4 py-2 arch-btn"
-        >
-          ← Prev
-        </button>
-        <span id="modal-counter" class="text-xs font-medium text-muted tabular">1 / 5</span>
-        <button
-          type="button"
-          onclick="navigateCaseModal(1)"
-          class="btn-arch-primary text-xs font-semibold uppercase tracking-[0.06em] px-4 py-2"
-        >
-          Next →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- CLEAN MINIMALIST LIGHTBOX FOR EXPERIENCE VISUALS (1:1 SQUARE)         -->
-  <!-- ===================================================================== -->
-  <div
-    id="lightbox-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ground/85 backdrop-blur-[3px]"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="lightbox-title"
-  >
-    <div class="view-enter w-full max-w-xl rounded-[4px] bg-surface border border-ink/20 max-h-[92vh] overflow-y-auto">
-      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between gap-4">
-        <div>
-          <h3 id="lightbox-title" class="font-medium text-lg text-ink"></h3>
-          <p id="lightbox-subtitle" class="text-xs text-muted mt-0.5"></p>
-        </div>
-        <button
-          type="button"
-          onclick="closeLightbox()"
-          class="w-9 h-9 bg-surface text-ink text-sm font-medium flex items-center justify-center shrink-0 arch-btn"
-          aria-label="Close visual preview"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="p-4 sm:p-6 bg-paper">
-        <div class="aspect-square rounded-[2px] bg-[#0B1222] overflow-hidden relative">
-          <img
-            id="lightbox-img"
-            src=""
-            data-base=""
-            data-try-index="0"
-            data-fallback-id="lightbox-fallback"
-            alt=""
-            class="w-full h-full object-cover block"
-            onerror="tryNextImageSource(this, this.dataset.base)"
-          />
-          <div id="lightbox-fallback" class="hidden absolute inset-0 bg-[#0B1222] text-white/50 p-8 items-center justify-center text-center">
-            <span id="lightbox-fb-path" class="text-xs tracking-[0.03em]"></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="px-6 py-4 border-t border-hairline bg-surface flex flex-wrap items-center justify-between gap-3">
-        <span id="lightbox-period" class="text-xs text-muted tabular"></span>
-        <a
-          id="lightbox-brand-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] px-4 py-2 btn-arch-primary"
-        >
-          Visit Partner <span>↗</span>
-        </a>
-      </div>
-    </div>
   </div>
 
   <!-- ===================================================================== -->
@@ -1809,7 +1525,7 @@
     }
 
     // =========================================================================
-    // 1B. SCROLL & VIEW-ENTER BLUR FADE-IN OBSERVER
+    // 2. BLUR FADE-IN OBSERVER (HERO QUOTE & SECTION HEADERS)
     // =========================================================================
     let blurFadeObserver = null;
     let blurFadeRunId = 0;
@@ -1848,8 +1564,8 @@
               });
             },
             {
-              threshold: 0.15,
-              rootMargin: '0px 0px -50px 0px',
+              threshold: 0.05,
+              rootMargin: '0px 0px -20px 0px',
             }
           );
 
@@ -1859,7 +1575,206 @@
     }
 
     // =========================================================================
-    // 2. HASH ROUTER (7 SPA VIEWS)
+    // 3. EXPERIENCE & COLLABORATION DATA (100% VERIFIED REAL DATA)
+    // =========================================================================
+    const experiences = [
+      {
+        id: 'advant',
+        period: 'Jun 2026 - Present',
+        partner: 'Advant Labs',
+        role: 'Social Media & Communication Associate',
+        location: 'Ho Chi Minh City',
+        type: 'Full-time',
+        current: true,
+        url: 'https://advant.ai',
+        imageBase: 'exp-advant',
+        summary:
+          "Partnered with Advant Labs and luxury hospitality partners including <strong>InterContinental Ishigaki, Six Senses Shaharut, Cottar's Safaris, and Song Saa Private Island</strong> on monthly social calendars, hooks, event campaigns, SEO blogs, Mailchimp/WordPress newsletters, and performance reviews.",
+        tools: ['Meta Ads', 'Google Ads', 'SEO Blogs', 'Mailchimp', 'WordPress', 'AI Visual Workflows'],
+        projects: [
+          {
+            num: '01',
+            shortLabel: 'Luxury Hospitality',
+            title: 'Luxury Hospitality Portfolio',
+            category: 'Hospitality',
+            period: 'Jun 2026 - Present',
+            scope: 'Social Media & Communication Associate',
+            partners: "Song Saa Private Island, InterContinental Ishigaki Resort, Six Senses Shaharut, Cottar's Safaris",
+            context:
+              'Luxury hospitality partners require restrained, emotionally resonant copy without cliches, while adhering to strict brand guidelines across multiple international markets.',
+            approach:
+              'Paired seasonal, event-driven campaigns with crisp editorial writing that highlights concrete guest experiences (architecture, nature, local culture) instead of generic promotional adjectives.',
+            deliverables:
+              'Monthly social calendars, campaign hooks, SEO blog posts, email newsletters in Mailchimp and WordPress, and regular partner performance reviews translating data into next-cycle optimizations.',
+          },
+          {
+            num: '02',
+            shortLabel: 'OxyFi',
+            title: 'OxyFi',
+            category: 'Fintech',
+            period: '2026',
+            scope: 'Brand Positioning & UX/UI Contributor',
+            partners: '',
+            context:
+              'The existing website and visual identity lacked the trust signals needed for a Vietnamese fintech partner, and the legacy color palette risked visual confusion with major transport and finance competitors.',
+            approach:
+              'Proposed a minimalist bamboo visual direction symbolizing resilience and steady growth, modernized the color palette, and restructured core USPs for immediate clarity in the hero slider.',
+            deliverables:
+              'Brand positioning deck, website UX/UI audit, color palette exploration, moodboard, and minimalist bamboo key visual and mascot concepts.',
+          },
+          {
+            num: '03',
+            shortLabel: 'TDStamp Vietnam',
+            title: 'TDStamp Vietnam',
+            category: 'B2B',
+            period: '2026 - 2027',
+            scope: 'Social Strategy & Bilingual Copywriter',
+            partners: '',
+            context:
+              'Our B2B partner did not have a library of real product or lifestyle footage, while AI video generation carried tight quota limits and required time-consuming iterations.',
+            approach:
+              'Recommended shifting production to bilingual (Vietnamese/English) Static and Carousel posts on Facebook and repurposing them directly for TikTok Photo Mode, protecting visual quality and publishing consistency.',
+            deliverables:
+              'Full fanpage audit, bilingual positioning update, and Q1 2027 content package (10 bilingual posts with visual prompts, cover design guidelines, and product mockup directions).',
+          },
+        ],
+      },
+      {
+        id: 'adjunct',
+        period: 'Mar 2026 - Present',
+        partner: 'Adjunct Intelligence Podcast',
+        role: 'Freelance Social Media Manager & Audio/Video Editor',
+        location: 'Remote',
+        type: 'Freelance / Part-time',
+        current: true,
+        url: 'https://adjunctintelligence.com',
+        imageBase: 'exp-adjunct',
+        summary:
+          'Partnered with Adjunct Intelligence on end-to-end post-production per SOP and Season 3 (30 episodes) via Notion. <strong>Integrated Gemini</strong> to script short clips, hooks, captions, and AI visual B-roll prompts.',
+        tools: ['Gemini Workflows', 'Notion SOPs', 'Premiere Pro', 'Short-Form Clips', 'AI B-Roll'],
+        collaboration: {
+          context:
+            'A 30-episode Season 3 podcast focused on AI in higher education needed long-form technical discussions converted into accessible, visually engaging social clips.',
+          approach:
+            'Integrated Gemini directly into our partner workflow to extract highlights, draft short-clip scripts, write on-screen hooks and captions, and generate visual prompts for AI-illustrated B-roll.',
+          deliverables:
+            "End-to-end post-production following a documented SOP, Season 3 publishing coordination via Notion, and promotional copy and clip packages for episodes including Betrayal, The Conjurer's Apprentice, and My AI team invented an audit.",
+        },
+      },
+      {
+        id: 'educap',
+        period: 'Mar 2025 - Mar 2026',
+        partner: 'EDUCAP | AIT TESOL',
+        role: 'Marketing Executive',
+        location: 'Ho Chi Minh City',
+        type: 'Full-time',
+        current: false,
+        url: 'https://www.facebook.com/AustralianTESOLVN',
+        imageBase: 'exp-educap',
+        summary:
+          'Partnered with EDUCAP on multi-channel content strategies (website, social, email, PR, video, landing pages), five-pillar messaging, on-page SEO, and recurring TESOL campaigns.',
+        tools: ['Multi-Channel Strategy', 'On-Page SEO', 'Email & PR', 'Landing Pages', 'Campaign Copy'],
+        collaboration: {
+          context:
+            'Our education partner needed a cohesive brand narrative for flagship TESOL certification programs across Hanoi and Ho Chi Minh City, targeting young professionals and career changers.',
+          approach:
+            'Structured all messaging around five core pillars (Method, Outcome, Program, Credential, Community) and applied on-page SEO to strengthen organic discovery.',
+          deliverables:
+            "Multi-channel content strategy (website, social, email, PR, video, landing pages) and recurring campaigns including TESOL in Action, Educator's Edge, Weekend TESOL, and Experience Day.",
+        },
+      },
+      {
+        id: 'brooklyn',
+        period: 'Jun 2024 - Jul 2025',
+        partner: 'Brooklyn Kể Chuyện',
+        role: 'Social Media Manager',
+        location: 'Hanoi, Hybrid',
+        type: 'Full-time',
+        current: false,
+        url: 'https://www.facebook.com/brooklynkechuyen',
+        imageBase: 'exp-brooklyn',
+        summary:
+          'Partnered across Facebook, TikTok, and YouTube (Meta Business Suite, TikTok Studio, YouTube Studio) and edited Reels, TikToks, and Shorts in CapCut, Canva, and Premiere Pro.',
+        tools: ['Meta Business Suite', 'TikTok Studio', 'YouTube Studio', 'CapCut', 'Canva', 'Premiere Pro'],
+        collaboration: {
+          context:
+            'Maintaining a cohesive voice and steady short-form publishing cadence across Facebook, TikTok, and YouTube.',
+          approach:
+            'Managed publishing and analytics reviews natively across Meta Business Suite, TikTok Studio, and YouTube Studio while adapting pacing and framing for vertical short-form audiences.',
+          deliverables:
+            'Cross-platform channel management across Facebook, TikTok, and YouTube, alongside edited Reels, TikToks, and Shorts produced in CapCut, Canva, and Premiere Pro.',
+        },
+      },
+      {
+        id: 'nina',
+        period: 'Nov 2024 - Feb 2025',
+        partner: 'NINA Group',
+        role: 'Content Marketing Intern',
+        location: 'Ho Chi Minh City',
+        type: 'Internship',
+        current: false,
+        url: '',
+        imageBase: 'exp-nina',
+        summary:
+          'Partnered on Facebook content for Nina Studio & Venue and supported on-set production and BTS photography with Vietnamese artists.',
+        tools: ['Facebook Content', 'On-Set Production', 'BTS Photography'],
+        collaboration: {
+          context:
+            'Supporting social presence for Nina Studio & Venue while coordinating alongside active studio booking and production schedules.',
+          approach:
+            'Paired concise Facebook copy with hands-on on-set support to capture authentic behind-the-scenes moments during studio sessions.',
+          deliverables:
+            'Facebook content for Nina Studio & Venue, on-set production assistance, and behind-the-scenes photography featuring Vietnamese artists.',
+        },
+      },
+      {
+        id: 'bino',
+        period: 'Sep 2023 - Jun 2024',
+        partner: 'Bino Chém Tiếng Anh',
+        role: 'Content Moderator & Social Media',
+        location: 'Hanoi, Remote',
+        type: 'Freelance / Part-time',
+        current: false,
+        url: 'https://www.facebook.com/binochemtienganh',
+        imageBase: 'exp-bino',
+        summary:
+          'Partnered on English-learning and lifestyle content for Facebook, TikTok, and Bino Academy, driving strong organic engagement alongside AI-assisted advertorial copy and Discord community support.',
+        tools: ['Facebook & TikTok', 'AI-Assisted Copy', 'Discord Moderation', 'Community Support'],
+        collaboration: {
+          context:
+            'Growing relatable organic engagement for an English-learning and lifestyle audience across social platforms and learner spaces.',
+          approach:
+            'Combined practical English-learning angles with lifestyle storytelling, supported by AI-assisted advertorial copywriting and active daily Discord moderation.',
+          deliverables:
+            'Facebook, TikTok, and Bino Academy content, AI-assisted advertorial copy, and ongoing Discord community moderation for Vietnamese English learners.',
+        },
+      },
+      {
+        id: 'efuture',
+        period: 'Jul 2021 - Feb 2022',
+        partner: 'E-Future',
+        role: 'Marketing Intern',
+        location: 'Remote / On-site',
+        type: 'Internship',
+        current: false,
+        url: 'https://www.facebook.com/Efuture.vn',
+        imageBase: 'exp-efuture',
+        summary:
+          'Partnered on cross-border e-commerce market research and product copy/visual preparation for Amazon and website listings.',
+        tools: ['Market Research', 'Amazon Listings', 'Product Copy', 'Visual Preparation'],
+        collaboration: {
+          context:
+            'Preparing cross-border e-commerce product listings for international shoppers on Amazon and brand websites.',
+          approach:
+            'Conducted market research to understand category positioning and aligned product messaging and visual assets with e-commerce buyer expectations.',
+          deliverables:
+            'Cross-border e-commerce market research reports and product copy and visual preparation for Amazon and website listings.',
+        },
+      },
+    ];
+
+    // =========================================================================
+    // 4. HASH ROUTER (7 MAIN VIEWS + #collab/:id)
     // =========================================================================
     const ROUTES = ['home', 'about', 'experience', 'skills', 'achievements', 'social', 'contact'];
     const ROUTE_LABELS = {
@@ -1873,26 +1788,52 @@
     };
 
     let currentRoute = 'home';
+    let currentCollabId = 'advant';
+    let activeAgencySlide = 0;
 
-    function getRouteFromHash() {
-      const hash = window.location.hash.replace('#', '').toLowerCase();
-      return ROUTES.includes(hash) ? hash : 'home';
+    function parseHashRoute() {
+      const raw = window.location.hash.replace(/^#/, '').toLowerCase();
+      if (raw.startsWith('collab/')) {
+        const id = raw.slice('collab/'.length);
+        const exists = experiences.some((e) => e.id === id);
+        if (exists) return { route: 'collab', collabId: id };
+        return { route: 'experience', collabId: null };
+      }
+      return { route: ROUTES.includes(raw) ? raw : 'home', collabId: null };
     }
 
-    function navigateTo(route, pushHash = true) {
-      if (!ROUTES.includes(route)) route = 'home';
-      currentRoute = route;
+    function navigateTo(route, pushHash = true, collabId = null) {
+      let targetViewId = 'view-' + route;
+      let nextHash = '#' + route;
 
-      if (pushHash && window.location.hash !== '#' + route) {
-        window.location.hash = route;
+      if (route === 'collab') {
+        const validId = experiences.some((e) => e.id === collabId) ? collabId : experiences[0].id;
+        currentCollabId = validId;
+        targetViewId = 'view-collab';
+        nextHash = '#collab/' + validId;
+      } else if (!ROUTES.includes(route)) {
+        route = 'home';
+        targetViewId = 'view-home';
+        nextHash = '#home';
       }
 
+      currentRoute = route;
+
+      if (pushHash && window.location.hash !== nextHash) {
+        window.location.hash = nextHash;
+      }
+
+      if (route === 'collab') {
+        renderCollaborationView(currentCollabId);
+      }
+
+      const allViews = [...ROUTES, 'collab'];
       let activeViewEl = null;
 
-      ROUTES.forEach((r) => {
+      allViews.forEach((r) => {
         const el = document.getElementById('view-' + r);
         if (!el) return;
-        if (r === route) {
+        if ('view-' + r === targetViewId) {
           activeViewEl = el;
           el.classList.remove('hidden');
           el.classList.remove('view-enter');
@@ -1904,19 +1845,22 @@
         }
       });
 
+      const activeNavRoute = route === 'collab' ? 'experience' : route;
+
       document.querySelectorAll('.nav-link').forEach((link) => {
-        link.classList.toggle('is-active', link.dataset.route === route);
+        link.classList.toggle('is-active', link.dataset.route === activeNavRoute);
       });
 
       document.querySelectorAll('[data-mobile-route]').forEach((link) => {
-        if (link.dataset.mobileRoute === route) {
+        if (link.dataset.mobileRoute === activeNavRoute) {
           link.classList.add('text-cobaltIce', 'font-medium');
         } else {
           link.classList.remove('text-cobaltIce', 'font-medium');
         }
       });
 
-      const nextIdx = (ROUTES.indexOf(route) + 1) % ROUTES.length;
+      const baseRouteForNext = route === 'collab' ? 'experience' : route;
+      const nextIdx = (ROUTES.indexOf(baseRouteForNext) + 1) % ROUTES.length;
       const nextRoute = ROUTES[nextIdx];
       const footerLabel = document.getElementById('footer-next-label');
       if (footerLabel) {
@@ -1927,24 +1871,24 @@
       initBlurFadeForView(activeViewEl);
     }
 
+    function openCollaboration(partnerId, slideIdx = 0) {
+      activeAgencySlide = slideIdx;
+      navigateTo('collab', true, partnerId);
+    }
+
     function goToNextView() {
-      const nextIdx = (ROUTES.indexOf(currentRoute) + 1) % ROUTES.length;
+      const baseRoute = currentRoute === 'collab' ? 'experience' : currentRoute;
+      const nextIdx = (ROUTES.indexOf(baseRoute) + 1) % ROUTES.length;
       navigateTo(ROUTES[nextIdx]);
     }
 
-    function scrollToHeroQuote() {
-      const target = document.getElementById('home-quote-band');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
     window.addEventListener('hashchange', () => {
-      navigateTo(getRouteFromHash(), false);
+      const parsed = parseHashRoute();
+      navigateTo(parsed.route, false, parsed.collabId);
     });
 
     // =========================================================================
-    // 3. MOBILE MENU TOGGLE
+    // 5. MOBILE MENU TOGGLE
     // =========================================================================
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileNav = document.getElementById('mobile-nav');
@@ -1961,22 +1905,22 @@
     }
 
     // =========================================================================
-    // 4. HOME HERO SLIDING RAIL: CONTINUOUS PARTNER MARQUEE
+    // 6. HERO SLIDING PARTNER RAIL (LINKS DIRECTLY TO COLLABORATIONS)
     // =========================================================================
     const marqueePartners = [
-      'Advant Labs',
-      'Song Saa Private Island',
-      'InterContinental Ishigaki',
-      'Six Senses Shaharut',
-      "Cottar's Safaris",
-      'OxyFi',
-      'TDStamp',
-      'EDUCAP | AIT TESOL',
-      'Adjunct Intelligence',
-      'Brooklyn Kể Chuyện',
-      'NINA Group',
-      'Bino Chém Tiếng Anh',
-      'E-Future',
+      { name: 'Advant Labs', targetId: 'advant', slide: 0 },
+      { name: 'Song Saa Private Island', targetId: 'advant', slide: 0 },
+      { name: 'InterContinental Ishigaki', targetId: 'advant', slide: 0 },
+      { name: 'Six Senses Shaharut', targetId: 'advant', slide: 0 },
+      { name: "Cottar's Safaris", targetId: 'advant', slide: 0 },
+      { name: 'OxyFi', targetId: 'advant', slide: 1 },
+      { name: 'TDStamp', targetId: 'advant', slide: 2 },
+      { name: 'EDUCAP | AIT TESOL', targetId: 'educap', slide: 0 },
+      { name: 'Adjunct Intelligence', targetId: 'adjunct', slide: 0 },
+      { name: 'Brooklyn Kể Chuyện', targetId: 'brooklyn', slide: 0 },
+      { name: 'NINA Group', targetId: 'nina', slide: 0 },
+      { name: 'Bino Chém Tiếng Anh', targetId: 'bino', slide: 0 },
+      { name: 'E-Future', targetId: 'efuture', slide: 0 },
     ];
 
     function renderPartnerMarquee() {
@@ -1986,16 +1930,16 @@
       const buildGroup = () =>
         marqueePartners
           .map(
-            (name) => `
+            (item) => `
           <div class="inline-flex items-center shrink-0">
             <button
               type="button"
-              onclick="navigateTo('experience')"
-              class="text-base sm:text-lg font-medium tracking-[0.04em] uppercase text-ink/85 hover:text-cobalt transition-colors px-6 sm:px-8 whitespace-nowrap cursor-pointer"
+              onclick="openCollaboration('${item.targetId}', ${item.slide})"
+              class="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-white/85 hover:text-cobaltIce transition-colors px-5 sm:px-7 whitespace-nowrap cursor-pointer"
             >
-              ${name}
+              ${item.name}
             </button>
-            <span class="text-cobalt font-normal text-sm select-none" aria-hidden="true">/</span>
+            <span class="text-cobaltIce/60 font-normal text-xs select-none" aria-hidden="true">/</span>
           </div>
         `
           )
@@ -2005,7 +1949,7 @@
     }
 
     // =========================================================================
-    // 5. HOME CAPABILITIES: INTERACTIVE DEEP BLUE LEDGER SHOWCASE
+    // 7. HOME CAPABILITIES: INTERACTIVE DEEP BLUE LEDGER SHOWCASE
     // =========================================================================
     const capabilities = [
       {
@@ -2075,10 +2019,7 @@
               <span class="text-[11px] tabular ${isActive ? 'text-cobaltIce' : 'text-white/35'}">${cap.num}</span>
               <span class="text-xs font-medium uppercase tracking-[0.1em]">${cap.label}</span>
             </span>
-            <span class="inline-flex items-center gap-2 text-xs tabular ${isActive ? 'text-cobaltIce' : 'text-white/35'}">
-              <span>${isActive ? 'ACTIVE' : ''}</span>
-              <span class="cap-plus text-sm leading-none" aria-hidden="true">+</span>
-            </span>
+            <span class="cap-plus text-sm leading-none ${isActive ? 'text-cobaltIce' : 'text-white/35'}" aria-hidden="true">+</span>
           </button>
         `;
         })
@@ -2086,102 +2027,8 @@
     }
 
     // =========================================================================
-    // 6. PROFESSIONAL EXPERIENCES: 7 PARTNER ENGAGEMENTS & LIGHTBOX
+    // 8. PROFESSIONAL EXPERIENCES LIST
     // =========================================================================
-    const experiences = [
-      {
-        id: 'advant',
-        period: 'Jun 2026 - Present',
-        partner: 'Advant Labs',
-        role: 'Social Media & Communication Associate',
-        location: 'Ho Chi Minh City',
-        type: 'Full-time',
-        current: true,
-        url: 'https://advant.ai',
-        imageBase: 'exp-advant',
-        summary:
-          "Partnered with Advant Labs and luxury hospitality partners including <strong>InterContinental Ishigaki, Six Senses Shaharut, Cottar's Safaris, and Song Saa Private Island</strong> on monthly social calendars, hooks, event campaigns, SEO blogs, Mailchimp/WordPress newsletters, and performance reviews.",
-      },
-      {
-        id: 'adjunct',
-        period: 'Mar 2026 - Present',
-        partner: 'Adjunct Intelligence Podcast',
-        role: 'Freelance Social Media Manager & Audio/Video Editor',
-        location: 'Remote',
-        type: 'Freelance / Part-time',
-        current: true,
-        url: 'https://adjunctintelligence.com',
-        imageBase: 'exp-adjunct',
-        summary:
-          'Partnered with Adjunct Intelligence on end-to-end post-production per SOP and Season 3 (30 episodes) via Notion. <strong>Integrated Gemini</strong> to script short clips, hooks, captions, and AI visual B-roll prompts.',
-      },
-      {
-        id: 'educap',
-        period: 'Mar 2025 - Mar 2026',
-        partner: 'EDUCAP | AIT TESOL',
-        role: 'Marketing Executive',
-        location: 'Ho Chi Minh City',
-        type: 'Full-time',
-        current: false,
-        url: 'https://www.facebook.com/AustralianTESOLVN',
-        imageBase: 'exp-educap',
-        summary:
-          'Partnered with EDUCAP on multi-channel content strategies (website, social, email, PR, video, landing pages), five-pillar messaging, on-page SEO, and recurring TESOL campaigns.',
-      },
-      {
-        id: 'brooklyn',
-        period: 'Jun 2024 - Jul 2025',
-        partner: 'Brooklyn Kể Chuyện',
-        role: 'Social Media Manager',
-        location: 'Hanoi, Hybrid',
-        type: 'Full-time',
-        current: false,
-        url: 'https://www.facebook.com/brooklynkechuyen',
-        imageBase: 'exp-brooklyn',
-        summary:
-          'Partnered across Facebook, TikTok, and YouTube (Meta Business Suite, TikTok Studio, YouTube Studio) and edited Reels, TikToks, and Shorts in CapCut, Canva, and Premiere Pro.',
-      },
-      {
-        id: 'nina',
-        period: 'Nov 2024 - Feb 2025',
-        partner: 'NINA Group',
-        role: 'Content Marketing Intern',
-        location: 'Ho Chi Minh City',
-        type: 'Internship',
-        current: false,
-        url: '',
-        imageBase: 'exp-nina',
-        summary:
-          'Partnered on Facebook content for Nina Studio & Venue and supported on-set production and BTS photography with Vietnamese artists.',
-      },
-      {
-        id: 'bino',
-        period: 'Sep 2023 - Jun 2024',
-        partner: 'Bino Chém Tiếng Anh',
-        role: 'Content Moderator & Social Media',
-        location: 'Hanoi, Remote',
-        type: 'Freelance / Part-time',
-        current: false,
-        url: 'https://www.facebook.com/binochemtienganh',
-        imageBase: 'exp-bino',
-        summary:
-          'Partnered on English-learning and lifestyle content for Facebook, TikTok, and Bino Academy, driving strong organic engagement alongside AI-assisted advertorial copy and Discord community support.',
-      },
-      {
-        id: 'efuture',
-        period: 'Jul 2021 - Feb 2022',
-        partner: 'E-Future',
-        role: 'Marketing Intern',
-        location: 'Remote / On-site',
-        type: 'Internship',
-        current: false,
-        url: 'https://www.facebook.com/Efuture.vn',
-        imageBase: 'exp-efuture',
-        summary:
-          'Partnered on cross-border e-commerce market research and product copy/visual preparation for Amazon and website listings.',
-      },
-    ];
-
     const expTypes = ['All', 'Full-time', 'Freelance / Part-time', 'Internship'];
     let activeExpFilter = 'All';
     let expNewestFirst = true;
@@ -2229,14 +2076,14 @@
       list.innerHTML = items
         .map((item) => {
           const fbId = `exp-fb-${item.id}`;
-          const linkBtn = item.url
+          const visitBtn = item.url
             ? `<a
               href="${item.url}"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 bg-surface text-ink text-xs font-medium uppercase tracking-[0.06em] px-4 py-2 arch-btn hover:bg-ink hover:text-white"
+              class="inline-flex items-center gap-1.5 bg-surface text-ink text-xs font-medium uppercase tracking-[0.06em] px-4 py-2.5 arch-btn hover:bg-ink hover:text-white"
             >
-              Visit Partner <span>↗</span>
+              Visit <span>↗</span>
             </a>`
             : '';
 
@@ -2263,24 +2110,25 @@
               </p>
 
               <div class="pt-1 flex flex-wrap items-center gap-3">
-                ${linkBtn}
+                ${visitBtn}
                 <button
                   type="button"
-                  onclick="openLightbox('${item.id}')"
-                  class="inline-flex items-center gap-1.5 bg-paper text-ink text-xs font-medium uppercase tracking-[0.06em] px-4 py-2 arch-btn group"
+                  onclick="openCollaboration('${item.id}', 0)"
+                  class="btn-arch-primary px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] group"
                 >
-                  View Visual <span class="arrow-glide">→</span>
+                  <span>Our Collaborations</span>
+                  <span class="arrow-glide">→</span>
                 </button>
               </div>
             </div>
 
-            <!-- Clean Sharp Unframed 1:1 Square Visual Slot (1080x1080) -->
+            <!-- 1:1 Square Visual Slot (Clicks through to Our Collaborations) -->
             <div class="lg:col-span-4">
               <button
                 type="button"
-                onclick="openLightbox('${item.id}')"
+                onclick="openCollaboration('${item.id}', 0)"
                 class="block w-full max-w-[380px] lg:max-w-none text-left group cursor-pointer rounded-[2px] bg-[#0B1222] aspect-square overflow-hidden relative"
-                aria-label="Open visual for ${item.partner}"
+                aria-label="Explore collaborations with ${item.partner}"
               >
                 <img
                   id="exp-img-${item.id}"
@@ -2303,322 +2151,264 @@
         .join('');
     }
 
-    function openLightbox(expId) {
-      const item = experiences.find((e) => e.id === expId);
-      if (!item) return;
+    // =========================================================================
+    // 9. OUR COLLABORATIONS DETAIL VIEW (SINGLE PAGE + ADVANT AGENCY CAROUSEL)
+    // =========================================================================
+    function renderCollaborationView(partnerId) {
+      const root = document.getElementById('collab-root');
+      if (!root) return;
 
-      document.getElementById('lightbox-title').textContent = `Partner: ${item.partner}`;
-      document.getElementById('lightbox-subtitle').textContent = `${item.role} / ${item.location}`;
-      document.getElementById('lightbox-period').textContent = `${item.period} / ${item.type}`;
-      document.getElementById('lightbox-fb-path').textContent = `images/${item.imageBase}.jpg`;
+      const idx = experiences.findIndex((e) => e.id === partnerId);
+      const item = idx >= 0 ? experiences[idx] : experiences[0];
+      const prevItem = experiences[(idx - 1 + experiences.length) % experiences.length];
+      const nextItem = experiences[(idx + 1) % experiences.length];
+      const isAgency = Array.isArray(item.projects) && item.projects.length > 0;
 
-      const img = document.getElementById('lightbox-img');
-      const fb = document.getElementById('lightbox-fallback');
-      img.classList.remove('hidden');
-      fb.classList.add('hidden');
-      fb.classList.remove('flex');
-
-      const cardImg = document.getElementById(`exp-img-${item.id}`);
-      img.dataset.base = item.imageBase;
-      if (cardImg && !cardImg.classList.contains('hidden') && cardImg.complete && cardImg.naturalWidth > 0) {
-        img.dataset.tryIndex = cardImg.dataset.tryIndex || '0';
-        img.src = cardImg.src;
-      } else {
-        img.dataset.tryIndex = '0';
-        img.src = `images/${item.imageBase}.jpg`;
-      }
-      img.alt = `${item.partner} visual`;
-
-      const link = document.getElementById('lightbox-brand-link');
-      if (item.url) {
-        link.href = item.url;
-        link.classList.remove('hidden');
-        link.classList.add('inline-flex');
-      } else {
-        link.classList.add('hidden');
-        link.classList.remove('inline-flex');
+      if (isAgency && (activeAgencySlide < 0 || activeAgencySlide >= item.projects.length)) {
+        activeAgencySlide = 0;
       }
 
-      const modal = document.getElementById('lightbox-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      const modal = document.getElementById('lightbox-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    document.getElementById('lightbox-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'lightbox-modal') closeLightbox();
-    });
-
-    // =========================================================================
-    // 7. SELECTED PARTNER CASE STUDIES (5 ARCHITECTURAL CARDS + 3-TAB MODAL)
-    // =========================================================================
-    const caseStudies = [
-      {
-        num: '01',
-        title: 'Luxury Hospitality Portfolio (Advant Labs)',
-        category: 'Hospitality',
-        period: 'Jun 2026 - Present',
-        role: 'Social Media & Communication Associate',
-        brands: "Song Saa Private Island, InterContinental Ishigaki Resort, Six Senses Shaharut, Cottar's Safaris",
-        summary: 'Restrained, emotionally resonant editorial copy and seasonal campaigns for international luxury hospitality partners.',
-        tabs: [
-          {
-            heading: '01 / Context & Problem',
-            body: 'Luxury hospitality partners require restrained, emotionally resonant copy without cliches, while adhering to strict brand guidelines across multiple international markets.',
-          },
-          {
-            heading: '02 / Copy & Approach',
-            body: 'Paired seasonal, event-driven campaigns with crisp editorial writing that highlights concrete guest experiences (architecture, nature, local culture) instead of generic promotional adjectives.',
-          },
-          {
-            heading: '03 / Deliverables & Results',
-            body: 'Monthly social calendars, campaign hooks, SEO blog posts, email newsletters in Mailchimp and WordPress, and regular partner performance reviews translating data into next-cycle optimizations.',
-          },
-        ],
-      },
-      {
-        num: '02',
-        title: 'OxyFi',
-        category: 'Fintech',
-        period: '2026',
-        role: 'Brand Positioning & UX/UI Contributor',
-        brands: '',
-        summary: 'Minimalist bamboo visual direction, modernized palette, and hero USP restructuring for a Vietnamese fintech partner.',
-        tabs: [
-          {
-            heading: '01 / Context & Problem',
-            body: 'The existing website and visual identity lacked the trust signals needed for a Vietnamese fintech partner, and the legacy color palette risked visual confusion with major transport and finance competitors.',
-          },
-          {
-            heading: '02 / Copy & Approach',
-            body: 'Proposed a minimalist bamboo visual direction symbolizing resilience and steady growth, modernized the color palette, and restructured core USPs for immediate clarity in the hero slider.',
-          },
-          {
-            heading: '03 / Deliverables & Results',
-            body: 'Brand positioning deck, website UX/UI audit, color palette exploration, moodboard, and minimalist bamboo key visual and mascot concepts.',
-          },
-        ],
-      },
-      {
-        num: '03',
-        title: 'TDStamp Vietnam',
-        category: 'B2B',
-        period: '2026 - 2027',
-        role: 'Social Strategy & Bilingual Copywriter',
-        brands: '',
-        summary: 'Bilingual fanpage audit and pragmatic shift to Static & Carousel formats repurposed for TikTok Photo Mode.',
-        tabs: [
-          {
-            heading: '01 / Context & Problem',
-            body: 'Our B2B partner did not have a library of real product or lifestyle footage, while AI video generation carried tight quota limits and required time-consuming iterations.',
-          },
-          {
-            heading: '02 / Copy & Approach',
-            body: 'Recommended shifting production to bilingual (Vietnamese/English) Static and Carousel posts on Facebook and repurposing them directly for TikTok Photo Mode, protecting visual quality and publishing consistency.',
-          },
-          {
-            heading: '03 / Deliverables & Results',
-            body: 'Full fanpage audit, bilingual positioning update, and Q1 2027 content package (10 bilingual posts with visual prompts, cover design guidelines, and product mockup directions).',
-          },
-        ],
-      },
-      {
-        num: '04',
-        title: 'Educap | AIT TESOL Vietnam',
-        category: 'Education',
-        period: 'Mar 2025 - Mar 2026',
-        role: 'Marketing Executive',
-        brands: '',
-        summary: 'Five-pillar brand narrative, on-page SEO, and recurring TESOL campaigns across Hanoi and Ho Chi Minh City.',
-        tabs: [
-          {
-            heading: '01 / Context & Problem',
-            body: 'Our education partner needed a cohesive brand narrative for flagship TESOL certification programs across Hanoi and Ho Chi Minh City, targeting young professionals and career changers.',
-          },
-          {
-            heading: '02 / Copy & Approach',
-            body: 'Structured all messaging around five core pillars (Method, Outcome, Program, Credential, Community) and applied on-page SEO to strengthen organic discovery.',
-          },
-          {
-            heading: '03 / Deliverables & Results',
-            body: "Multi-channel content strategy (website, social, email, PR, video, landing pages) and recurring campaigns including TESOL in Action, Educator's Edge, Weekend TESOL, and Experience Day.",
-          },
-        ],
-      },
-      {
-        num: '05',
-        title: 'Adjunct Intelligence Podcast',
-        category: 'AI & Media',
-        period: 'Mar 2026 - Present',
-        role: 'Freelance Social Media Manager & Audio/Video Editor',
-        brands: '',
-        summary: 'Gemini-integrated post-production workflow converting 30 Season 3 podcast episodes into social clips.',
-        tabs: [
-          {
-            heading: '01 / Context & Problem',
-            body: 'A 30-episode Season 3 podcast focused on AI in higher education needed long-form technical discussions converted into accessible, visually engaging social clips.',
-          },
-          {
-            heading: '02 / Copy & Approach',
-            body: 'Integrated Gemini directly into our partner workflow to extract highlights, draft short-clip scripts, write on-screen hooks and captions, and generate visual prompts for AI-illustrated B-roll.',
-          },
-          {
-            heading: '03 / Deliverables & Results',
-            body: "End-to-end post-production following a documented SOP, Season 3 publishing coordination via Notion, and promotional copy and clip packages for episodes including Betrayal, The Conjurer's Apprentice, and My AI team invented an audit.",
-          },
-        ],
-      },
-    ];
-
-    const workCategories = ['All', 'Hospitality', 'Fintech', 'B2B', 'Education', 'AI & Media'];
-    let activeWorkFilter = 'All';
-    let activeStudyIndex = 0;
-
-    function renderWorkFilters() {
-      const container = document.getElementById('work-filters');
-      container.innerHTML = workCategories
-        .map((cat) => {
-          const label = cat === 'All' ? `All (${caseStudies.length})` : cat;
-          const isActive = activeWorkFilter === cat;
-          const styleClass = isActive
-            ? 'bg-ink text-white border-ink'
-            : 'bg-surface text-body hover:text-ink';
-          return `
-          <button
-            type="button"
-            onclick="setWorkFilter('${cat}')"
-            class="px-3.5 py-2 text-xs font-medium uppercase tracking-[0.06em] arch-btn ${styleClass}"
+      const visitBtn = item.url
+        ? `<a
+            href="${item.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-hero-outline px-4 py-2 text-xs font-medium uppercase tracking-[0.08em]"
           >
-            ${label}
-          </button>
-        `;
-        })
-        .join('');
-    }
+            Visit <span>↗</span>
+          </a>`
+        : '';
 
-    function setWorkFilter(cat) {
-      activeWorkFilter = cat;
-      renderWorkFilters();
-      renderCaseStudies();
-    }
-
-    function renderCaseStudies() {
-      const grid = document.getElementById('case-studies-grid');
-      const filtered = caseStudies
-        .map((item, idx) => ({ ...item, originalIndex: idx }))
-        .filter((item) => activeWorkFilter === 'All' || item.category === activeWorkFilter);
-
-      grid.innerHTML = filtered
+      const toolsHtml = (item.tools || [])
         .map(
-          (study) => `
-        <article class="bg-surface rounded-[2px] border border-hairline hover:border-ink transition-colors p-7 flex flex-col justify-between space-y-6 group">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em]">
-              <span class="text-cobalt tabular">${study.num} / ${study.category}</span>
-              <span class="text-muted tabular">${study.period}</span>
+          (t) =>
+            `<span class="px-2.5 py-1 rounded-[2px] bg-surface border border-hairline text-xs text-body">${t}</span>`
+        )
+        .join('');
+
+      const rightPanelHtml = isAgency
+        ? `
+          <div class="col-span-12 lg:col-span-8 panel surface-surface p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+            <div class="space-y-6">
+              <!-- Agency Carousel Controls -->
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-5">
+                <div id="agency-carousel-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Agency projects"></div>
+                <div class="inline-flex items-center gap-2">
+                  <span id="agency-slide-counter" class="text-xs font-medium text-muted tabular mr-1"></span>
+                  <button
+                    type="button"
+                    onclick="stepAgencySlide(-1)"
+                    class="w-9 h-9 bg-paper text-ink arch-btn flex items-center justify-center text-sm"
+                    aria-label="Previous project"
+                  >←</button>
+                  <button
+                    type="button"
+                    onclick="stepAgencySlide(1)"
+                    class="w-9 h-9 bg-ink text-white rounded-[2px] hover:bg-cobalt transition-colors flex items-center justify-center text-sm cursor-pointer"
+                    aria-label="Next project"
+                  >→</button>
+                </div>
+              </div>
+
+              <!-- Dynamic Active Project Slide -->
+              <div id="agency-slide-stage"></div>
             </div>
-            <h3 class="text-lg font-medium tracking-[-0.015em] text-ink leading-snug group-hover:text-cobalt transition-colors">
-              ${study.title}
-            </h3>
-            <p class="text-xs text-muted">${study.role}</p>
-            <p class="text-[14.5px] leading-[1.65] text-body">
-              ${study.summary}
+          </div>
+        `
+        : `
+          <div class="col-span-12 lg:col-span-8 panel surface-surface p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+            <div class="divide-y divide-hairline">
+              <div class="pb-7 space-y-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">01 / Context</span>
+                <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.context}</p>
+              </div>
+              <div class="py-7 space-y-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">02 / Approach</span>
+                <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.approach}</p>
+              </div>
+              <div class="pt-7 space-y-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">03 / Deliverables</span>
+                <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.deliverables}</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+      root.innerHTML = `
+        <!-- Hero Blue Gradient Collaboration Header -->
+        <div class="col-span-12 panel surface-hero-blue has-grain py-12 sm:py-16 px-6 sm:px-10 lg:px-12 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              onclick="navigateTo('experience')"
+              class="btn-hero-outline px-4 py-2 text-xs font-medium uppercase tracking-[0.08em]"
+            >
+              <span>←</span>
+              <span>Back to Experiences</span>
+            </button>
+            ${visitBtn}
+          </div>
+
+          <div class="max-w-4xl space-y-3">
+            <p class="blur-fade text-xs font-medium uppercase tracking-[0.1em] text-cobaltIce tabular" style="--delay: 0ms;">
+              ${item.period} · ${item.type} · ${item.location}
+            </p>
+            <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] text-white" style="--delay: 110ms;">
+              ${item.partner}
+            </h1>
+            <p class="blur-fade text-lg sm:text-2xl text-white/80 leading-[1.4]" style="--delay: 220ms;">
+              ${item.role}
+            </p>
+          </div>
+        </div>
+
+        <!-- Left Partner Summary & 1:1 Visual (4 cols) -->
+        <div class="col-span-12 lg:col-span-4 panel surface-paper p-7 sm:p-8 flex flex-col justify-between gap-7">
+          <div class="space-y-6">
+            <div class="w-full max-w-[340px] lg:max-w-none aspect-square rounded-[2px] bg-[#0B1222] overflow-hidden relative">
+              <img
+                src="images/${item.imageBase}.jpg"
+                data-base="${item.imageBase}"
+                data-try-index="0"
+                data-fallback-id="collab-img-fb"
+                alt="${item.partner} visual"
+                class="w-full h-full object-cover block"
+                onerror="tryNextImageSource(this, '${item.imageBase}')"
+              />
+              <div id="collab-img-fb" class="hidden absolute inset-0 bg-[#0B1222] text-white/45 items-center justify-center px-4 text-center">
+                <span class="text-xs tracking-[0.03em]">images/${item.imageBase}.jpg</span>
+              </div>
+            </div>
+
+            <p class="text-[14.5px] leading-[1.7] text-body">
+              ${item.summary}
             </p>
           </div>
 
-          <div class="pt-4 border-t border-hairline">
+          <div class="pt-5 border-t border-hairline flex flex-wrap gap-2">
+            ${toolsHtml}
+          </div>
+        </div>
+
+        <!-- Right Collaboration Breakdown or Agency Projects Carousel (8 cols) -->
+        ${rightPanelHtml}
+
+        <!-- Bottom Partner Navigation Strip -->
+        <div class="col-span-12 panel surface-paper px-6 sm:px-10 py-5 flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            onclick="openCollaboration('${prevItem.id}', 0)"
+            class="text-xs font-medium uppercase tracking-[0.08em] text-body hover:text-cobalt transition-colors cursor-pointer"
+          >
+            ← ${prevItem.partner}
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('experience')"
+            class="text-xs font-semibold uppercase tracking-[0.08em] text-ink hover:text-cobalt transition-colors cursor-pointer"
+          >
+            All Experiences
+          </button>
+
+          <button
+            type="button"
+            onclick="openCollaboration('${nextItem.id}', 0)"
+            class="text-xs font-medium uppercase tracking-[0.08em] text-body hover:text-cobalt transition-colors cursor-pointer"
+          >
+            ${nextItem.partner} →
+          </button>
+        </div>
+      `;
+
+      if (isAgency) {
+        renderAgencyCarouselSlide(item);
+      }
+    }
+
+    function selectAgencySlide(idx) {
+      const item = experiences.find((e) => e.id === currentCollabId);
+      if (!item || !item.projects) return;
+      activeAgencySlide = (idx + item.projects.length) % item.projects.length;
+      renderAgencyCarouselSlide(item);
+    }
+
+    function stepAgencySlide(delta) {
+      selectAgencySlide(activeAgencySlide + delta);
+    }
+
+    function renderAgencyCarouselSlide(item) {
+      const tabsEl = document.getElementById('agency-carousel-tabs');
+      const counterEl = document.getElementById('agency-slide-counter');
+      const stageEl = document.getElementById('agency-slide-stage');
+      if (!tabsEl || !stageEl) return;
+
+      tabsEl.innerHTML = item.projects
+        .map((proj, idx) => {
+          const isActive = idx === activeAgencySlide;
+          return `
             <button
               type="button"
-              onclick="openCaseModal(${study.originalIndex})"
-              class="w-full flex items-center justify-between text-xs font-semibold uppercase tracking-[0.08em] text-ink group-hover:text-cobalt transition-colors cursor-pointer"
+              role="tab"
+              aria-selected="${isActive}"
+              onclick="selectAgencySlide(${idx})"
+              class="px-3.5 py-2 text-xs font-medium uppercase tracking-[0.06em] arch-btn ${
+                isActive ? 'bg-ink text-white border-ink' : 'bg-paper text-body hover:text-ink'
+              }"
             >
-              <span>Read Case Study</span>
-              <span class="arrow-glide">→</span>
+              <span class="tabular ${isActive ? 'text-cobaltIce' : 'text-cobalt'} mr-1.5">${proj.num}</span>${proj.shortLabel}
             </button>
-          </div>
-        </article>
-      `
-        )
+          `;
+        })
         .join('');
-    }
 
-    function openCaseModal(index) {
-      activeStudyIndex = index;
-      populateModal();
-      const modal = document.getElementById('case-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function populateModal() {
-      const study = caseStudies[activeStudyIndex];
-      document.getElementById('modal-meta').textContent = `${study.num} / ${study.category} / ${study.period}`;
-      document.getElementById('modal-title').textContent = study.title;
-      document.getElementById('modal-role').textContent = `Scope: ${study.role}`;
-      document.getElementById('modal-counter').textContent = `${activeStudyIndex + 1} / ${caseStudies.length}`;
-
-      const brandsEl = document.getElementById('modal-brands');
-      if (study.brands) {
-        brandsEl.textContent = `Partners: ${study.brands}`;
-        brandsEl.classList.remove('hidden');
-      } else {
-        brandsEl.classList.add('hidden');
+      const proj = item.projects[activeAgencySlide];
+      if (counterEl) {
+        counterEl.textContent = `${proj.num} / 0${item.projects.length}`;
       }
 
-      selectModalTab(0);
+      stageEl.innerHTML = `
+        <div class="carousel-slide-enter space-y-6">
+          <div class="space-y-2 pb-6 border-b border-hairline">
+            <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.08em]">
+              <span class="font-semibold text-cobalt">${proj.category}</span>
+              <span class="text-hairline">/</span>
+              <span class="text-muted tabular">${proj.period}</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-ink">
+              ${proj.title}
+            </h2>
+            <p class="text-sm text-muted">${proj.scope}</p>
+            ${proj.partners ? `<p class="text-sm text-body pt-1"><span class="font-medium text-ink">Brands:</span> ${proj.partners}</p>` : ''}
+          </div>
+
+          <div class="divide-y divide-hairline">
+            <div class="pb-6 space-y-2">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">01 / Context</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.context}</p>
+            </div>
+            <div class="py-6 space-y-2">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">02 / Approach</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.approach}</p>
+            </div>
+            <div class="pt-6 space-y-2">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">03 / Deliverables</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.deliverables}</p>
+            </div>
+          </div>
+        </div>
+      `;
     }
-
-    function selectModalTab(tabIdx) {
-      const study = caseStudies[activeStudyIndex];
-      const tab = study.tabs[tabIdx];
-      document.getElementById('modal-tab-heading').textContent = tab.heading;
-      document.getElementById('modal-tab-body').textContent = tab.body;
-
-      for (let i = 0; i < 3; i++) {
-        const btn = document.getElementById('modal-tab-' + i);
-        if (i === tabIdx) {
-          btn.setAttribute('aria-selected', 'true');
-          btn.className = 'py-3.5 text-[11px] font-semibold uppercase tracking-[0.08em] border-b-2 border-cobalt text-ink cursor-pointer';
-        } else {
-          btn.setAttribute('aria-selected', 'false');
-          btn.className = 'py-3.5 text-[11px] font-medium uppercase tracking-[0.08em] border-b-2 border-transparent text-muted hover:text-ink cursor-pointer';
-        }
-      }
-    }
-
-    function navigateCaseModal(delta) {
-      activeStudyIndex = (activeStudyIndex + delta + caseStudies.length) % caseStudies.length;
-      populateModal();
-    }
-
-    function closeCaseModal() {
-      const modal = document.getElementById('case-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    document.getElementById('case-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'case-modal') closeCaseModal();
-    });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeCaseModal();
-        closeLightbox();
+      if (currentRoute === 'collab' && currentCollabId === 'advant') {
+        if (e.key === 'ArrowRight') stepAgencySlide(1);
+        else if (e.key === 'ArrowLeft') stepAgencySlide(-1);
       }
     });
 
     // =========================================================================
-    // 8. SKILLS VIEW: COPYWRITING SPOTLIGHT
+    // 10. SKILLS VIEW: COPYWRITING SPOTLIGHT
     // =========================================================================
     const copySamples = [
       {
@@ -2742,7 +2532,7 @@
     }
 
     // =========================================================================
-    // 9. CONTACT: COPY EMAIL & PHONE UTILITIES
+    // 11. CONTACT: COPY EMAIL & PHONE UTILITIES
     // =========================================================================
     function copyTextWithFeedback(textToCopy, btnId, defaultLabel) {
       const btn = document.getElementById(btnId);
@@ -2791,17 +2581,16 @@
     }
 
     // =========================================================================
-    // 10. INITIALIZE APPLICATION
+    // 12. INITIALIZE APPLICATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       renderPartnerMarquee();
       selectCapability(0);
       renderExpFilters();
       renderExperiences();
-      renderWorkFilters();
-      renderCaseStudies();
       renderCopySamples();
-      navigateTo(getRouteFromHash(), false);
+      const parsed = parseHashRoute();
+      navigateTo(parsed.route, false, parsed.collabId);
     });
   </script>
 </body>
