@@ -242,6 +242,34 @@
       width: 100%;
     }
 
+    /* Soft Editorial Blur Fade-In (Hero Quote & Section Headers) */
+    .blur-fade {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(16px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, filter, transform;
+    }
+
+    .blur-fade.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blur-fade {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none;
+      }
+    }
+
     /* Smooth View Entrance */
     @keyframes viewFadeIn {
       from {
@@ -412,23 +440,23 @@
         </div>
       </div>
 
-      <!-- BAND 2: EDITORIAL HERO QUOTE & PLAYFUL PILL CTA -->
+      <!-- BAND 2: EDITORIAL HERO QUOTE & PLAYFUL PILL CTA (SCROLL BLUR FADE-IN) -->
       <div id="home-quote-band" class="bg-paper text-ink py-20 sm:py-28 px-5 sm:px-8">
         <div class="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
-          <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.18] tracking-[-0.03em] text-ink editorial-balance">
+          <h1 class="blur-fade text-2xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.18] tracking-[-0.03em] text-ink editorial-balance" style="--delay: 0ms;">
             AI scales the system. Human taste makes people&nbsp;care.
           </h1>
 
-          <p class="text-xl sm:text-3xl lg:text-[32px] font-normal leading-[1.3] tracking-[-0.02em] text-body editorial-balance">
+          <p class="blur-fade text-xl sm:text-3xl lg:text-[32px] font-normal leading-[1.3] tracking-[-0.02em] text-body editorial-balance" style="--delay: 180ms;">
             I work with brands as <span class="text-ink font-medium">partners</span>, never just clients, because real growth only happens when both sides move forward&nbsp;together.
           </p>
 
-          <p class="text-2xl sm:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-0.025em] text-ink editorial-balance">
+          <p class="blur-fade text-2xl sm:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-0.025em] text-ink editorial-balance" style="--delay: 360ms;">
             If that feels right, hi. <span class="text-cobalt">I'm&nbsp;Darwin.</span>
           </p>
 
           <!-- Playful Pill CTA + Clean Secondary Link -->
-          <div class="pt-4 flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+          <div class="blur-fade pt-4 flex flex-wrap items-center justify-center gap-5 sm:gap-7" style="--delay: 500ms;">
             <button
               type="button"
               onclick="navigateTo('about')"
@@ -610,11 +638,11 @@
       <!-- Dark Architectural Header -->
       <div class="bg-ink text-white py-16 sm:py-24 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto space-y-4">
-          <p class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular">01 / ABOUT</p>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl">
+          <p class="blur-fade text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular" style="--delay: 0ms;">01 / ABOUT</p>
+          <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
             Between editorial craft and practical&nbsp;execution.
           </h1>
-          <p class="text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]">
+          <p class="blur-fade text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
             RMIT Bachelor of Professional Communication alumnus in Ho Chi Minh City, partnering with brands across luxury hospitality, fintech, B2B, and&nbsp;education.
           </p>
         </div>
@@ -705,11 +733,11 @@
       <!-- Dark Architectural Header -->
       <div class="bg-ink text-white py-16 sm:py-24 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto space-y-4">
-          <p class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular">02 / PROFESSIONAL EXPERIENCES</p>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl">
+          <p class="blur-fade text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular" style="--delay: 0ms;">02 / PROFESSIONAL EXPERIENCES</p>
+          <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
             Partnerships &amp; Track&nbsp;Record.
           </h1>
-          <p class="text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]">
+          <p class="blur-fade text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
             Working alongside agency, in-house, and AI media partners from 2021 to&nbsp;present.
           </p>
         </div>
@@ -779,11 +807,11 @@
       <!-- Dark Architectural Header -->
       <div class="bg-ink text-white py-16 sm:py-24 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto space-y-4">
-          <p class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular">03 / SKILLS</p>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl">
+          <p class="blur-fade text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular" style="--delay: 0ms;">03 / SKILLS</p>
+          <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
             Tools, AI Stack &amp;&nbsp;Craft.
           </h1>
-          <p class="text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]">
+          <p class="blur-fade text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
             Everyday strategy, publishing, and AI production systems paired with real copy&nbsp;rewrites.
           </p>
         </div>
@@ -899,11 +927,11 @@
       <!-- Dark Architectural Header -->
       <div class="bg-ink text-white py-16 sm:py-24 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto space-y-4">
-          <p class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular">04 / ACHIEVEMENTS</p>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl">
+          <p class="blur-fade text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular" style="--delay: 0ms;">04 / ACHIEVEMENTS</p>
+          <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
             Credentials &amp;&nbsp;Milestones.
           </h1>
-          <p class="text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]">
+          <p class="blur-fade text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
             Leadership recognition, intensive writing mastery, community building, and formal language&nbsp;certifications.
           </p>
         </div>
@@ -1041,11 +1069,11 @@
       <!-- Dark Architectural Header -->
       <div class="bg-ink text-white py-16 sm:py-24 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto space-y-4">
-          <p class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular">05 / SOCIAL CONTRIBUTIONS</p>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl">
+          <p class="blur-fade text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular" style="--delay: 0ms;">05 / SOCIAL CONTRIBUTIONS</p>
+          <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
             Community, Speaking &amp;&nbsp;Volunteering.
           </h1>
-          <p class="text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]">
+          <p class="blur-fade text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
             Peer training, guest speaking, learner communities, and hands-on volunteering that shaped how I communicate and&nbsp;collaborate.
           </p>
         </div>
@@ -1184,11 +1212,11 @@
       <!-- Dark Architectural Header -->
       <div class="bg-ink text-white py-16 sm:py-24 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto space-y-4">
-          <p class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular">06 / CONTACT</p>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl">
+          <p class="blur-fade text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular" style="--delay: 0ms;">06 / CONTACT</p>
+          <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
             Let's build something that moves&nbsp;forward.
           </h1>
-          <p class="text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]">
+          <p class="blur-fade text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
             Open for senior content roles and select brand partnerships in social strategy, copywriting, and AI-assisted&nbsp;production.
           </p>
         </div>
@@ -1546,6 +1574,57 @@
     }
 
     // =========================================================================
+    // 1B. SCROLL & VIEW-ENTER BLUR FADE-IN OBSERVER
+    // =========================================================================
+    let blurFadeObserver = null;
+    let blurFadeRunId = 0;
+
+    function initBlurFadeForView(viewEl) {
+      blurFadeRunId += 1;
+      const runId = blurFadeRunId;
+
+      if (blurFadeObserver) {
+        blurFadeObserver.disconnect();
+        blurFadeObserver = null;
+      }
+
+      if (!viewEl) return;
+      const targets = viewEl.querySelectorAll('.blur-fade');
+      if (!targets.length) return;
+
+      targets.forEach((el) => el.classList.remove('is-visible'));
+
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      // Wait two animation frames so initial blurred state renders before observing
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (runId !== blurFadeRunId) return;
+
+          blurFadeObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            {
+              threshold: 0.15,
+              rootMargin: '0px 0px -50px 0px',
+            }
+          );
+
+          targets.forEach((el) => blurFadeObserver.observe(el));
+        });
+      });
+    }
+
+    // =========================================================================
     // 2. HASH ROUTER (7 SPA VIEWS)
     // =========================================================================
     const ROUTES = ['home', 'about', 'experience', 'skills', 'achievements', 'social', 'contact'];
@@ -1574,10 +1653,13 @@
         window.location.hash = route;
       }
 
+      let activeViewEl = null;
+
       ROUTES.forEach((r) => {
         const el = document.getElementById('view-' + r);
         if (!el) return;
         if (r === route) {
+          activeViewEl = el;
           el.classList.remove('hidden');
           el.classList.remove('view-enter');
           void el.offsetWidth;
@@ -1608,6 +1690,7 @@
       }
 
       window.scrollTo(0, 0);
+      initBlurFadeForView(activeViewEl);
     }
 
     function goToNextView() {
