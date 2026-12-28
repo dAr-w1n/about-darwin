@@ -12,32 +12,37 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Exclusive Typography: PP Neue Montreal -->
-  <link href="https://fonts.cdnfonts.com/css/pp-neue-montreal" rel="stylesheet" />
+  <!-- Typography: Be Vietnam Pro (Full Vietnamese Diacritic Support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet"
+  />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            ground: '#0C0F14',
-            paper: '#F8F8F6',
-            paper2: '#EFF1F5',
+            ground: '#0B0E14',
+            paper: '#F8FAFC',
+            paper2: '#EFF4FB',
             surface: '#FFFFFF',
-            ink: '#111111',
-            inkSoft: '#151922',
-            inkBorder: 'rgba(255, 255, 255, 0.14)',
-            muted: '#666B75',
-            body: '#484D57',
-            hairline: '#E2E5EC',
+            ink: '#0F131A',
+            inkSoft: '#161B24',
+            inkBorder: 'rgba(255, 255, 255, 0.18)',
+            muted: '#646C7A',
+            body: '#424A57',
+            hairline: '#DCE3EE',
             cobalt: '#256EFF',
             cobaltBright: '#60A5FA',
-            cobaltIce: '#BFDBFE',
+            cobaltIce: '#DBEAFE',
           },
           fontFamily: {
-            sans: ['"PP Neue Montreal"', '"Neue Montreal"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            serif: ['"PP Neue Montreal"', '"Neue Montreal"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['"PP Neue Montreal"', '"Neue Montreal"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['"Be Vietnam Pro"', '"Be Vietnam"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Be Vietnam Pro"', '"Be Vietnam"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"Be Vietnam Pro"', '"Be Vietnam"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
         },
       },
@@ -46,35 +51,32 @@
 
   <style>
     :root {
-      --ground: #0C0F14;
-      --paper: #F8F8F6;
-      --paper-2: #EFF1F5;
+      --ground: #0B0E14;
+      --paper: #F8FAFC;
+      --paper-2: #EFF4FB;
       --surface: #FFFFFF;
-      --ink: #111111;
-      --ink-muted: #666B75;
-      --hairline: #E2E5EC;
-      --hairline-strong: rgba(17, 17, 17, 0.34);
+      --ink: #0F131A;
+      --ink-muted: #646C7A;
+      --hairline: #DCE3EE;
+      --hairline-strong: rgba(15, 19, 26, 0.30);
       --cobalt: #256EFF;
       --cobalt-bright: #60A5FA;
-      --cobalt-ice: #BFDBFE;
+      --cobalt-ice: #DBEAFE;
       --panel-gap: 16px;
-      --panel-radius: 4px;
+      --panel-radius: 2px;
       --page-inset: 20px;
       --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Lighter, brighter Hero Blue multi-layered gradient */
+      /* Unified Hero Light Blue Gradient across all blue surfaces */
       --grad-hero-blue:
-        radial-gradient(96% 78% at 18% 10%, rgba(147, 197, 253, 0.52) 0%, rgba(147, 197, 253, 0) 56%),
-        radial-gradient(88% 76% at 86% 92%, #1D4ED8 0%, rgba(29, 78, 216, 0) 64%),
-        linear-gradient(156deg, #4F8BFF 0%, #2F74FF 44%, #1E4EC7 100%);
+        radial-gradient(92% 76% at 18% 12%, rgba(165, 208, 255, 0.54) 0%, rgba(165, 208, 255, 0) 56%),
+        radial-gradient(86% 78% at 88% 92%, #1B52DE 0%, rgba(27, 82, 222, 0) 64%),
+        linear-gradient(154deg, #5798FF 0%, #3076FF 48%, #1E56DE 100%);
 
-      --grad-deep-blue:
-        radial-gradient(65% 115% at 78% 45%, rgba(96, 165, 250, 0.34) 0%, rgba(96, 165, 250, 0) 68%),
-        linear-gradient(112deg, #101A33 0%, #17306B 44%, #256EFF 100%);
-
-      --grad-mist-blue:
-        radial-gradient(82% 62% at 84% 88%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0) 62%),
-        linear-gradient(180deg, #F8F8F6 0%, #EFF5FF 62%, #DFECFF 100%);
+      /* Minimal Blueprint Paper Tint (White + Pale Hero Blue) */
+      --grad-blueprint-light:
+        radial-gradient(82% 62% at 86% 88%, rgba(48, 118, 255, 0.11) 0%, rgba(48, 118, 255, 0) 62%),
+        linear-gradient(180deg, #FFFFFF 0%, #F2F7FF 64%, #E6F0FF 100%);
     }
 
     @media (max-width: 1023px) {
@@ -98,7 +100,7 @@
     input,
     textarea,
     select {
-      font-family: 'PP Neue Montreal', 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Be Vietnam Pro', 'Be Vietnam', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     html {
@@ -119,7 +121,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Prevent single-word orphan lines */
+    /* Prevent single-word lonely/orphan lines */
     h1,
     h2,
     h3,
@@ -135,7 +137,7 @@
     }
 
     /* ======================================================================= */
-    /* PANEL SHELL & SURFACE SYSTEM                                            */
+    /* PANEL SHELL, HERO LIGHT BLUE & MINIMALIST BLUEPRINT SYSTEM              */
     /* ======================================================================= */
     .page-shell {
       max-width: 1440px;
@@ -167,13 +169,8 @@
       color: var(--ink);
     }
 
-    .surface-paper-2 {
-      background: var(--paper-2);
-      color: var(--ink);
-    }
-
     .surface-dark {
-      background: #11151E;
+      background: #0F131A;
       color: #FFFFFF;
     }
 
@@ -182,28 +179,35 @@
       color: #FFFFFF;
     }
 
-    .surface-deep-blue {
-      background: var(--grad-deep-blue);
-      color: #FFFFFF;
-    }
-
-    .surface-mist-blue {
-      background: var(--grad-mist-blue);
+    .surface-blueprint-light {
+      background: var(--grad-blueprint-light);
       color: var(--ink);
     }
 
-    /* Tactile film-grain overlay for gradient surfaces */
-    .has-grain {
+    /* Minimalist Blueprint Coordinate Grid (Ultra-Subtle, Non-Cluttered) */
+    .blueprint-grid {
       position: relative;
     }
 
-    .has-grain::after {
+    .blueprint-grid::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 1;
+    }
+
+    .blueprint-grid::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      opacity: 0.14;
+      opacity: 0.12;
       mix-blend-mode: soft-light;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       background-size: 160px 160px;
@@ -211,12 +215,64 @@
       z-index: 1;
     }
 
-    .has-grain > * {
+    .blueprint-grid > * {
       position: relative;
       z-index: 2;
     }
 
-    /* Mounted Sheet Inset Frame */
+    .blueprint-paper {
+      position: relative;
+    }
+
+    .blueprint-paper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(37, 110, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 110, 255, 0.055) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 1;
+    }
+
+    .blueprint-paper > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Subtle Blueprint Registration Crosshairs for Key Frames */
+    .bp-cross {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.42;
+    }
+
+    .bp-cross::before,
+    .bp-cross::after {
+      content: "";
+      position: absolute;
+      background: currentColor;
+    }
+
+    .bp-cross::before {
+      left: 5px;
+      top: 0;
+      width: 1px;
+      height: 11px;
+    }
+
+    .bp-cross::after {
+      top: 5px;
+      left: 0;
+      height: 1px;
+      width: 11px;
+    }
+
+    /* Mounted Architectural Frame */
     .panel-mounted-white {
       box-shadow: inset 0 0 0 10px var(--surface), inset 0 0 0 11px var(--ink);
     }
@@ -236,8 +292,8 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(12, 15, 20, 0.88);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(11, 14, 20, 0.88);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       transition: background-color 0.28s var(--ease-settle), border-color 0.28s var(--ease-settle), backdrop-filter 0.28s var(--ease-settle);
@@ -245,14 +301,14 @@
 
     .site-header.is-hero-top {
       background: transparent;
-      border-bottom-color: rgba(255, 255, 255, 0.16);
+      border-bottom-color: rgba(255, 255, 255, 0.20);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
 
     .nav-link {
       position: relative;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
       transition: color 0.18s var(--ease-settle);
       padding: 6px 0;
     }
@@ -285,7 +341,7 @@
 
     .nav-link.is-active {
       color: #FFFFFF;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* ======================================================================= */
@@ -342,17 +398,17 @@
     }
 
     .float-darwin {
-      animation: floatDarwin 7.2s ease-in-out 0.5s infinite;
+      animation: floatDarwin 7.2s ease-in-out 0.4s infinite;
       will-change: transform;
     }
 
     .float-name-left {
-      animation: floatNameFlank 6.4s ease-in-out 0.25s infinite;
+      animation: floatNameFlank 6.4s ease-in-out 0.2s infinite;
       will-change: transform;
     }
 
     .float-name-right {
-      animation: floatNameFlank 6.4s ease-in-out 1.05s infinite;
+      animation: floatNameFlank 6.4s ease-in-out 1.0s infinite;
       will-change: transform;
     }
 
@@ -367,7 +423,7 @@
       border-radius: 2px;
       background: var(--ink);
       color: #FFFFFF;
-      box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(255, 255, 255, 0.30);
+      box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(255, 255, 255, 0.28);
       transition: background-color 0.18s var(--ease-settle), box-shadow 0.18s var(--ease-settle), transform 0.14s var(--ease-settle);
       cursor: pointer;
     }
@@ -386,7 +442,7 @@
       border-radius: 2px;
       background: #FFFFFF;
       color: var(--ink);
-      box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px rgba(17, 17, 17, 0.24);
+      box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px rgba(15, 19, 26, 0.24);
       transition: background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle), box-shadow 0.18s var(--ease-settle), transform 0.14s var(--ease-settle);
       cursor: pointer;
     }
@@ -404,15 +460,15 @@
       justify-content: center;
       gap: 0.55rem;
       border-radius: 2px;
-      background: rgba(15, 36, 92, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.62);
+      background: rgba(15, 36, 92, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.68);
       color: #FFFFFF;
       transition: background-color 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle), transform 0.14s var(--ease-settle);
       cursor: pointer;
     }
 
     .btn-hero-outline:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       border-color: #FFFFFF;
       transform: translateY(-1px);
     }
@@ -435,8 +491,8 @@
       gap: 6px;
       padding: 5px 11px;
       border-radius: 2px;
-      background: rgba(15, 36, 92, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.48);
+      background: rgba(15, 36, 92, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.52);
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 500;
@@ -457,7 +513,7 @@
       transform: translateX(4px);
     }
 
-    /* Left Color Key Bar */
+    /* Left Blueprint Key Bar */
     .ledger-key-item {
       position: relative;
       padding-left: 16px;
@@ -470,17 +526,17 @@
       top: 0;
       bottom: 0;
       width: 3px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.26);
       transform-origin: left center;
       transition: background-color 0.2s var(--ease-settle), transform 0.2s var(--ease-settle);
     }
 
     .ledger-key-item:hover::before {
-      background: rgba(191, 219, 254, 0.72);
+      background: rgba(255, 255, 255, 0.72);
     }
 
     .ledger-key-item.is-active::before {
-      background: var(--cobalt-ice);
+      background: #FFFFFF;
       transform: scaleX(2);
     }
 
@@ -561,7 +617,7 @@
     }
 
     .bento-card.bento-dark::before {
-      background-color: var(--cobalt-ice);
+      background-color: #FFFFFF;
     }
 
     .bento-card:hover::before {
@@ -649,7 +705,7 @@
     /* Accessible Focus Ring */
     a:focus-visible,
     button:focus-visible {
-      outline: 2px solid var(--cobalt-bright);
+      outline: 2px solid #FFFFFF;
       outline-offset: 2px;
     }
   </style>
@@ -665,13 +721,13 @@
         <a
           href="#home"
           onclick="navigateTo('home'); return false;"
-          class="font-semibold text-sm tracking-[0.08em] uppercase text-white hover:text-cobaltIce transition-colors"
+          class="font-bold text-sm tracking-[0.08em] uppercase text-white hover:text-cobaltIce transition-colors"
         >
           DARWIN
         </a>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-7 text-[11.5px] font-normal uppercase tracking-[0.08em]" aria-label="Primary Navigation">
+      <nav class="hidden lg:flex items-center gap-7 text-[11.5px] font-medium uppercase tracking-[0.08em]" aria-label="Primary Navigation">
         <a href="#about" data-route="about" onclick="navigateTo('about'); return false;" class="nav-link">About</a>
         <a href="#experience" data-route="experience" onclick="navigateTo('experience'); return false;" class="nav-link">Professional Experiences</a>
         <a href="#skills" data-route="skills" onclick="navigateTo('skills'); return false;" class="nav-link">Skills</a>
@@ -692,7 +748,7 @@
         <button
           id="mobile-menu-btn"
           type="button"
-          class="lg:hidden w-10 h-10 rounded-[2px] border border-white/45 text-white flex flex-col items-center justify-center gap-1.5 hover:bg-white/15 transition-colors cursor-pointer"
+          class="lg:hidden w-10 h-10 rounded-[2px] border border-white/50 text-white flex flex-col items-center justify-center gap-1.5 hover:bg-white/15 transition-colors cursor-pointer"
           aria-expanded="false"
           aria-controls="mobile-nav"
           aria-label="Toggle navigation menu"
@@ -704,8 +760,8 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav" class="hidden lg:hidden bg-[#101828]/95 backdrop-blur-md border-t border-white/15">
-      <nav class="max-w-[1440px] mx-auto px-5 py-5 flex flex-col gap-1 text-xs uppercase tracking-[0.08em] text-white/80" aria-label="Mobile Navigation">
+    <div id="mobile-nav" class="hidden lg:hidden bg-[#0F131A]/95 backdrop-blur-md border-t border-white/15">
+      <nav class="max-w-[1440px] mx-auto px-5 py-5 flex flex-col gap-1 text-xs uppercase tracking-[0.08em] text-white/85" aria-label="Mobile Navigation">
         <a href="#home" data-mobile-route="home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-white/10 hover:text-white">Home</a>
         <a href="#about" data-mobile-route="about" onclick="navigateTo('about'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-white/10 hover:text-white">About</a>
         <a href="#experience" data-mobile-route="experience" onclick="navigateTo('experience'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-white/10 hover:text-white">Professional Experiences</a>
@@ -735,77 +791,85 @@
     <!-- =================================================================== -->
     <section id="view-home" class="page-view hidden">
 
-      <!-- FULL-SCREEN HERO BLUE GRADIENT (SPILLS BEHIND TOP NAV TO Y=0) -->
-      <div class="w-full min-h-[100dvh] pt-16 surface-hero-blue has-grain flex flex-col justify-between overflow-hidden">
+      <!-- FULL-SCREEN HERO LIGHT BLUE BLUEPRINT (SPILLS BEHIND HEADER TO Y=0) -->
+      <div class="w-full min-h-[100dvh] pt-16 surface-hero-blue blueprint-grid flex flex-col justify-between overflow-hidden relative">
+        <!-- Minimal Blueprint Registration Crosshairs -->
+        <span class="bp-cross text-white top-20 left-5 sm:left-8" aria-hidden="true"></span>
+        <span class="bp-cross text-white top-20 right-5 sm:right-8" aria-hidden="true"></span>
 
         <!-- Main Centered Hero Stage -->
-        <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex flex-col justify-center gap-7 sm:gap-9 py-6 sm:py-8">
+        <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex flex-col justify-center gap-7 sm:gap-9 py-5 sm:py-8">
 
-          <!-- Layered Visual Centerpiece: DARWIN Behind + Floating Portrait + DAT / NGUYEN Flanking Lower Sides -->
-          <div class="w-full relative flex items-center justify-center py-2 sm:py-4">
+          <!-- Layered Centerpiece: Huge DARWIN Behind + Floating Portrait + Đạt / Nguyễn Lower Flanks -->
+          <div class="w-full relative flex items-center justify-center py-3 sm:py-5">
 
-            <!-- Back Layer: Unified DARWIN spanning behind the portrait (permanent gentle float) -->
+            <!-- Faint Blueprint Horizontal Datum Line -->
+            <div aria-hidden="true" class="absolute inset-x-0 top-1/2 h-px bg-white/18 pointer-events-none z-0"></div>
+
+            <!-- Back Layer: Larger, High-Contrast DARWIN Behind Portrait (Permanent Gentle Float) -->
             <div
               aria-hidden="true"
               class="hero-enter absolute inset-0 z-10 flex items-center justify-center select-none pointer-events-none"
               style="--enter-delay: 40ms;"
             >
-              <div class="float-darwin font-semibold uppercase tracking-[0.04em] sm:tracking-[0.07em] leading-none text-[18vw] sm:text-[15vw] lg:text-[13vw] xl:text-[185px] text-white/90 whitespace-nowrap drop-shadow-[0_10px_30px_rgba(12,35,96,0.22)]">
+              <div class="float-darwin font-extrabold uppercase tracking-[-0.025em] sm:tracking-[0.01em] leading-none text-[21.5vw] sm:text-[19vw] lg:text-[16.5vw] xl:text-[238px] text-white whitespace-nowrap drop-shadow-[0_12px_36px_rgba(14,42,118,0.24)]">
                 DARWIN
               </div>
             </div>
 
             <!-- Middle Layer: Floating Centered 4:5 Avatar Portrait -->
             <div class="hero-enter relative z-20" style="--enter-delay: 140ms;">
-              <div class="float-portrait w-[152px] sm:w-[192px] lg:w-[218px] xl:w-[238px] aspect-[4/5] rounded-[3px] bg-[#163682] overflow-hidden shadow-[0_28px_64px_-12px_rgba(9,24,68,0.52)] ring-1 ring-white/25">
+              <div class="float-portrait relative w-[150px] sm:w-[190px] lg:w-[218px] xl:w-[238px] aspect-[4/5] rounded-[2px] bg-[#1843B0] overflow-hidden shadow-[0_30px_68px_-14px_rgba(10,28,84,0.52)] ring-1 ring-white/40">
                 <img
                   src="images/portrait.jpg"
                   data-base="portrait"
                   data-try-index="0"
                   data-fallback-id="hero-portrait-fallback"
-                  alt="Dat Nguyen (Darwin)"
+                  alt="Đạt Nguyễn (Darwin)"
                   class="w-full h-full object-cover object-top block"
                   onerror="tryNextImageSource(this, 'portrait')"
                 />
-                <div id="hero-portrait-fallback" class="hidden w-full h-full bg-[#163682] items-center justify-center px-4 text-center">
-                  <span class="text-xs text-white/60 tracking-[0.02em]">images/portrait.jpg</span>
+                <div id="hero-portrait-fallback" class="hidden w-full h-full bg-[#1843B0] items-center justify-center px-4 text-center">
+                  <span class="text-xs text-white/70">images/portrait.jpg</span>
                 </div>
               </div>
             </div>
 
-            <!-- Lower Flanking Layer: Smaller DAT (left) & NGUYEN (right) below-flanking the portrait (permanent gentle float) -->
+            <!-- Lower Flanking Layer: Vietnamese Đạt (left) & Nguyễn (right) below-flanking portrait (Permanent Float) -->
             <div
               aria-hidden="true"
-              class="hero-enter absolute inset-x-0 bottom-1 sm:bottom-2 z-30 grid grid-cols-[1fr_auto_1fr] items-end pointer-events-none select-none"
+              class="hero-enter absolute inset-x-0 bottom-0 sm:bottom-1 z-30 grid grid-cols-[1fr_auto_1fr] items-end pointer-events-none select-none"
               style="--enter-delay: 240ms;"
             >
-              <div class="text-right pr-4 sm:pr-8 lg:pr-12">
-                <span class="float-name-left inline-block text-xs sm:text-sm lg:text-base font-medium uppercase tracking-[0.26em] text-white/95 drop-shadow-[0_2px_10px_rgba(12,35,96,0.3)]">
-                  DAT
+              <div class="text-right pr-4 sm:pr-7 lg:pr-10">
+                <span class="float-name-left inline-flex items-center gap-2.5 text-sm sm:text-base lg:text-lg font-medium tracking-[0.06em] text-white drop-shadow-[0_2px_12px_rgba(14,42,118,0.34)]">
+                  <span>Đạt</span>
+                  <span class="hidden sm:inline-block w-5 h-px bg-white/55"></span>
                 </span>
               </div>
 
-              <!-- Spacer matching portrait width so DAT & NGUYEN always flank cleanly -->
-              <div class="w-[152px] sm:w-[192px] lg:w-[218px] xl:w-[238px]"></div>
+              <!-- Spacer matching portrait width -->
+              <div class="w-[150px] sm:w-[190px] lg:w-[218px] xl:w-[238px]"></div>
 
-              <div class="text-left pl-4 sm:pl-8 lg:pl-12">
-                <span class="float-name-right inline-block text-xs sm:text-sm lg:text-base font-medium uppercase tracking-[0.26em] text-white/95 drop-shadow-[0_2px_10px_rgba(12,35,96,0.3)]">
-                  NGUYEN
+              <div class="text-left pl-4 sm:pl-7 lg:pl-10">
+                <span class="float-name-right inline-flex items-center gap-2.5 text-sm sm:text-base lg:text-lg font-medium tracking-[0.06em] text-white drop-shadow-[0_2px_12px_rgba(14,42,118,0.34)]">
+                  <span class="hidden sm:inline-block w-5 h-px bg-white/55"></span>
+                  <span>Nguyễn</span>
                 </span>
               </div>
             </div>
           </div>
 
-          <!-- Unified Combined Editorial Quote + CTAs (Immediately Visible Above the Fold) -->
-          <div class="w-full max-w-4xl mx-auto text-center border-t border-white/20 pt-6 sm:pt-7 space-y-5">
-            <h1 class="blur-fade text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-semibold leading-[1.26] tracking-[-0.025em] text-white drop-shadow-[0_2px_14px_rgba(12,35,96,0.16)]" style="--delay: 140ms;">
-              AI scales the system.<br />
-              Human taste makes people care<span class="font-normal text-white/90"> — so I work with brands as <span class="font-semibold text-white">partners</span>, never just clients, because real growth only happens when both sides move forward&nbsp;together.</span>
+          <!-- Unified Combined Editorial Quote + CTAs (No Em-Dash, Human on New Line) -->
+          <div class="w-full max-w-4xl mx-auto text-center border-t border-white/25 pt-6 sm:pt-7 space-y-5">
+            <h1 class="blur-fade text-xl sm:text-3xl lg:text-[33px] xl:text-[36px] font-bold leading-[1.3] tracking-[-0.02em] text-white" style="--delay: 140ms;">
+              AI scales the&nbsp;system.<br />
+              Human taste makes people&nbsp;care,<span class="font-normal text-white/95"> so I work with brands as <span class="font-semibold text-white">partners</span>, never just clients, because real growth only happens when both sides move forward&nbsp;together.</span>
             </h1>
 
-            <div class="blur-fade flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 pt-1" style="--delay: 300ms;">
-              <p class="w-full sm:w-auto text-sm sm:text-[15.5px] font-medium text-white/90 sm:mr-2">
-                If that feels right, hi. <span class="text-white font-semibold underline decoration-white/60 underline-offset-4">I'm&nbsp;Darwin.</span>
+            <div class="blur-fade flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 pt-1" style="--delay: 280ms;">
+              <p class="w-full sm:w-auto text-sm sm:text-[15.5px] font-medium text-white/95 sm:mr-2">
+                If that feels right, hi. <span class="text-white font-semibold underline decoration-white/65 underline-offset-4">I'm&nbsp;Darwin.</span>
               </p>
 
               <button
@@ -829,9 +893,9 @@
           </div>
         </div>
 
-        <!-- Integrated Hero Sliding Partner Rail (Edge-to-Edge Marquee) -->
-        <div class="w-full border-t border-white/20 bg-[#0E245C]/30 backdrop-blur-[4px] py-3.5 sm:py-4">
-          <div class="partner-marquee" aria-label="Selected partners past and present">
+        <!-- Integrated Hero Sliding Partner Rail -->
+        <div class="w-full border-t border-white/25 bg-[#0E286B]/28 backdrop-blur-[4px] py-3.5 sm:py-4">
+          <div class="partner-marquee" aria-label="Selected partners">
             <div id="partner-marquee-track" class="partner-track"></div>
           </div>
         </div>
@@ -845,7 +909,7 @@
           <div class="col-span-12 lg:col-span-5 panel surface-paper p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-10">
             <div class="divide-y divide-hairline border-t border-b border-hairline">
               <div class="py-7">
-                <div class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.035em] text-ink tabular">
+                <div class="text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] text-ink tabular">
                   4+ Years
                 </div>
                 <p class="text-[15.5px] text-body mt-2.5 leading-relaxed">
@@ -854,7 +918,7 @@
               </div>
 
               <div class="py-7">
-                <div class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.035em] text-cobalt tabular">
+                <div class="text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] text-cobalt tabular">
                   10+ Brands
                 </div>
                 <p class="text-[15.5px] text-body mt-2.5 leading-relaxed">
@@ -875,11 +939,12 @@
             </div>
           </div>
 
-          <!-- PANEL B (7 COLS): INTERACTIVE CAPABILITIES -->
-          <div class="col-span-12 lg:col-span-7 panel surface-deep-blue has-grain p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-10">
+          <!-- PANEL B (7 COLS): INTERACTIVE CAPABILITIES (HERO LIGHT BLUE BLUEPRINT) -->
+          <div class="col-span-12 lg:col-span-7 panel surface-hero-blue blueprint-grid p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-10">
+            <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
             <div class="space-y-8">
-              <div class="border-b border-white/15 pb-5">
-                <h2 class="text-2xl sm:text-3xl font-semibold uppercase tracking-[-0.02em] text-white editorial-balance">
+              <div class="border-b border-white/25 pb-5">
+                <h2 class="text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-white editorial-balance">
                   Here is what I bring to the&nbsp;table
                 </h2>
               </div>
@@ -887,19 +952,19 @@
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
                 <div class="sm:col-span-3">
                   <div id="cap-active-index" class="text-4xl sm:text-5xl font-light tracking-[-0.03em] text-white tabular">
-                    01 <span class="text-cobaltIce">/</span> <span class="text-white/35">04</span>
+                    01 <span class="text-white/55">/</span> <span class="text-white/45">04</span>
                   </div>
                 </div>
 
                 <div class="sm:col-span-9 space-y-3.5 min-h-[144px]">
-                  <h3 id="cap-active-title" class="text-2xl sm:text-[26px] font-medium tracking-[-0.02em] text-white leading-snug"></h3>
-                  <p id="cap-active-desc" class="text-[15px] leading-[1.68] text-white/85"></p>
+                  <h3 id="cap-active-title" class="text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-white leading-snug"></h3>
+                  <p id="cap-active-desc" class="text-[15px] leading-[1.68] text-white/90"></p>
                   <div id="cap-active-tools" class="pt-1 flex flex-wrap gap-2"></div>
                 </div>
               </div>
             </div>
 
-            <div id="cap-list" class="flex flex-col border-t border-white/15"></div>
+            <div id="cap-list" class="flex flex-col border-t border-white/25"></div>
           </div>
 
           <!-- PANEL C: PORTFOLIO DIRECTORY -->
@@ -911,8 +976,8 @@
                 class="ledger-key-light w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface transition-colors px-4 cursor-pointer"
               >
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                  <span class="md:col-span-2 text-xs font-medium uppercase tracking-[0.08em] text-cobalt tabular">01 / About</span>
-                  <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Story &amp; Philosophy</span>
+                  <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-cobalt tabular">01 / About</span>
+                  <span class="md:col-span-4 font-semibold text-lg text-ink group-hover:text-cobalt transition-colors">Story &amp;&nbsp;Philosophy</span>
                   <span class="md:col-span-6 text-[15px] text-body">Background, partnership mindset, and RMIT&nbsp;endorsement.</span>
                 </div>
                 <span class="text-lg text-ink group-hover:text-cobalt arrow-glide shrink-0">→</span>
@@ -924,8 +989,8 @@
                 class="ledger-key-light w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface transition-colors px-4 cursor-pointer"
               >
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                  <span class="md:col-span-2 text-xs font-medium uppercase tracking-[0.08em] text-cobalt tabular">02 / Experiences</span>
-                  <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Professional Experiences</span>
+                  <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-cobalt tabular">02 / Experiences</span>
+                  <span class="md:col-span-4 font-semibold text-lg text-ink group-hover:text-cobalt transition-colors">Professional&nbsp;Experiences</span>
                   <span class="md:col-span-6 text-[15px] text-body">7 partner engagements, agency collaborations, and RMIT&nbsp;foundation.</span>
                 </div>
                 <span class="text-lg text-ink group-hover:text-cobalt arrow-glide shrink-0">→</span>
@@ -937,8 +1002,8 @@
                 class="ledger-key-light w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface transition-colors px-4 cursor-pointer"
               >
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                  <span class="md:col-span-2 text-xs font-medium uppercase tracking-[0.08em] text-cobalt tabular">03 / Skills</span>
-                  <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Tools, AI Stack &amp; Copy</span>
+                  <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-cobalt tabular">03 / Skills</span>
+                  <span class="md:col-span-4 font-semibold text-lg text-ink group-hover:text-cobalt transition-colors">Tools, AI Stack &amp;&nbsp;Copy</span>
                   <span class="md:col-span-6 text-[15px] text-body">Everyday production tools and before/after copywriting&nbsp;rewrites.</span>
                 </div>
                 <span class="text-lg text-ink group-hover:text-cobalt arrow-glide shrink-0">→</span>
@@ -950,8 +1015,8 @@
                 class="ledger-key-light w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface transition-colors px-4 cursor-pointer"
               >
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                  <span class="md:col-span-2 text-xs font-medium uppercase tracking-[0.08em] text-cobalt tabular">04 / Achievements</span>
-                  <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Credentials &amp; Milestones</span>
+                  <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-cobalt tabular">04 / Achievements</span>
+                  <span class="md:col-span-4 font-semibold text-lg text-ink group-hover:text-cobalt transition-colors">Credentials &amp;&nbsp;Milestones</span>
                   <span class="md:col-span-6 text-[15px] text-body">Ambassador leadership, writing mastery, community building &amp;&nbsp;certifications.</span>
                 </div>
                 <span class="text-lg text-ink group-hover:text-cobalt arrow-glide shrink-0">→</span>
@@ -963,8 +1028,8 @@
                 class="ledger-key-light w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left group hover:bg-surface transition-colors px-4 cursor-pointer"
               >
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                  <span class="md:col-span-2 text-xs font-medium uppercase tracking-[0.08em] text-cobalt tabular">05 / Social</span>
-                  <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Social Contributions</span>
+                  <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-cobalt tabular">05 / Social</span>
+                  <span class="md:col-span-4 font-semibold text-lg text-ink group-hover:text-cobalt transition-colors">Social&nbsp;Contributions</span>
                   <span class="md:col-span-6 text-[15px] text-body">Guest speaking, learner communities, and&nbsp;volunteering.</span>
                 </div>
                 <span class="text-lg text-ink group-hover:text-cobalt arrow-glide shrink-0">→</span>
@@ -982,13 +1047,14 @@
     <section id="view-about" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
-          <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+          <div class="col-span-12 panel surface-hero-blue blueprint-grid py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+            <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
             <div class="max-w-5xl space-y-5">
-              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">01 / ABOUT</p>
-              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
+              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">01 / About</p>
+              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Between editorial craft and practical&nbsp;execution.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/90 max-w-3xl leading-[1.42]" style="--delay: 260ms;">
                 RMIT Bachelor of Professional Communication alumnus in Ho Chi Minh City, partnering with brands across luxury hospitality, fintech, B2B, and&nbsp;education.
               </p>
             </div>
@@ -1015,21 +1081,21 @@
                 KM
               </div>
               <div class="text-sm leading-snug">
-                <div class="font-medium text-ink">Mr. Kim Myunjoong</div>
-                <div class="text-xs text-muted">Lecturer, RMIT University Vietnam (Spring 2023)</div>
+                <div class="font-semibold text-ink">Mr. Kim&nbsp;Myunjoong</div>
+                <div class="text-xs text-muted">Lecturer, RMIT University Vietnam (Spring&nbsp;2023)</div>
               </div>
             </div>
           </div>
 
           <div class="col-span-12 panel surface-paper p-7 sm:p-10 lg:p-12 space-y-8">
             <div class="border-b border-hairline pb-4">
-              <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">Core Partnership&nbsp;Capabilities</h2>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink">Core Partnership&nbsp;Capabilities</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 lg:divide-x divide-hairline">
               <div class="py-6 lg:py-2 lg:pr-7 space-y-3">
                 <span class="text-xs font-semibold text-cobalt tabular">01</span>
-                <h3 class="text-xl font-medium text-ink">Social Content&nbsp;Strategy</h3>
+                <h3 class="text-xl font-semibold text-ink">Social Content&nbsp;Strategy</h3>
                 <p class="text-[15px] leading-[1.68] text-body">
                   Build multi-channel content calendars, map content pillars to the customer journey, localize VI/EN copy, and optimize partner performance through regular analytics reviews across Meta Business Suite, TikTok Studio, and YouTube&nbsp;Studio.
                 </p>
@@ -1037,7 +1103,7 @@
 
               <div class="py-6 lg:py-2 md:pl-6 lg:px-7 space-y-3">
                 <span class="text-xs font-semibold text-cobalt tabular">02</span>
-                <h3 class="text-xl font-medium text-ink">Copywriting &amp; Brand&nbsp;Storytelling</h3>
+                <h3 class="text-xl font-semibold text-ink">Copywriting &amp; Brand&nbsp;Storytelling</h3>
                 <p class="text-[15px] leading-[1.68] text-body">
                   Write editorial captions, SEO blog posts, email newsletters in Mailchimp and WordPress, Reels and TikTok scripts, and UX microcopy in a natural, clutter-free&nbsp;voice.
                 </p>
@@ -1045,7 +1111,7 @@
 
               <div class="py-6 lg:py-2 lg:px-7 md:border-t lg:border-t-0 border-hairline space-y-3">
                 <span class="text-xs font-semibold text-cobalt tabular">03</span>
-                <h3 class="text-xl font-medium text-ink">Paid Ad Creatives &amp; Channel&nbsp;Audits</h3>
+                <h3 class="text-xl font-semibold text-ink">Paid Ad Creatives &amp; Channel&nbsp;Audits</h3>
                 <p class="text-[15px] leading-[1.68] text-body">
                   Produce creative decks for Meta and Google Ads, run full fanpage audits, and refresh brand positioning for B2B, fintech, and luxury hospitality&nbsp;partners.
                 </p>
@@ -1053,7 +1119,7 @@
 
               <div class="py-6 lg:py-2 md:pl-6 lg:pl-7 md:border-t lg:border-t-0 border-hairline space-y-3">
                 <span class="text-xs font-semibold text-cobalt tabular">04</span>
-                <h3 class="text-xl font-medium text-ink">AI-Assisted Visual &amp; Production&nbsp;Workflow</h3>
+                <h3 class="text-xl font-semibold text-ink">AI-Assisted Visual &amp; Production&nbsp;Workflow</h3>
                 <p class="text-[15px] leading-[1.68] text-body">
                   Build consistent AI image and video prompting workflows when real footage is unavailable, and edit short-form videos, statics, and carousels using Canva, CapCut, Premiere Pro, and After&nbsp;Effects.
                 </p>
@@ -1070,25 +1136,27 @@
     <section id="view-experience" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
-          <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+          <div class="col-span-12 panel surface-hero-blue blueprint-grid py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+            <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
             <div class="max-w-5xl space-y-5">
-              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">02 / PROFESSIONAL EXPERIENCES</p>
-              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
+              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">02 / Professional Experiences</p>
+              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Partnerships &amp; Track&nbsp;Record.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/90 max-w-3xl leading-[1.42]" style="--delay: 260ms;">
                 Working alongside agency, in-house, and AI media partners from 2021 to&nbsp;present.
               </p>
             </div>
           </div>
 
-          <div class="col-span-12 panel surface-mist-blue has-grain p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
-            <div class="md:col-span-3 md:border-r md:border-ink/15 md:pr-6">
+          <div class="col-span-12 panel surface-blueprint-light blueprint-paper p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
+            <span class="bp-cross text-cobalt top-3.5 right-3.5" aria-hidden="true"></span>
+            <div class="md:col-span-3 md:border-r md:border-cobalt/20 md:pr-6">
               <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Education</span>
             </div>
             <div class="md:col-span-9 space-y-2">
-              <h2 class="text-lg sm:text-xl font-medium text-ink">
-                RMIT University Vietnam — Bachelor of Professional&nbsp;Communication
+              <h2 class="text-lg sm:text-xl font-semibold text-ink">
+                RMIT University Vietnam | Bachelor of Professional&nbsp;Communication
               </h2>
               <p class="text-[15px] leading-[1.68] text-body">
                 Built a strong foundation in communication strategy, audience research, and cultural analysis at RMIT Ho Chi Minh City. That training directly shapes how I audit partner channels and design clear, repeatable editorial&nbsp;systems.
@@ -1106,7 +1174,7 @@
                 onclick="toggleExpOrder()"
                 class="self-start sm:self-auto px-4 py-2 text-xs font-medium uppercase tracking-[0.06em] arch-btn bg-surface text-ink tabular"
               >
-                Order: Newest First ↓
+                Newest First ↓
               </button>
             </div>
 
@@ -1131,13 +1199,14 @@
     <section id="view-skills" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
-          <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+          <div class="col-span-12 panel surface-hero-blue blueprint-grid py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+            <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
             <div class="max-w-5xl space-y-5">
-              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">03 / SKILLS</p>
-              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
+              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">03 / Skills</p>
+              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Tools, AI Stack &amp;&nbsp;Craft.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/90 max-w-3xl leading-[1.42]" style="--delay: 260ms;">
                 Everyday strategy, publishing, and AI production systems paired with real copy&nbsp;rewrites.
               </p>
             </div>
@@ -1145,47 +1214,47 @@
 
           <div class="col-span-12 panel surface-paper p-7 sm:p-10 lg:p-12 space-y-8">
             <div class="border-b border-hairline pb-4">
-              <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">Tools &amp; AI Stack&nbsp;Matrix</h2>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink">Tools &amp; AI Stack&nbsp;Matrix</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-hairline">
               <div class="py-5 lg:py-2 lg:pr-7 space-y-4">
                 <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cobalt tabular">01 / Content &amp; Analytics</span>
                 <ul class="space-y-2.5 text-[14.5px] text-body">
-                  <li>Meta Business Suite</li>
-                  <li>TikTok Studio</li>
-                  <li>YouTube Studio</li>
-                  <li>On-page SEO &amp; Audits</li>
+                  <li>Meta Business&nbsp;Suite</li>
+                  <li>TikTok&nbsp;Studio</li>
+                  <li>YouTube&nbsp;Studio</li>
+                  <li>On-page SEO &amp;&nbsp;Audits</li>
                 </ul>
               </div>
 
               <div class="py-5 lg:py-2 sm:pl-6 lg:px-7 space-y-4">
                 <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cobalt tabular">02 / Copy &amp; CMS</span>
                 <ul class="space-y-2.5 text-[14.5px] text-body">
-                  <li>Editorial Copywriting</li>
-                  <li>Mailchimp &amp; WordPress</li>
-                  <li>Notion Production SOPs</li>
-                  <li>Bilingual VI / EN Copy</li>
+                  <li>Editorial&nbsp;Copywriting</li>
+                  <li>Mailchimp &amp;&nbsp;WordPress</li>
+                  <li>Notion Production&nbsp;SOPs</li>
+                  <li>Bilingual VI / EN&nbsp;Copy</li>
                 </ul>
               </div>
 
               <div class="py-5 lg:py-2 lg:px-7 sm:border-t lg:border-t-0 border-hairline space-y-4">
                 <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cobalt tabular">03 / AI &amp; Visual Production</span>
                 <ul class="space-y-2.5 text-[14.5px] text-body">
-                  <li>Gemini Scripting Workflows</li>
-                  <li>AI Image Prompt Systems</li>
-                  <li>AI B-Roll &amp; Concepting</li>
-                  <li>Creative Deck Structuring</li>
+                  <li>Gemini Scripting&nbsp;Workflows</li>
+                  <li>AI Image Prompt&nbsp;Systems</li>
+                  <li>AI B-Roll &amp;&nbsp;Concepting</li>
+                  <li>Creative Deck&nbsp;Structuring</li>
                 </ul>
               </div>
 
               <div class="py-5 lg:py-2 sm:pl-6 lg:pl-7 sm:border-t lg:border-t-0 border-hairline space-y-4">
                 <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cobalt tabular">04 / Design &amp; Video</span>
                 <ul class="space-y-2.5 text-[14.5px] text-body">
-                  <li>Canva &amp; Carousels</li>
-                  <li>CapCut Short-Form</li>
-                  <li>Premiere Pro</li>
-                  <li>After Effects</li>
+                  <li>Canva &amp;&nbsp;Carousels</li>
+                  <li>CapCut&nbsp;Short-Form</li>
+                  <li>Premiere&nbsp;Pro</li>
+                  <li>After&nbsp;Effects</li>
                 </ul>
               </div>
             </div>
@@ -1193,7 +1262,7 @@
 
           <div class="col-span-12 panel surface-paper p-7 sm:p-10 lg:p-12 space-y-8">
             <div class="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
-              <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">Clarity over&nbsp;buzzwords.</h2>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink">Clarity over&nbsp;buzzwords.</h2>
 
               <div class="inline-flex items-center gap-2" role="group" aria-label="Comparison display mode">
                 <button
@@ -1210,7 +1279,7 @@
                   onclick="setCopyMode('toggle')"
                   class="px-4 py-2 text-xs font-medium uppercase tracking-[0.06em] arch-btn bg-surface text-ink"
                 >
-                  Interactive Toggle
+                  Toggle
                 </button>
               </div>
             </div>
@@ -1220,15 +1289,15 @@
             <div class="grid grid-cols-1 md:grid-cols-3 border-t border-b border-hairline divide-y md:divide-y-0 md:divide-x divide-hairline">
               <div class="py-6 md:pr-6">
                 <span class="text-xs font-semibold text-cobalt tabular">01.</span>
-                <p class="font-medium text-base text-ink mt-1">Name the&nbsp;constraint</p>
+                <p class="font-semibold text-base text-ink mt-1">Name the&nbsp;constraint</p>
               </div>
               <div class="py-6 md:px-6">
                 <span class="text-xs font-semibold text-cobalt tabular">02.</span>
-                <p class="font-medium text-base text-ink mt-1">Cut the&nbsp;warm-up</p>
+                <p class="font-semibold text-base text-ink mt-1">Cut the&nbsp;warm-up</p>
               </div>
               <div class="py-6 md:pl-6">
                 <span class="text-xs font-semibold text-cobalt tabular">03.</span>
-                <p class="font-medium text-base text-ink mt-1">Write like a human, use AI for&nbsp;leverage</p>
+                <p class="font-semibold text-base text-ink mt-1">Write like a human, use AI for&nbsp;leverage</p>
               </div>
             </div>
           </div>
@@ -1237,37 +1306,39 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 5: ACHIEVEMENTS (#achievements) — CLEAN BENTO 7/5 + 5/7        -->
+    <!-- VIEW 5: ACHIEVEMENTS (#achievements) / CLEAN BENTO 7/5 + 5/7        -->
     <!-- =================================================================== -->
     <section id="view-achievements" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
-          <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+          <div class="col-span-12 panel surface-hero-blue blueprint-grid py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+            <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
             <div class="max-w-5xl space-y-5">
-              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">04 / ACHIEVEMENTS</p>
-              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
+              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">04 / Achievements</p>
+              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Credentials &amp;&nbsp;Milestones.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/90 max-w-3xl leading-[1.42]" style="--delay: 260ms;">
                 Leadership recognition, intensive writing mastery, community building, and formal language&nbsp;certifications.
               </p>
             </div>
           </div>
 
-          <article class="col-span-12 md:col-span-7 panel bento-card bento-dark surface-deep-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+          <article class="col-span-12 md:col-span-7 panel bento-card bento-dark surface-hero-blue blueprint-grid p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+            <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
             <div class="space-y-5">
-              <span class="inline-block text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltIce tabular">2026</span>
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-white/90 tabular">2026</span>
               <div class="space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-white">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-white">
                   Google Student Ambassador &amp;&nbsp;Trainer
                 </h2>
-                <p class="text-[15.5px] leading-[1.7] text-white/85 max-w-xl">
+                <p class="text-[15.5px] leading-[1.7] text-white/90 max-w-xl">
                   Represented RMIT Ho Chi Minh City in event coordination and peer training under the Google Student Ambassador Vietnam&nbsp;Program.
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-white/15 text-[11px] uppercase tracking-[0.08em] text-white/65">
-              Google Student Ambassador Vietnam · RMIT HCMC
+            <div class="pt-4 border-t border-white/25 text-[11px] uppercase tracking-[0.08em] text-white/80">
+              Google Student Ambassador Vietnam · RMIT&nbsp;HCMC
             </div>
           </article>
 
@@ -1275,7 +1346,7 @@
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">2025</span>
               <div class="space-y-3">
-                <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
                   Deep Writing Mastery&nbsp;K01
                 </h2>
                 <p class="text-[15px] leading-[1.7] text-body">
@@ -1284,7 +1355,7 @@
               </div>
             </div>
             <div class="pt-4 border-t border-hairline text-[11px] uppercase tracking-[0.08em] text-muted">
-              Vũ Trụ Creator
+              Vũ Trụ&nbsp;Creator
             </div>
           </article>
 
@@ -1292,7 +1363,7 @@
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">Completed</span>
               <div class="space-y-3">
-                <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
                   Facebook Community&nbsp;Building
                 </h2>
                 <p class="text-[15px] leading-[1.7] text-body">
@@ -1301,15 +1372,16 @@
               </div>
             </div>
             <div class="pt-4 border-t border-hairline text-[11px] uppercase tracking-[0.08em] text-muted">
-              Community Operations
+              Community&nbsp;Operations
             </div>
           </article>
 
-          <article class="col-span-12 md:col-span-7 panel bento-card surface-mist-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+          <article class="col-span-12 md:col-span-7 panel bento-card surface-blueprint-light blueprint-paper p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+            <span class="bp-cross text-cobalt top-4 right-4" aria-hidden="true"></span>
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">Certified</span>
               <div class="space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-ink group-hover:text-cobalt transition-colors">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-ink group-hover:text-cobalt transition-colors">
                   IELTS 7.5 &amp; Australian International&nbsp;TESOL
                 </h2>
                 <p class="text-[15.5px] leading-[1.7] text-body max-w-xl">
@@ -1317,9 +1389,9 @@
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-ink/15 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.08em]">
-              <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink font-medium tabular">IELTS 7.5</span>
-              <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink font-medium">AIT TESOL</span>
+            <div class="pt-4 border-t border-cobalt/20 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.08em]">
+              <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-cobalt/25 text-ink font-semibold tabular">IELTS 7.5</span>
+              <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-cobalt/25 text-ink font-semibold">AIT TESOL</span>
             </div>
           </article>
         </div>
@@ -1327,37 +1399,39 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social) — 3 ITEMS (12 + 5/7 BENTO)   -->
+    <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social) / 3 ITEMS (12 + 5/7 BENTO)   -->
     <!-- =================================================================== -->
     <section id="view-social" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
-          <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+          <div class="col-span-12 panel surface-hero-blue blueprint-grid py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+            <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
             <div class="max-w-5xl space-y-5">
-              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">05 / SOCIAL CONTRIBUTIONS</p>
-              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
+              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">05 / Social Contributions</p>
+              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Speaking, Community &amp;&nbsp;Volunteering.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/90 max-w-3xl leading-[1.42]" style="--delay: 260ms;">
                 Guest speaking, learner communities, and hands-on volunteering that shaped how I communicate and&nbsp;collaborate.
               </p>
             </div>
           </div>
 
-          <article class="col-span-12 panel bento-card bento-dark surface-deep-blue has-grain p-8 sm:p-10 lg:p-12 group">
+          <article class="col-span-12 panel bento-card bento-dark surface-hero-blue blueprint-grid p-8 sm:p-10 lg:p-12 group">
+            <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div class="lg:col-span-5 space-y-3">
-                <span class="inline-block text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltIce tabular">Oct 2024</span>
-                <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-white">
-                  Guest Speaker — "Podcast for Beginners"&nbsp;Webinar
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-white/90 tabular">Oct 2024</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-white">
+                  Guest Speaker: "Podcast for Beginners"&nbsp;Webinar
                 </h2>
               </div>
               <div class="lg:col-span-7 space-y-6">
-                <p class="text-[15.5px] leading-[1.72] text-white/85">
+                <p class="text-[15.5px] leading-[1.72] text-white/90">
                   Invited by Mrs. Trang Phan for my first guest speaker role to share practical lessons from creating podcasts for beginners. It sharpened how I organize information, present clearly, and respond flexibly to live audience&nbsp;questions.
                 </p>
-                <div class="pt-4 border-t border-white/15 text-[11px] uppercase tracking-[0.08em] text-white/65">
-                  Invited by Mrs. Trang Phan
+                <div class="pt-4 border-t border-white/25 text-[11px] uppercase tracking-[0.08em] text-white/80">
+                  Invited by Mrs. Trang&nbsp;Phan
                 </div>
               </div>
             </div>
@@ -1365,9 +1439,9 @@
 
           <article class="col-span-12 md:col-span-5 panel bento-card surface-paper p-8 sm:p-10 flex flex-col justify-between gap-10 group">
             <div class="space-y-5">
-              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">2023 – 2024</span>
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">2023 - 2024</span>
               <div class="space-y-3">
-                <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
                   English Learner Community &amp;&nbsp;Mentorship
                 </h2>
                 <p class="text-[15px] leading-[1.7] text-body">
@@ -1380,11 +1454,12 @@
             </div>
           </article>
 
-          <article class="col-span-12 md:col-span-7 panel bento-card surface-mist-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+          <article class="col-span-12 md:col-span-7 panel bento-card surface-blueprint-light blueprint-paper p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+            <span class="bp-cross text-cobalt top-4 right-4" aria-hidden="true"></span>
             <div class="space-y-5">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt tabular">Nov 2019</span>
               <div class="space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-ink group-hover:text-cobalt transition-colors">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-ink group-hover:text-cobalt transition-colors">
                   Volunteer Tour Guide for Australian&nbsp;Soldiers
                 </h2>
                 <p class="text-[15.5px] leading-[1.7] text-body max-w-xl">
@@ -1392,12 +1467,12 @@
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.08em] text-muted">
-              <span>Trang An, Ninh Binh · Mentor: Mrs. Trang Phan</span>
+            <div class="pt-4 border-t border-cobalt/20 flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.08em] text-muted">
+              <span>Trang An, Ninh Binh · Mentor: Mrs. Trang&nbsp;Phan</span>
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink">Presentation</span>
-                <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink">Teamwork</span>
-                <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-ink/20 text-ink">Multitasking</span>
+                <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-cobalt/25 text-ink">Presentation</span>
+                <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-cobalt/25 text-ink">Teamwork</span>
+                <span class="px-2.5 py-1 rounded-[2px] bg-surface border border-cobalt/25 text-ink">Multitasking</span>
               </div>
             </div>
           </article>
@@ -1411,13 +1486,14 @@
     <section id="view-contact" class="page-view hidden pt-16">
       <div class="page-shell">
         <div class="panel-grid">
-          <div class="col-span-12 panel surface-hero-blue has-grain py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+          <div class="col-span-12 panel surface-hero-blue blueprint-grid py-14 sm:py-20 px-6 sm:px-10 lg:px-12">
+            <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
             <div class="max-w-5xl space-y-5">
-              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">06 / CONTACT</p>
-              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
+              <p class="blur-fade pill-hero-outline tabular" style="--delay: 0ms;">06 / Contact</p>
+              <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-[-0.03em] max-w-4xl" style="--delay: 120ms;">
                 Let's build something that moves&nbsp;forward.
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl text-white/85 max-w-3xl leading-[1.4]" style="--delay: 260ms;">
+              <p class="blur-fade text-lg sm:text-2xl text-white/90 max-w-3xl leading-[1.42]" style="--delay: 260ms;">
                 Open for senior content roles and select brand partnerships in social strategy, copywriting, and AI-assisted&nbsp;production.
               </p>
             </div>
@@ -1425,12 +1501,9 @@
 
           <div class="col-span-12 md:col-span-6 panel surface-paper p-8 sm:p-10 flex flex-col justify-between gap-8">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Work Email</span>
-              <p id="work-email-text" class="text-xl sm:text-2xl font-medium text-ink mt-2 break-all">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Email</span>
+              <p id="work-email-text" class="text-xl sm:text-2xl font-semibold text-ink mt-2 break-all">
                 dat.work277@gmail.com
-              </p>
-              <p class="text-[14.5px] text-body mt-2">
-                Best for briefs, role inquiries, and detailed&nbsp;proposals.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
@@ -1454,7 +1527,7 @@
           <div class="col-span-12 md:col-span-6 panel surface-surface p-8 sm:p-10 flex flex-col justify-between gap-8">
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Direct Channels</span>
-              <p id="work-phone-text" class="text-xl sm:text-2xl font-medium text-ink mt-2 tabular">
+              <p id="work-phone-text" class="text-xl sm:text-2xl font-semibold text-ink mt-2 tabular">
                 0975 139 766
               </p>
               <p class="text-[14.5px] text-body mt-2">
@@ -1511,11 +1584,8 @@
           >
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">LinkedIn</span>
-              <p class="text-xl sm:text-2xl font-medium text-ink mt-2 group-hover:text-cobalt transition-colors">
+              <p class="text-xl sm:text-2xl font-semibold text-ink mt-2 group-hover:text-cobalt transition-colors">
                 Connect on LinkedIn ↗
-              </p>
-              <p class="text-[14.5px] text-body mt-2">
-                View career updates, posts, and professional&nbsp;network.
               </p>
             </div>
             <span class="text-xs font-semibold uppercase tracking-[0.08em] text-ink inline-flex items-center gap-1.5">
@@ -1527,19 +1597,17 @@
             href="https://drive.google.com/drive/folders/1vZr9IrxWe00qK8VnG7dNX_yFeyD9RfUe"
             target="_blank"
             rel="noopener noreferrer"
-            class="col-span-12 md:col-span-6 panel surface-mist-blue has-grain p-8 sm:p-10 flex flex-col justify-between gap-8 group"
+            class="col-span-12 md:col-span-6 panel surface-blueprint-light blueprint-paper p-8 sm:p-10 flex flex-col justify-between gap-8 group"
           >
+            <span class="bp-cross text-cobalt top-4 right-4" aria-hidden="true"></span>
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">Curriculum Vitae</span>
-              <p class="text-xl sm:text-2xl font-medium text-ink mt-2 group-hover:text-cobalt transition-colors">
+              <p class="text-xl sm:text-2xl font-semibold text-ink mt-2 group-hover:text-cobalt transition-colors">
                 View &amp; Download CV ↗
-              </p>
-              <p class="text-[14.5px] text-body mt-2">
-                Google Drive folder with the latest ATS-friendly summary of partnerships, metrics, and&nbsp;credentials.
               </p>
             </div>
             <span class="text-xs font-semibold uppercase tracking-[0.08em] text-ink inline-flex items-center gap-1.5">
-              Open CV Folder <span class="arrow-glide">→</span>
+              Open Folder <span class="arrow-glide">→</span>
             </span>
           </a>
         </div>
@@ -1553,9 +1621,9 @@
   <!-- ===================================================================== -->
   <div class="page-shell pt-0">
     <footer class="panel surface-dark border border-white/10">
-      <div class="px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+      <div class="px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-          <span class="text-white font-medium">Dat Nguyen (Darwin)</span>
+          <span class="text-white font-semibold">Đạt Nguyễn (Darwin)</span>
           <span class="text-cobaltBright">/</span>
           <a href="mailto:dat.work277@gmail.com" class="hover:text-white transition-colors">dat.work277@gmail.com</a>
         </div>
@@ -1700,23 +1768,23 @@
         url: 'https://advant.ai',
         imageBase: 'exp-advant',
         summary:
-          "Partnered with Advant Labs and luxury hospitality partners including <strong>InterContinental Ishigaki, Six Senses Shaharut, Cottar's Safaris, and Song Saa Private Island</strong> on monthly social calendars, hooks, event campaigns, SEO blogs, Mailchimp/WordPress newsletters, and performance reviews.",
+          "Partnered with Advant Labs and luxury hospitality partners including <strong>InterContinental Ishigaki, Six Senses Shaharut, Cottar's Safaris, and Song Saa Private Island</strong> on monthly social calendars, hooks, event campaigns, SEO blogs, Mailchimp/WordPress newsletters, and performance&nbsp;reviews.",
         tools: ['Meta Ads', 'Google Ads', 'SEO Blogs', 'Mailchimp', 'WordPress', 'AI Visual Workflows'],
         projects: [
           {
             num: '01',
             shortLabel: 'Luxury Hospitality',
-            title: 'Luxury Hospitality Portfolio',
+            title: 'Luxury Hospitality&nbsp;Portfolio',
             category: 'Hospitality',
             period: 'Jun 2026 - Present',
             scope: 'Social Media & Communication Associate',
-            partners: "Song Saa Private Island, InterContinental Ishigaki Resort, Six Senses Shaharut, Cottar's Safaris",
+            partners: "Song Saa Private Island, InterContinental Ishigaki Resort, Six Senses Shaharut, Cottar's&nbsp;Safaris",
             context:
-              'Luxury hospitality partners require restrained, emotionally resonant copy without cliches, while adhering to strict brand guidelines across multiple international markets.',
+              'Luxury hospitality partners require restrained, emotionally resonant copy without cliches, while adhering to strict brand guidelines across multiple international&nbsp;markets.',
             approach:
-              'Paired seasonal, event-driven campaigns with crisp editorial writing that highlights concrete guest experiences (architecture, nature, local culture) instead of generic promotional adjectives.',
+              'Paired seasonal, event-driven campaigns with crisp editorial writing that highlights concrete guest experiences (architecture, nature, local culture) instead of generic promotional&nbsp;adjectives.',
             deliverables:
-              'Monthly social calendars, campaign hooks, SEO blog posts, email newsletters in Mailchimp and WordPress, and regular partner performance reviews translating data into next-cycle optimizations.',
+              'Monthly social calendars, campaign hooks, SEO blog posts, email newsletters in Mailchimp and WordPress, and regular partner performance reviews translating data into next-cycle&nbsp;optimizations.',
           },
           {
             num: '02',
@@ -1727,26 +1795,26 @@
             scope: 'Brand Positioning & UX/UI Contributor',
             partners: '',
             context:
-              'The existing website and visual identity lacked the trust signals needed for a Vietnamese fintech partner, and the legacy color palette risked visual confusion with major transport and finance competitors.',
+              'The existing website and visual identity lacked the trust signals needed for a Vietnamese fintech partner, and the legacy color palette risked visual confusion with major transport and finance&nbsp;competitors.',
             approach:
-              'Proposed a minimalist bamboo visual direction symbolizing resilience and steady growth, modernized the color palette, and restructured core USPs for immediate clarity in the hero slider.',
+              'Proposed a minimalist bamboo visual direction symbolizing resilience and steady growth, modernized the color palette, and restructured core USPs for immediate clarity in the hero&nbsp;slider.',
             deliverables:
-              'Brand positioning deck, website UX/UI audit, color palette exploration, moodboard, and minimalist bamboo key visual and mascot concepts.',
+              'Brand positioning deck, website UX/UI audit, color palette exploration, moodboard, and minimalist bamboo key visual and mascot&nbsp;concepts.',
           },
           {
             num: '03',
             shortLabel: 'TDStamp Vietnam',
-            title: 'TDStamp Vietnam',
+            title: 'TDStamp&nbsp;Vietnam',
             category: 'B2B',
             period: '2026 - 2027',
             scope: 'Social Strategy & Bilingual Copywriter',
             partners: '',
             context:
-              'Our B2B partner did not have a library of real product or lifestyle footage, while AI video generation carried tight quota limits and required time-consuming iterations.',
+              'Our B2B partner did not have a library of real product or lifestyle footage, while AI video generation carried tight quota limits and required time-consuming&nbsp;iterations.',
             approach:
-              'Recommended shifting production to bilingual (Vietnamese/English) Static and Carousel posts on Facebook and repurposing them directly for TikTok Photo Mode, protecting visual quality and publishing consistency.',
+              'Recommended shifting production to bilingual (Vietnamese/English) Static and Carousel posts on Facebook and repurposing them directly for TikTok Photo Mode, protecting visual quality and publishing&nbsp;consistency.',
             deliverables:
-              'Full fanpage audit, bilingual positioning update, and Q1 2027 content package (10 bilingual posts with visual prompts, cover design guidelines, and product mockup directions).',
+              'Full fanpage audit, bilingual positioning update, and Q1 2027 content package (10 bilingual posts with visual prompts, cover design guidelines, and product mockup&nbsp;directions).',
           },
         ],
       },
@@ -1761,15 +1829,15 @@
         url: 'https://adjunctintelligence.com',
         imageBase: 'exp-adjunct',
         summary:
-          'Partnered with Adjunct Intelligence on end-to-end post-production per SOP and Season 3 (30 episodes) via Notion. <strong>Integrated Gemini</strong> to script short clips, hooks, captions, and AI visual B-roll prompts.',
+          'Partnered with Adjunct Intelligence on end-to-end post-production per SOP and Season 3 (30 episodes) via Notion. <strong>Integrated Gemini</strong> to script short clips, hooks, captions, and AI visual B-roll&nbsp;prompts.',
         tools: ['Gemini Workflows', 'Notion SOPs', 'Premiere Pro', 'Short-Form Clips', 'AI B-Roll'],
         collaboration: {
           context:
-            'A 30-episode Season 3 podcast focused on AI in higher education needed long-form technical discussions converted into accessible, visually engaging social clips.',
+            'A 30-episode Season 3 podcast focused on AI in higher education needed long-form technical discussions converted into accessible, visually engaging social&nbsp;clips.',
           approach:
-            'Integrated Gemini directly into our partner workflow to extract highlights, draft short-clip scripts, write on-screen hooks and captions, and generate visual prompts for AI-illustrated B-roll.',
+            'Integrated Gemini directly into our partner workflow to extract highlights, draft short-clip scripts, write on-screen hooks and captions, and generate visual prompts for AI-illustrated&nbsp;B-roll.',
           deliverables:
-            "End-to-end post-production following a documented SOP, Season 3 publishing coordination via Notion, and promotional copy and clip packages for episodes including Betrayal, The Conjurer's Apprentice, and My AI team invented an audit.",
+            "End-to-end post-production following a documented SOP, Season 3 publishing coordination via Notion, and promotional copy and clip packages for episodes including Betrayal, The Conjurer's Apprentice, and My AI team invented an&nbsp;audit.",
         },
       },
       {
@@ -1783,15 +1851,15 @@
         url: 'https://www.facebook.com/AustralianTESOLVN',
         imageBase: 'exp-educap',
         summary:
-          'Partnered with EDUCAP on multi-channel content strategies (website, social, email, PR, video, landing pages), five-pillar messaging, on-page SEO, and recurring TESOL campaigns.',
+          'Partnered with EDUCAP on multi-channel content strategies (website, social, email, PR, video, landing pages), five-pillar messaging, on-page SEO, and recurring TESOL&nbsp;campaigns.',
         tools: ['Multi-Channel Strategy', 'On-Page SEO', 'Email & PR', 'Landing Pages', 'Campaign Copy'],
         collaboration: {
           context:
-            'Our education partner needed a cohesive brand narrative for flagship TESOL certification programs across Hanoi and Ho Chi Minh City, targeting young professionals and career changers.',
+            'Our education partner needed a cohesive brand narrative for flagship TESOL certification programs across Hanoi and Ho Chi Minh City, targeting young professionals and career&nbsp;changers.',
           approach:
-            'Structured all messaging around five core pillars (Method, Outcome, Program, Credential, Community) and applied on-page SEO to strengthen organic discovery.',
+            'Structured all messaging around five core pillars (Method, Outcome, Program, Credential, Community) and applied on-page SEO to strengthen organic&nbsp;discovery.',
           deliverables:
-            "Multi-channel content strategy (website, social, email, PR, video, landing pages) and recurring campaigns including TESOL in Action, Educator's Edge, Weekend TESOL, and Experience Day.",
+            "Multi-channel content strategy (website, social, email, PR, video, landing pages) and recurring campaigns including TESOL in Action, Educator's Edge, Weekend TESOL, and Experience&nbsp;Day.",
         },
       },
       {
@@ -1805,15 +1873,15 @@
         url: 'https://www.facebook.com/brooklynkechuyen',
         imageBase: 'exp-brooklyn',
         summary:
-          'Partnered across Facebook, TikTok, and YouTube (Meta Business Suite, TikTok Studio, YouTube Studio) and edited Reels, TikToks, and Shorts in CapCut, Canva, and Premiere Pro.',
+          'Partnered across Facebook, TikTok, and YouTube (Meta Business Suite, TikTok Studio, YouTube Studio) and edited Reels, TikToks, and Shorts in CapCut, Canva, and Premiere&nbsp;Pro.',
         tools: ['Meta Business Suite', 'TikTok Studio', 'YouTube Studio', 'CapCut', 'Canva', 'Premiere Pro'],
         collaboration: {
           context:
-            'Maintaining a cohesive voice and steady short-form publishing cadence across Facebook, TikTok, and YouTube.',
+            'Maintaining a cohesive voice and steady short-form publishing cadence across Facebook, TikTok, and&nbsp;YouTube.',
           approach:
-            'Managed publishing and analytics reviews natively across Meta Business Suite, TikTok Studio, and YouTube Studio while adapting pacing and framing for vertical short-form audiences.',
+            'Managed publishing and analytics reviews natively across Meta Business Suite, TikTok Studio, and YouTube Studio while adapting pacing and framing for vertical short-form&nbsp;audiences.',
           deliverables:
-            'Cross-platform channel management across Facebook, TikTok, and YouTube, alongside edited Reels, TikToks, and Shorts produced in CapCut, Canva, and Premiere Pro.',
+            'Cross-platform channel management across Facebook, TikTok, and YouTube, alongside edited Reels, TikToks, and Shorts produced in CapCut, Canva, and Premiere&nbsp;Pro.',
         },
       },
       {
@@ -1827,15 +1895,15 @@
         url: '',
         imageBase: 'exp-nina',
         summary:
-          'Partnered on Facebook content for Nina Studio & Venue and supported on-set production and BTS photography with Vietnamese artists.',
+          'Partnered on Facebook content for Nina Studio & Venue and supported on-set production and BTS photography with Vietnamese&nbsp;artists.',
         tools: ['Facebook Content', 'On-Set Production', 'BTS Photography'],
         collaboration: {
           context:
-            'Supporting social presence for Nina Studio & Venue while coordinating alongside active studio booking and production schedules.',
+            'Supporting social presence for Nina Studio & Venue while coordinating alongside active studio booking and production&nbsp;schedules.',
           approach:
-            'Paired concise Facebook copy with hands-on on-set support to capture authentic behind-the-scenes moments during studio sessions.',
+            'Paired concise Facebook copy with hands-on on-set support to capture authentic behind-the-scenes moments during studio&nbsp;sessions.',
           deliverables:
-            'Facebook content for Nina Studio & Venue, on-set production assistance, and behind-the-scenes photography featuring Vietnamese artists.',
+            'Facebook content for Nina Studio & Venue, on-set production assistance, and behind-the-scenes photography featuring Vietnamese&nbsp;artists.',
         },
       },
       {
@@ -1849,15 +1917,15 @@
         url: 'https://www.facebook.com/binochemtienganh',
         imageBase: 'exp-bino',
         summary:
-          'Partnered on English-learning and lifestyle content for Facebook, TikTok, and Bino Academy, driving strong organic engagement alongside AI-assisted advertorial copy and Discord community support.',
+          'Partnered on English-learning and lifestyle content for Facebook, TikTok, and Bino Academy, driving strong organic engagement alongside AI-assisted advertorial copy and Discord community&nbsp;support.',
         tools: ['Facebook & TikTok', 'AI-Assisted Copy', 'Discord Moderation', 'Community Support'],
         collaboration: {
           context:
-            'Growing relatable organic engagement for an English-learning and lifestyle audience across social platforms and learner spaces.',
+            'Growing relatable organic engagement for an English-learning and lifestyle audience across social platforms and learner&nbsp;spaces.',
           approach:
-            'Combined practical English-learning angles with lifestyle storytelling, supported by AI-assisted advertorial copywriting and active daily Discord moderation.',
+            'Combined practical English-learning angles with lifestyle storytelling, supported by AI-assisted advertorial copywriting and active daily Discord&nbsp;moderation.',
           deliverables:
-            'Facebook, TikTok, and Bino Academy content, AI-assisted advertorial copy, and ongoing Discord community moderation for Vietnamese English learners.',
+            'Facebook, TikTok, and Bino Academy content, AI-assisted advertorial copy, and ongoing Discord community moderation for Vietnamese English&nbsp;learners.',
         },
       },
       {
@@ -1871,15 +1939,15 @@
         url: 'https://www.facebook.com/Efuture.vn',
         imageBase: 'exp-efuture',
         summary:
-          'Partnered on cross-border e-commerce market research and product copy/visual preparation for Amazon and website listings.',
+          'Partnered on cross-border e-commerce market research and product copy/visual preparation for Amazon and website&nbsp;listings.',
         tools: ['Market Research', 'Amazon Listings', 'Product Copy', 'Visual Preparation'],
         collaboration: {
           context:
-            'Preparing cross-border e-commerce product listings for international shoppers on Amazon and brand websites.',
+            'Preparing cross-border e-commerce product listings for international shoppers on Amazon and brand&nbsp;websites.',
           approach:
-            'Conducted market research to understand category positioning and aligned product messaging and visual assets with e-commerce buyer expectations.',
+            'Conducted market research to understand category positioning and aligned product messaging and visual assets with e-commerce buyer&nbsp;expectations.',
           deliverables:
-            'Cross-border e-commerce market research reports and product copy and visual preparation for Amazon and website listings.',
+            'Cross-border e-commerce market research reports and product copy and visual preparation for Amazon and website&nbsp;listings.',
         },
       },
     ];
@@ -1956,7 +2024,6 @@
         }
       });
 
-      // Replay hero entrance cleanly when returning to Home
       if (route === 'home' && activeViewEl) {
         activeViewEl.querySelectorAll('.hero-enter').forEach((el) => {
           el.style.animation = 'none';
@@ -1973,9 +2040,9 @@
 
       document.querySelectorAll('[data-mobile-route]').forEach((link) => {
         if (link.dataset.mobileRoute === activeNavRoute) {
-          link.classList.add('text-cobaltIce', 'font-medium');
+          link.classList.add('text-cobaltIce', 'font-semibold');
         } else {
-          link.classList.remove('text-cobaltIce', 'font-medium');
+          link.classList.remove('text-cobaltIce', 'font-semibold');
         }
       });
 
@@ -2072,7 +2139,7 @@
     }
 
     // =========================================================================
-    // 7. HOME CAPABILITIES: INTERACTIVE DEEP BLUE LEDGER SHOWCASE
+    // 7. HOME CAPABILITIES: HERO LIGHT BLUE BLUEPRINT LEDGER
     // =========================================================================
     const capabilities = [
       {
@@ -2110,13 +2177,13 @@
     function selectCapability(idx) {
       activeCapIdx = idx;
       const cap = capabilities[idx];
-      document.getElementById('cap-active-index').innerHTML = `${cap.num} <span class="text-cobaltIce">/</span> <span class="text-white/35">04</span>`;
+      document.getElementById('cap-active-index').innerHTML = `${cap.num} <span class="text-white/55">/</span> <span class="text-white/45">04</span>`;
       document.getElementById('cap-active-title').textContent = cap.title;
       document.getElementById('cap-active-desc').textContent = cap.desc;
       document.getElementById('cap-active-tools').innerHTML = cap.tools
         .map(
           (t) =>
-            `<span class="text-[11px] uppercase tracking-[0.06em] px-3 py-1 rounded-[2px] border border-white/25 bg-white/10 text-white/90">${t}</span>`
+            `<span class="text-[11px] uppercase tracking-[0.06em] px-3 py-1 rounded-[2px] border border-white/35 bg-white/10 text-white">${t}</span>`
         )
         .join('');
 
@@ -2134,15 +2201,15 @@
             type="button"
             onclick="selectCapability(${idx})"
             onmouseenter="selectCapability(${idx})"
-            class="ledger-key-item w-full py-3.5 pr-2 border-b border-white/15 flex items-center justify-between text-left transition-colors cursor-pointer ${
-              isActive ? 'is-active text-white bg-white/[0.08]' : 'text-white/60 hover:text-white/95 hover:bg-white/[0.04]'
+            class="ledger-key-item w-full py-3.5 pr-2 border-b border-white/25 flex items-center justify-between text-left transition-colors cursor-pointer ${
+              isActive ? 'is-active text-white bg-white/[0.12]' : 'text-white/70 hover:text-white hover:bg-white/[0.06]'
             }"
           >
             <span class="inline-flex items-center gap-3">
-              <span class="text-[11px] tabular ${isActive ? 'text-cobaltIce' : 'text-white/40'}">${cap.num}</span>
-              <span class="text-xs font-medium uppercase tracking-[0.1em]">${cap.label}</span>
+              <span class="text-[11px] tabular ${isActive ? 'text-white' : 'text-white/55'}">${cap.num}</span>
+              <span class="text-xs font-semibold uppercase tracking-[0.1em]">${cap.label}</span>
             </span>
-            <span class="cap-plus text-sm leading-none ${isActive ? 'text-cobaltIce' : 'text-white/40'}" aria-hidden="true">+</span>
+            <span class="cap-plus text-sm leading-none ${isActive ? 'text-white' : 'text-white/55'}" aria-hidden="true">+</span>
           </button>
         `;
         })
@@ -2187,7 +2254,7 @@
     function toggleExpOrder() {
       expNewestFirst = !expNewestFirst;
       const btn = document.getElementById('exp-order-btn');
-      btn.textContent = expNewestFirst ? 'Order: Newest First ↓' : 'Order: Chronological ↑';
+      btn.textContent = expNewestFirst ? 'Newest First ↓' : 'Chronological ↑';
       renderExperiences();
     }
 
@@ -2222,7 +2289,7 @@
               </div>
 
               <div>
-                <h2 class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-ink">
+                <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink">
                   Partner: ${item.partner}
                 </h2>
                 <p class="text-sm font-medium text-cobalt mt-1">${item.role}</p>
@@ -2245,12 +2312,11 @@
               </div>
             </div>
 
-            <!-- 1:1 Square Visual Slot (Clicks through to Our Collaborations) -->
             <div class="lg:col-span-4">
               <button
                 type="button"
                 onclick="openCollaboration('${item.id}', 0)"
-                class="block w-full max-w-[380px] lg:max-w-none text-left group cursor-pointer rounded-[2px] bg-[#0B1222] aspect-square overflow-hidden relative"
+                class="block w-full max-w-[380px] lg:max-w-none text-left group cursor-pointer rounded-[2px] bg-[#0F131A] aspect-square overflow-hidden relative"
                 aria-label="Explore collaborations with ${item.partner}"
               >
                 <img
@@ -2263,7 +2329,7 @@
                   class="w-full h-full object-cover block clean-zoom"
                   onerror="tryNextImageSource(this, '${item.imageBase}')"
                 />
-                <div id="${fbId}" class="hidden absolute inset-0 bg-[#0B1222] text-white/45 items-center justify-center px-4 text-center">
+                <div id="${fbId}" class="hidden absolute inset-0 bg-[#0F131A] text-white/45 items-center justify-center px-4 text-center">
                   <span class="text-xs tracking-[0.03em]">images/${item.imageBase}.jpg</span>
                 </div>
               </button>
@@ -2356,7 +2422,8 @@
         `;
 
       root.innerHTML = `
-        <div class="col-span-12 panel surface-hero-blue has-grain py-12 sm:py-16 px-6 sm:px-10 lg:px-12 space-y-8">
+        <div class="col-span-12 panel surface-hero-blue blueprint-grid py-12 sm:py-16 px-6 sm:px-10 lg:px-12 space-y-8">
+          <span class="bp-cross text-white top-4 right-4" aria-hidden="true"></span>
           <div class="flex flex-wrap items-center justify-between gap-4">
             <button
               type="button"
@@ -2364,19 +2431,19 @@
               class="btn-hero-outline px-4 py-2 text-xs font-medium uppercase tracking-[0.08em]"
             >
               <span>←</span>
-              <span>Back to Experiences</span>
+              <span>Experiences</span>
             </button>
             ${visitBtn}
           </div>
 
           <div class="max-w-4xl space-y-3">
-            <p class="blur-fade text-xs font-medium uppercase tracking-[0.1em] text-cobaltIce tabular" style="--delay: 0ms;">
+            <p class="blur-fade text-xs font-medium uppercase tracking-[0.1em] text-white/90 tabular" style="--delay: 0ms;">
               ${item.period} · ${item.type} · ${item.location}
             </p>
-            <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] text-white" style="--delay: 110ms;">
+            <h1 class="blur-fade text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-[-0.03em] text-white" style="--delay: 110ms;">
               ${item.partner}
             </h1>
-            <p class="blur-fade text-lg sm:text-2xl text-white/85 leading-[1.4]" style="--delay: 220ms;">
+            <p class="blur-fade text-lg sm:text-2xl text-white/90 leading-[1.4]" style="--delay: 220ms;">
               ${item.role}
             </p>
           </div>
@@ -2384,7 +2451,7 @@
 
         <div class="col-span-12 lg:col-span-4 panel surface-paper p-7 sm:p-8 flex flex-col justify-between gap-7">
           <div class="space-y-6">
-            <div class="w-full max-w-[340px] lg:max-w-none aspect-square rounded-[2px] bg-[#0B1222] overflow-hidden relative">
+            <div class="w-full max-w-[340px] lg:max-w-none aspect-square rounded-[2px] bg-[#0F131A] overflow-hidden relative">
               <img
                 src="images/${item.imageBase}.jpg"
                 data-base="${item.imageBase}"
@@ -2394,7 +2461,7 @@
                 class="w-full h-full object-cover block"
                 onerror="tryNextImageSource(this, '${item.imageBase}')"
               />
-              <div id="collab-img-fb" class="hidden absolute inset-0 bg-[#0B1222] text-white/45 items-center justify-center px-4 text-center">
+              <div id="collab-img-fb" class="hidden absolute inset-0 bg-[#0F131A] text-white/45 items-center justify-center px-4 text-center">
                 <span class="text-xs tracking-[0.03em]">images/${item.imageBase}.jpg</span>
               </div>
             </div>
@@ -2492,11 +2559,11 @@
               <span class="text-hairline">/</span>
               <span class="text-muted tabular">${proj.period}</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-ink">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink">
               ${proj.title}
             </h2>
             <p class="text-sm text-muted">${proj.scope}</p>
-            ${proj.partners ? `<p class="text-sm text-body pt-1"><span class="font-medium text-ink">Brands:</span> ${proj.partners}</p>` : ''}
+            ${proj.partners ? `<p class="text-sm text-body pt-1"><span class="font-semibold text-ink">Brands:</span> ${proj.partners}</p>` : ''}
           </div>
 
           <div class="divide-y divide-hairline">
@@ -2529,22 +2596,22 @@
     // =========================================================================
     const copySamples = [
       {
-        num: 'Sample 01',
-        title: 'Service Positioning / Social Strategy',
+        num: '01',
+        title: 'Service Positioning / Social&nbsp;Strategy',
         before:
-          '"In today\'s fast-paced digital landscape, brands need to seamlessly leverage data-driven storytelling to unlock engagement and elevate their online presence."',
+          '"In today\'s fast-paced digital landscape, brands need to seamlessly leverage data-driven storytelling to unlock engagement and elevate their online&nbsp;presence."',
         after:
-          '"We cut a partner\'s posting schedule from five times a week to two, kept only the angles tied to real buyer questions, and let the data decide what stayed."',
-        why: 'Removes hollow buzzwords and leads directly with a concrete partnership decision and outcome.',
+          '"We cut a partner\'s posting schedule from five times a week to two, kept only the angles tied to real buyer questions, and let the data decide what&nbsp;stayed."',
+        why: 'Removes hollow buzzwords and leads directly with a concrete partnership decision and&nbsp;outcome.',
       },
       {
-        num: 'Sample 02',
-        title: 'Content Format Proposal (TDStamp)',
+        num: '02',
+        title: 'Content Format Proposal&nbsp;(TDStamp)',
         before:
-          '"Leveraging cutting-edge AI video tools can be a game-changer, though challenges remain in balancing time, quota, and creative excellence."',
+          '"Leveraging cutting-edge AI video tools can be a game-changer, though challenges remain in balancing time, quota, and creative&nbsp;excellence."',
         after:
-          '"Since TDStamp doesn\'t have real product footage yet, pushing AI video wastes quota and misses our visual bar. Let\'s run Static and Carousel posts on Facebook and repurpose them for TikTok Photo Mode until a real shoot is ready."',
-        why: 'Names the real constraint upfront, states a practical alternative, and makes the decision easy to approve.',
+          '"Since TDStamp doesn\'t have real product footage yet, pushing AI video wastes quota and misses our visual bar. Let\'s run Static and Carousel posts on Facebook and repurpose them for TikTok Photo Mode until a real shoot is&nbsp;ready."',
+        why: 'Names the real constraint upfront, states a practical alternative, and makes the decision easy to&nbsp;approve.',
       },
     ];
 
@@ -2581,7 +2648,7 @@
             <article class="bg-surface rounded-[2px] border border-hairline overflow-hidden">
               <div class="px-6 sm:px-8 py-4 border-b border-hairline flex items-center justify-between gap-4 bg-paper2">
                 <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cobalt tabular">${sample.num}</span>
-                <h3 class="font-medium text-sm sm:text-base text-ink">${sample.title}</h3>
+                <h3 class="font-semibold text-sm sm:text-base text-ink">${sample.title}</h3>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-hairline">
@@ -2606,9 +2673,9 @@
             return `
             <article class="bg-surface rounded-[2px] border border-hairline overflow-hidden">
               <div class="px-6 sm:px-8 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-3 bg-paper2">
-                <div>
+                <div class="flex items-center gap-3">
                   <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cobalt tabular">${sample.num}</span>
-                  <h3 class="font-medium text-sm sm:text-base text-ink">${sample.title}</h3>
+                  <h3 class="font-semibold text-sm sm:text-base text-ink">${sample.title}</h3>
                 </div>
                 <div class="inline-flex items-center gap-2">
                   <button
@@ -2630,7 +2697,7 @@
 
               <div class="p-6 sm:p-10 min-h-[140px] flex flex-col justify-center">
                 <span class="block text-[11px] font-semibold uppercase tracking-[0.08em] ${isAfter ? 'text-cobalt' : 'text-muted'} mb-3">
-                  ${isAfter ? 'After: Rewritten Copy' : 'Before: Generic Draft'}
+                  ${isAfter ? 'After' : 'Before'}
                 </span>
                 <p class="${isAfter ? 'text-lg sm:text-xl font-medium text-ink leading-[1.45]' : 'text-base text-muted leading-[1.68]'}">
                   ${isAfter ? sample.after : sample.before}
