@@ -216,6 +216,32 @@
       width: 100%;
     }
 
+    /* Architectural Bento Card Top Sweep (Achievements & Social) */
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #256EFF;
+      transition: width 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2;
+    }
+
+    .bento-card.bento-dark::before {
+      background-color: #4D94FF;
+    }
+
+    .bento-card:hover::before {
+      width: 100%;
+    }
+
     /* Smooth View Entrance */
     @keyframes viewFadeIn {
       from {
@@ -555,7 +581,7 @@
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
                 <span class="md:col-span-2 text-xs font-medium uppercase tracking-[0.08em] text-cobalt tabular">04 / Achievements</span>
                 <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Credentials &amp; Milestones</span>
-                <span class="md:col-span-6 text-[15px] text-body">AI hackathons, writing mastery, and formal&nbsp;certifications.</span>
+                <span class="md:col-span-6 text-[15px] text-body">Ambassador leadership, writing mastery, community building &amp;&nbsp;certifications.</span>
               </div>
               <span class="text-lg text-ink group-hover:text-cobalt arrow-glide shrink-0">→</span>
             </button>
@@ -568,7 +594,7 @@
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
                 <span class="md:col-span-2 text-xs font-medium uppercase tracking-[0.08em] text-cobalt tabular">05 / Social</span>
                 <span class="md:col-span-4 font-medium text-lg text-ink group-hover:text-cobalt transition-colors">Social Contributions</span>
-                <span class="md:col-span-6 text-[15px] text-body">Google Student Ambassador, learner communities, and AI&nbsp;literacy.</span>
+                <span class="md:col-span-6 text-[15px] text-body">Google Student Ambassador, guest speaking, learner communities &amp;&nbsp;volunteering.</span>
               </div>
               <span class="text-lg text-ink group-hover:text-cobalt arrow-glide shrink-0">→</span>
             </button>
@@ -867,7 +893,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 5: ACHIEVEMENTS (#achievements)                                -->
+    <!-- VIEW 5: ACHIEVEMENTS (#achievements) — ASYMMETRIC 7/5 + 5/7 BENTO   -->
     <!-- =================================================================== -->
     <section id="view-achievements" class="page-view hidden">
       <!-- Dark Architectural Header -->
@@ -878,57 +904,138 @@
             Credentials &amp;&nbsp;Milestones.
           </h1>
           <p class="text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]">
-            AI marketing hackathons, intensive writing mastery, and formal communication&nbsp;training.
+            Leadership recognition, intensive writing mastery, community building, and formal language&nbsp;certifications.
           </p>
         </div>
       </div>
 
       <!-- Light Content Body -->
       <div class="bg-paper py-16 sm:py-24 px-5 sm:px-8">
-        <div class="max-w-6xl mx-auto">
-          <div class="divide-y divide-hairline border-t border-b border-hairline">
-            <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
-              <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">2026</div>
-              <div class="md:col-span-4 font-medium text-lg text-ink">Google Student Ambassador &amp;&nbsp;Trainer</div>
-              <div class="md:col-span-6 text-[15px] text-body">Represented RMIT Ho Chi Minh City in event coordination and peer training under the Google Student Ambassador Vietnam&nbsp;Program.</div>
-            </div>
+        <div class="max-w-6xl mx-auto space-y-6">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-muted">
+            <span>SELECTED CREDENTIALS</span>
+            <span class="tabular">04 MILESTONES</span>
+          </div>
 
-            <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
-              <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">2025</div>
-              <div class="md:col-span-4 font-medium text-lg text-ink">Deep Writing Mastery&nbsp;K01</div>
-              <div class="md:col-span-6 text-[15px] text-body">Completed intensive editorial writing program at Vũ Trụ&nbsp;Creator.</div>
-            </div>
+          <!-- Asymmetric 12-Col Architectural Matrix (7/5 then 5/7) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-px bg-hairline border border-hairline">
+            <!-- 01: Featured Dark Anchor Card (7 cols) -->
+            <article class="bento-card bento-dark md:col-span-7 bg-ink text-white p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+              <div class="space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular">2026 / LEADERSHIP</span>
+                    <span class="block text-[11px] uppercase tracking-[0.08em] text-white/40">AMBASSADOR PROGRAM</span>
+                  </div>
+                  <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-white/15 group-hover:text-cobaltBright/40 transition-colors tabular select-none">01</span>
+                </div>
 
-            <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
-              <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">Apr 2026</div>
-              <div class="md:col-span-4 font-medium text-lg text-ink">Alibaba Cloud AI&nbsp;Hackathon</div>
-              <div class="md:col-span-6 text-[15px] text-body">Applied practical AI workflows to marketing and creative production&nbsp;challenges.</div>
-            </div>
+                <div class="space-y-3">
+                  <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-white">
+                    Google Student Ambassador &amp;&nbsp;Trainer
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.7] text-white/70 max-w-xl">
+                    Represented RMIT Ho Chi Minh City in event coordination and peer training under the Google Student Ambassador Vietnam&nbsp;Program.
+                  </p>
+                </div>
+              </div>
 
-            <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
-              <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">May 2026</div>
-              <div class="md:col-span-4 font-medium text-lg text-ink">Fullstack AI Marketing&nbsp;Workshop</div>
-              <div class="md:col-span-6 text-[15px] text-body">Completed end-to-end AI marketing workflow training (Run By&nbsp;Linh).</div>
-            </div>
+              <div class="pt-5 border-t border-inkBorder flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-white/45">
+                <span>Google Student Ambassador Vietnam</span>
+                <span class="text-cobaltBright">RMIT HCMC</span>
+              </div>
+            </article>
 
-            <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
-              <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">May 2025</div>
-              <div class="md:col-span-4 font-medium text-lg text-ink">Customer Experience&nbsp;Management</div>
-              <div class="md:col-span-6 text-[15px] text-body">Completed customer journey and CX strategy training with VPERIA&nbsp;Academy.</div>
-            </div>
+            <!-- 02: Surface Card (5 cols) -->
+            <article class="bento-card md:col-span-5 bg-surface p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+              <div class="space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt tabular">2025 / WRITING</span>
+                    <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">INTENSIVE PROGRAM</span>
+                  </div>
+                  <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/25 transition-colors tabular select-none">02</span>
+                </div>
 
-            <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
-              <div class="md:col-span-2 text-xs font-medium text-cobalt tabular">Certified</div>
-              <div class="md:col-span-4 font-medium text-lg text-ink">IELTS 7.5 &amp; Australian International&nbsp;TESOL</div>
-              <div class="md:col-span-6 text-[15px] text-body">Bilingual English proficiency and teaching certification for clear cross-market&nbsp;communication.</div>
-            </div>
+                <div class="space-y-3">
+                  <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
+                    Deep Writing Mastery&nbsp;K01
+                  </h2>
+                  <p class="text-[15px] leading-[1.7] text-body">
+                    Completed intensive editorial writing program at Vũ Trụ&nbsp;Creator.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-muted">
+                <span>Vũ Trụ Creator</span>
+                <span>Editorial Craft</span>
+              </div>
+            </article>
+
+            <!-- 03: Surface Card (5 cols) -->
+            <article class="bento-card md:col-span-5 bg-surface p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+              <div class="space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt tabular">COMPLETED / COMMUNITY</span>
+                    <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">PRACTICAL COURSE</span>
+                  </div>
+                  <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/25 transition-colors tabular select-none">03</span>
+                </div>
+
+                <div class="space-y-3">
+                  <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
+                    Facebook Community&nbsp;Building
+                  </h2>
+                  <p class="text-[15px] leading-[1.7] text-body">
+                    Completed hands-on training focused on how to build, structure, and operate an engaged small community on&nbsp;Facebook.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-muted">
+                <span>Facebook Communities</span>
+                <span>Operations &amp; Growth</span>
+              </div>
+            </article>
+
+            <!-- 04: Wide Surface Card (7 cols) -->
+            <article class="bento-card md:col-span-7 bg-paper p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+              <div class="space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt tabular">CERTIFIED / LANGUAGE &amp; TEACHING</span>
+                    <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">DUAL CREDENTIALS</span>
+                  </div>
+                  <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/25 transition-colors tabular select-none">04</span>
+                </div>
+
+                <div class="space-y-3">
+                  <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-ink group-hover:text-cobalt transition-colors">
+                    IELTS 7.5 &amp; Australian International&nbsp;TESOL
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.7] text-body max-w-xl">
+                    Bilingual English proficiency and teaching certification for clear cross-market communication, localization, and structured&nbsp;instruction.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.08em] text-muted">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 bg-surface border border-hairline text-ink font-medium tabular">IELTS 7.5</span>
+                  <span class="px-2.5 py-1 bg-surface border border-hairline text-ink font-medium">AIT TESOL</span>
+                </div>
+                <span>Cross-Market Communication</span>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social)                              -->
+    <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social) — CONSISTENT 7/5 + 5/7 BENTO -->
     <!-- =================================================================== -->
     <section id="view-social" class="page-view hidden">
       <!-- Dark Architectural Header -->
@@ -936,55 +1043,136 @@
         <div class="max-w-6xl mx-auto space-y-4">
           <p class="text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular">05 / SOCIAL CONTRIBUTIONS</p>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.03em] max-w-4xl">
-            Community &amp;&nbsp;Mentorship.
+            Community, Speaking &amp;&nbsp;Volunteering.
           </h1>
           <p class="text-lg sm:text-2xl text-white/65 max-w-3xl leading-[1.4]">
-            Peer training, learner communities, and sharing practical AI creative workflows with emerging&nbsp;marketers.
+            Peer training, guest speaking, learner communities, and hands-on volunteering that shaped how I communicate and&nbsp;collaborate.
           </p>
         </div>
       </div>
 
       <!-- Light Content Body -->
       <div class="bg-paper py-16 sm:py-24 px-5 sm:px-8">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 border border-hairline bg-surface divide-y md:divide-y-0 md:divide-x divide-hairline">
-          <article class="p-8 flex flex-col justify-between space-y-8">
-            <div class="space-y-3">
-              <span class="text-xs font-medium text-cobalt tabular">01 / 2026</span>
-              <h2 class="text-xl font-medium text-ink leading-snug">Google Student Ambassador&nbsp;Vietnam</h2>
-              <p class="text-[15px] leading-[1.68] text-body">
-                Led peer training sessions and coordinated campus events at RMIT Ho Chi Minh City under the Google Student Ambassador Vietnam&nbsp;Program.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-hairline text-xs uppercase tracking-[0.06em] text-muted">
-              RMIT HCMC / Peer Training
-            </div>
-          </article>
+        <div class="max-w-6xl mx-auto space-y-6">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-muted">
+            <span>COMMUNITY RECORD</span>
+            <span class="tabular">04 INITIATIVES</span>
+          </div>
 
-          <article class="p-8 flex flex-col justify-between space-y-8">
-            <div class="space-y-3">
-              <span class="text-xs font-medium text-cobalt tabular">02 / 2023 - 2024</span>
-              <h2 class="text-xl font-medium text-ink leading-snug">English Learner Community &amp;&nbsp;Mentorship</h2>
-              <p class="text-[15px] leading-[1.68] text-body">
-                Supported English learners on Bino Academy Discord, moderated daily discussions, and built approachable learning habits for Vietnamese&nbsp;students.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-hairline text-xs uppercase tracking-[0.06em] text-muted">
-              Bino Academy / Discord
-            </div>
-          </article>
+          <!-- Asymmetric 12-Col Architectural Matrix (7/5 then 5/7 — identical grid system to Achievements) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-px bg-hairline border border-hairline">
+            <!-- 01: Featured Dark Anchor Card (7 cols) -->
+            <article class="bento-card bento-dark md:col-span-7 bg-ink text-white p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+              <div class="space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobaltBright tabular">2026 / PEER TRAINING</span>
+                    <span class="block text-[11px] uppercase tracking-[0.08em] text-white/40">CAMPUS LEADERSHIP</span>
+                  </div>
+                  <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-white/15 group-hover:text-cobaltBright/40 transition-colors tabular select-none">01</span>
+                </div>
 
-          <article class="p-8 flex flex-col justify-between space-y-8">
-            <div class="space-y-3">
-              <span class="text-xs font-medium text-cobalt tabular">03 / 2026 - Present</span>
-              <h2 class="text-xl font-medium text-ink leading-snug">Practical AI Creative&nbsp;Workflows</h2>
-              <p class="text-[15px] leading-[1.68] text-body">
-                Sharing real-world AI prompting and content production workflows with emerging marketers and translating AI-in-education insights through Adjunct&nbsp;Intelligence.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-hairline text-xs uppercase tracking-[0.06em] text-muted">
-              AI Literacy / Creative Systems
-            </div>
-          </article>
+                <div class="space-y-3">
+                  <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-white">
+                    Google Student Ambassador&nbsp;Vietnam
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.7] text-white/70 max-w-xl">
+                    Led peer training sessions and coordinated campus events at RMIT Ho Chi Minh City under the Google Student Ambassador Vietnam&nbsp;Program.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-inkBorder flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-white/45">
+                <span>RMIT HCMC</span>
+                <span class="text-cobaltBright">Peer Training &amp; Events</span>
+              </div>
+            </article>
+
+            <!-- 02: Surface Card (5 cols) -->
+            <article class="bento-card md:col-span-5 bg-surface p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+              <div class="space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt tabular">OCT 2024 / GUEST SPEAKER</span>
+                    <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">WEBINAR SESSION</span>
+                  </div>
+                  <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/25 transition-colors tabular select-none">02</span>
+                </div>
+
+                <div class="space-y-3">
+                  <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
+                    "Podcast for Beginners"&nbsp;Webinar
+                  </h2>
+                  <p class="text-[15px] leading-[1.7] text-body">
+                    Invited by Mrs. Trang Phan for my first guest speaker role to share practical lessons from creating podcasts for beginners. It sharpened how I organize information, present clearly, and respond flexibly to live audience&nbsp;questions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-muted">
+                <span>Invited by Mrs. Trang Phan</span>
+                <span>Public Speaking &amp; Q&amp;A</span>
+              </div>
+            </article>
+
+            <!-- 03: Surface Card (5 cols) -->
+            <article class="bento-card md:col-span-5 bg-surface p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+              <div class="space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt tabular">2023 – 2024 / COMMUNITY</span>
+                    <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">MENTORSHIP &amp; MODERATION</span>
+                  </div>
+                  <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/25 transition-colors tabular select-none">03</span>
+                </div>
+
+                <div class="space-y-3">
+                  <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-ink group-hover:text-cobalt transition-colors">
+                    English Learner Community &amp;&nbsp;Mentorship
+                  </h2>
+                  <p class="text-[15px] leading-[1.7] text-body">
+                    Supported English learners on Bino Academy Discord, moderated daily discussions, and built approachable learning habits for Vietnamese&nbsp;students.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] text-muted">
+                <span>Bino Academy</span>
+                <span>Discord Community</span>
+              </div>
+            </article>
+
+            <!-- 04: Wide Surface Card (7 cols) -->
+            <article class="bento-card md:col-span-7 bg-paper p-8 sm:p-10 flex flex-col justify-between gap-10 group">
+              <div class="space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="block text-[11px] font-medium uppercase tracking-[0.1em] text-cobalt tabular">NOV 2019 / VOLUNTEERING</span>
+                    <span class="block text-[11px] uppercase tracking-[0.08em] text-muted">TRANG AN, NINH BINH</span>
+                  </div>
+                  <span class="text-5xl sm:text-6xl font-light leading-none tracking-[-0.04em] text-ink/10 group-hover:text-cobalt/25 transition-colors tabular select-none">04</span>
+                </div>
+
+                <div class="space-y-3">
+                  <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-tight text-ink group-hover:text-cobalt transition-colors">
+                    Volunteer Tour Guide for Australian&nbsp;Soldiers
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.7] text-body max-w-xl">
+                    Volunteered to support Australian soldiers during their journey to Trang An, Ninh Binh under the mentorship of Mrs. Trang Phan. Working on the ground built practical presentation skills, effective teamwork, and multitasking that continue to shape how I work inside agency and brand&nbsp;teams.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.08em] text-muted">
+                <span>Mentor: Mrs. Trang Phan</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-1 bg-surface border border-hairline text-ink">Presentation</span>
+                  <span class="px-2.5 py-1 bg-surface border border-hairline text-ink">Teamwork</span>
+                  <span class="px-2.5 py-1 bg-surface border border-hairline text-ink">Multitasking</span>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
