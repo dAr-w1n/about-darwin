@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dat Nguyen (Darwin) / Social Media &amp; Content Strategist</title>
+  <title>Dat Nguyen (Darwin) / Social &amp; Content Strategist</title>
   <meta
     name="description"
-    content="Portfolio of Dat Nguyen (Darwin), Social Media & Content Strategist. AI scales the system. Human taste makes people care."
+    content="Scroll-stopping is still a human job. Hi, I'm Dat Nguyen (Darwin), a social & content strategist."
   />
 
   <!-- Tailwind CSS CDN -->
@@ -41,7 +41,6 @@
   <style>
     :root {
       --sky-hero: #1F93E0;
-      --sky-dark: #167AC0;
       --sky-mid: #4FAEF0;
       --sky-soft: #9ED5FA;
       --sky-line: #CDE9FC;
@@ -82,7 +81,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Prevent single-word lonely lines */
     h1,
     h2,
     h3,
@@ -98,7 +96,7 @@
     }
 
     /* ======================================================================= */
-    /* ADAPTIVE HEADER (TRANSPARENT OVER LIGHT-BLUE HERO, CRISP WHITE ON SCROLL)*/
+    /* ADAPTIVE FIXED HEADER (ALIGNED EDGE-TO-EDGE WITH HERO)                  */
     /* ======================================================================= */
     .site-header {
       position: fixed;
@@ -115,7 +113,7 @@
 
     .site-header.is-over-blue {
       background-color: var(--sky-hero);
-      border-bottom-color: rgba(255, 255, 255, 0.22);
+      border-bottom-color: transparent;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
@@ -142,7 +140,7 @@
     }
 
     .site-header.is-over-blue .nav-link {
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .site-header.is-over-blue .nav-link:hover,
@@ -156,7 +154,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 2px;
+      height: 1.5px;
       background-color: var(--sky-hero);
       transform: scaleX(0);
       transform-origin: left center;
@@ -177,22 +175,20 @@
     }
 
     .header-cta {
-      background-color: var(--navy);
-      color: var(--white);
-      transition: background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle);
+      color: var(--navy);
+      transition: opacity 0.18s var(--ease-settle), color 0.18s var(--ease-settle);
     }
 
     .header-cta:hover {
-      background-color: var(--sky-hero);
+      color: var(--sky-hero);
     }
 
     .site-header.is-over-blue .header-cta {
-      background-color: var(--white);
-      color: var(--navy);
+      color: var(--white);
     }
 
     .site-header.is-over-blue .header-cta:hover {
-      background-color: var(--navy);
+      opacity: 0.78;
       color: var(--white);
     }
 
@@ -212,6 +208,16 @@
 
     .site-header.is-over-blue .mobile-toggle-btn span {
       background-color: var(--white);
+    }
+
+    /* ======================================================================= */
+    /* EDGE-TO-EDGE HERO TYPOGRAPHY                                            */
+    /* ======================================================================= */
+    .hero-fit-line {
+      display: inline-block;
+      white-space: nowrap;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
     }
 
     /* ======================================================================= */
@@ -336,35 +342,8 @@
     }
 
     /* ======================================================================= */
-    /* CONTINUOUS FLOATING TYPOGRAPHY & ORBITING TEXT AROUND IMAGES            */
+    /* ORBITING FLOATING TEXT AROUND VISUALS (EXPERIENCES & COLLABORATIONS)    */
     /* ======================================================================= */
-    @keyframes heroEntrance {
-      0% {
-        opacity: 0;
-        transform: translateY(18px);
-        filter: blur(8px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-      }
-    }
-
-    .hero-enter {
-      opacity: 0;
-      animation: heroEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 0ms) forwards;
-    }
-
-    @keyframes floatSlow {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-7px);
-      }
-    }
-
     @keyframes floatOrbitA {
       0%, 100% {
         transform: translate(0px, 0px);
@@ -383,16 +362,6 @@
       }
     }
 
-    .float-darwin {
-      animation: floatSlow 6.8s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .float-subname {
-      animation: floatSlow 6.8s ease-in-out 0.6s infinite;
-      will-change: transform;
-    }
-
     .orbit-float-a {
       animation: floatOrbitA 5.4s ease-in-out infinite;
       will-change: transform;
@@ -408,7 +377,6 @@
       will-change: transform;
     }
 
-    /* Floating Note Card Style around Visuals */
     .float-card {
       background-color: var(--white);
       border: 1px solid var(--sky-soft);
@@ -421,7 +389,7 @@
       box-shadow: 0 10px 24px -10px rgba(16, 61, 100, 0.14);
     }
 
-    /* Continuous Infinite Partner Marquee (Flat Solid Rail, Zero Gradients) */
+    /* Continuous Infinite Partner Marquee */
     .partner-marquee {
       overflow: hidden;
       position: relative;
@@ -449,7 +417,7 @@
       }
     }
 
-    /* Reference-Inspired Top Sweep on Cards */
+    /* Top Sweep on Cards */
     .sky-card {
       position: relative;
       overflow: hidden;
@@ -566,16 +534,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blur-fade,
-      .hero-enter {
+      .blur-fade {
         opacity: 1;
         filter: none;
         transform: none;
         transition: none;
-        animation: none;
       }
-      .float-darwin,
-      .float-subname,
       .orbit-float-a,
       .orbit-float-b,
       .orbit-float-c,
@@ -594,23 +558,23 @@
 <body class="bg-surface text-navy min-h-screen flex flex-col selection:bg-skyHero selection:text-white">
 
   <!-- ===================================================================== -->
-  <!-- ADAPTIVE FIXED HEADER                                                 -->
+  <!-- MINIMALIST FULL-WIDTH FIXED HEADER (ODDFORM EDITORIAL ALIGNMENT)      -->
   <!-- ===================================================================== -->
   <header id="site-header" class="site-header is-over-blue">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="w-full px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center shrink-0">
         <a
           href="#home"
           onclick="navigateTo('home'); return false;"
-          class="header-brand font-bold text-base tracking-[-0.02em] uppercase"
+          class="header-brand font-bold text-sm sm:text-base tracking-[-0.02em]"
         >
-          DARWIN
+          Darwin
         </a>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-7 text-xs font-medium uppercase tracking-[0.06em]" aria-label="Primary Navigation">
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-[0.01em]" aria-label="Primary Navigation">
         <a href="#about" data-route="about" onclick="navigateTo('about'); return false;" class="nav-link">About</a>
-        <a href="#experience" data-route="experience" onclick="navigateTo('experience'); return false;" class="nav-link">Professional Experiences</a>
+        <a href="#experience" data-route="experience" onclick="navigateTo('experience'); return false;" class="nav-link">Experiences</a>
         <a href="#skills" data-route="skills" onclick="navigateTo('skills'); return false;" class="nav-link">Skills</a>
         <a href="#achievements" data-route="achievements" onclick="navigateTo('achievements'); return false;" class="nav-link">Achievements</a>
         <a href="#social" data-route="social" onclick="navigateTo('social'); return false;" class="nav-link">Social Contributions</a>
@@ -621,9 +585,9 @@
           href="#contact"
           data-route="contact"
           onclick="navigateTo('contact'); return false;"
-          class="header-cta hidden sm:inline-flex items-center h-9 px-5 rounded-full text-xs font-bold uppercase tracking-[0.06em]"
+          class="header-cta hidden sm:inline-flex items-center text-xs sm:text-sm font-bold tracking-[-0.01em]"
         >
-          Let's Talk
+          Get in Touch
         </a>
 
         <button
@@ -642,14 +606,14 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav" class="hidden lg:hidden bg-surface border-t border-skyLine shadow-lg">
-      <nav class="max-w-7xl mx-auto px-5 py-5 flex flex-col gap-1 text-xs font-medium uppercase tracking-[0.06em] text-navyBody" aria-label="Mobile Navigation">
+      <nav class="w-full px-5 py-5 flex flex-col gap-1 text-xs font-medium uppercase tracking-[0.06em] text-navyBody" aria-label="Mobile Navigation">
         <a href="#home" data-mobile-route="home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyPale hover:text-navy">Home</a>
         <a href="#about" data-mobile-route="about" onclick="navigateTo('about'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyPale hover:text-navy">About</a>
-        <a href="#experience" data-mobile-route="experience" onclick="navigateTo('experience'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyPale hover:text-navy">Professional Experiences</a>
+        <a href="#experience" data-mobile-route="experience" onclick="navigateTo('experience'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyPale hover:text-navy">Experiences</a>
         <a href="#skills" data-mobile-route="skills" onclick="navigateTo('skills'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyPale hover:text-navy">Skills</a>
         <a href="#achievements" data-mobile-route="achievements" onclick="navigateTo('achievements'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyPale hover:text-navy">Achievements</a>
         <a href="#social" data-mobile-route="social" onclick="navigateTo('social'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyPale hover:text-navy">Social Contributions</a>
-        <a href="#contact" data-mobile-route="contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyPale hover:text-navy">Let's Talk</a>
+        <a href="#contact" data-mobile-route="contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyPale hover:text-navy">Get in Touch</a>
         <a
           href="https://drive.google.com/drive/folders/1vZr9IrxWe00qK8VnG7dNX_yFeyD9RfUe"
           target="_blank"
@@ -672,73 +636,42 @@
     <!-- =================================================================== -->
     <section id="view-home" class="page-view hidden">
 
-      <!-- SOLID LIGHT-BLUE FULL-SCREEN BIG-TYPO HERO (NO AVATAR, NO GRADIENT) -->
-      <div class="w-full min-h-[100dvh] pt-16 bg-skyHero text-white flex flex-col justify-between overflow-hidden">
-        <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 flex-1 flex flex-col justify-center items-center text-center py-8 sm:py-10 gap-6 sm:gap-8">
+      <!-- PURE MINIMALIST EDGE-TO-EDGE LIGHT BLUE HERO (ONLY 2 SENTENCES, NO IMAGE) -->
+      <div class="w-full min-h-[100dvh] pt-16 bg-skyHero text-white flex flex-col justify-end pb-14 sm:pb-20 lg:pb-24 overflow-hidden">
+        <div id="hero-fit-stage" class="w-full px-5 sm:px-8 lg:px-10 space-y-8 sm:space-y-10 lg:space-y-12">
 
-          <!-- Monumental Wordmark: Biggest DARWIN + Đạt Nguyễn Directly Below (Permanent Gentle Float) -->
-          <div class="w-full space-y-2 sm:space-y-3">
-            <div class="hero-enter" style="--enter-delay: 40ms;">
-              <div class="float-darwin font-bold uppercase tracking-[-0.045em] leading-[0.86] text-[22vw] sm:text-[18.5vw] lg:text-[16.5vw] xl:text-[232px] text-white select-none">
-                DARWIN
-              </div>
-            </div>
+          <!-- Sentence 1: Massive Edge-to-Edge Headline -->
+          <h1
+            id="hero-fit-headline"
+            class="blur-fade font-bold text-white flex flex-col items-start select-none"
+            style="--delay: 40ms; font-size: clamp(2.5rem, 9.5vw, 10.5rem);"
+          >
+            <span class="hero-fit-line">Scroll-stopping is</span>
+            <span class="hero-fit-line">still a <span class="italic font-normal">human</span> job.</span>
+          </h1>
 
-            <div class="hero-enter" style="--enter-delay: 160ms;">
-              <div class="float-subname inline-flex items-center justify-center gap-4 text-xl sm:text-2xl lg:text-3xl font-light italic tracking-[0.04em] text-white/95">
-                <span class="hidden sm:inline-block w-10 h-px bg-white/55"></span>
-                <span>Đạt Nguyễn</span>
-                <span class="hidden sm:inline-block w-10 h-px bg-white/55"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Combined Editorial Quote + CTAs (Helvetica Bold/Italic Hierarchy, No Em-Dash) -->
-          <div class="w-full max-w-4xl mx-auto border-t border-white/25 pt-7 sm:pt-8 space-y-6">
-            <h1 class="blur-fade text-2xl sm:text-3xl lg:text-[36px] font-bold leading-[1.26] tracking-[-0.025em] text-white" style="--delay: 140ms;">
-              AI scales the&nbsp;system.<br />
-              <span class="italic">Human</span> taste makes people&nbsp;care,<span class="font-normal text-white/95"> so I work with brands as <span class="font-bold italic text-white">partners</span>, never just clients, because real growth only happens when both sides move forward&nbsp;together.</span>
-            </h1>
-
-            <div class="blur-fade flex flex-wrap items-center justify-center gap-3.5 sm:gap-4" style="--delay: 280ms;">
-              <p class="w-full sm:w-auto text-base font-normal text-white/95 sm:mr-2">
-                If that feels right, hi. <span class="font-bold italic text-white underline decoration-white/60 underline-offset-4">I'm&nbsp;Darwin.</span>
-              </p>
-
-              <button
-                type="button"
-                onclick="navigateTo('about')"
-                class="btn-solid-white px-7 py-3 text-xs font-bold uppercase tracking-[0.07em]"
-              >
-                <span>More About Me</span>
-                <span class="arrow-glide" aria-hidden="true">→</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="navigateTo('experience')"
-                class="btn-outline-white px-7 py-3 text-xs font-bold uppercase tracking-[0.07em]"
-              >
-                <span>Explore Experiences</span>
-                <span class="arrow-glide" aria-hidden="true">↗</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Solid Flat Hero Sliding Partner Rail -->
-        <div class="w-full bg-navy py-4 border-t border-white/15">
-          <div class="partner-marquee" aria-label="Selected partners">
-            <div id="partner-marquee-track" class="partner-track"></div>
+          <!-- Sentence 2: Crisp Minimal Intro Directly Underneath -->
+          <div class="blur-fade border-t border-white/30 pt-6 sm:pt-7 max-w-2xl" style="--delay: 220ms;">
+            <p class="text-lg sm:text-xl lg:text-2xl font-normal leading-[1.48] tracking-[-0.015em] text-white/95">
+              Hi, I'm <span class="font-bold text-white">Dat Nguyen (Darwin)</span>, a social &amp; content&nbsp;strategist.<br />
+              I grow with brands as a <span class="italic font-medium text-white">partner</span>, not just someone you hand tasks&nbsp;to.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- BAND 2: REFERENCE-INSPIRED BIG NUMBERS & INTERACTIVE CAPABILITIES -->
+      <!-- PARTNER SLIDING RAIL (DIRECTLY BELOW HERO FOLD) -->
+      <div class="w-full bg-navy py-4">
+        <div class="partner-marquee" aria-label="Selected partners">
+          <div id="partner-marquee-track" class="partner-track"></div>
+        </div>
+      </div>
+
+      <!-- BAND 2: BIG NUMBERS & INTERACTIVE CAPABILITIES -->
       <div class="bg-surface py-20 sm:py-28 px-5 sm:px-8 border-b border-skyLine">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
 
-          <!-- Left Column (5 cols): Oversized Metric Rows (Reference Top-Right Motif) -->
+          <!-- Left Column (5 cols): Oversized Metric Rows -->
           <div class="lg:col-span-5 space-y-8">
             <div class="divide-y divide-skyLine border-t border-b border-skyLine">
               <div class="py-8 grid grid-cols-12 gap-4 items-center">
@@ -776,7 +709,7 @@
             </button>
           </div>
 
-          <!-- Right Column (7 cols): Interactive Capabilities in Clean Sky-Pale Frame -->
+          <!-- Right Column (7 cols): Interactive Capabilities -->
           <div class="lg:col-span-7 bg-skyPale border border-skyLine p-7 sm:p-10 space-y-8">
             <div class="border-b border-skySoft pb-5">
               <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.03em] text-navy leading-tight">
@@ -803,7 +736,7 @@
         </div>
       </div>
 
-      <!-- BAND 3: MINIMALIST DIRECTORY ON CRISP WHITE -->
+      <!-- BAND 3: MINIMALIST DIRECTORY -->
       <div class="bg-skyMist py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto">
           <div class="border-t border-b border-skyLine divide-y divide-skyLine bg-surface">
@@ -880,9 +813,8 @@
     <!-- VIEW 2: ABOUT (#about)                                              -->
     <!-- =================================================================== -->
     <section id="view-about" class="page-view hidden">
-      <!-- Solid Light-Blue Big-Typo Minimalist Hero -->
-      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto space-y-6">
+      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-6">
           <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[108px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
             ABOUT
           </div>
@@ -897,11 +829,9 @@
         </div>
       </div>
 
-      <!-- Light Content Body -->
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto space-y-20">
 
-          <!-- Biography & Endorsement Split -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div class="lg:col-span-7 space-y-5">
               <span class="pill-tag-light">Biography</span>
@@ -927,7 +857,6 @@
             </div>
           </div>
 
-          <!-- Reference-Inspired Radial/Arcing Core Capabilities Section -->
           <div class="pt-12 border-t border-skyLine space-y-12">
             <div class="text-center max-w-2xl mx-auto space-y-3">
               <h2 class="text-3xl sm:text-5xl font-bold uppercase tracking-[-0.035em] text-navy leading-none">
@@ -935,7 +864,6 @@
               </h2>
             </div>
 
-            <!-- Delicate Branching Arc SVG Accent (Desktop) -->
             <div class="hidden lg:block max-w-4xl mx-auto -mb-6" aria-hidden="true">
               <svg viewBox="0 0 900 72" fill="none" class="w-full h-auto">
                 <path d="M450 2 C450 48, 112 22, 112 70" stroke="#9ED5FA" stroke-width="1.25" />
@@ -993,9 +921,8 @@
     <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience)                      -->
     <!-- =================================================================== -->
     <section id="view-experience" class="page-view hidden">
-      <!-- Solid Light-Blue Big-Typo Hero -->
-      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto space-y-6">
+      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-6">
           <div class="blur-fade text-[12vw] sm:text-[8.5vw] lg:text-[104px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
             EXPERIENCES
           </div>
@@ -1010,11 +937,9 @@
         </div>
       </div>
 
-      <!-- Light Content Body -->
       <div class="bg-surface py-16 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto space-y-16">
 
-          <!-- RMIT Education Banner -->
           <div class="bg-skyPale border border-skySoft p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center">
             <div class="md:col-span-3 md:border-r md:border-skySoft md:pr-6">
               <span class="pill-tag-light">Education</span>
@@ -1029,7 +954,6 @@
             </div>
           </div>
 
-          <!-- Filter Bar -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-skyLine pb-6">
             <div id="exp-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter partnerships by type"></div>
 
@@ -1043,7 +967,6 @@
             </button>
           </div>
 
-          <!-- 7 Partner Engagements with Creative Floating Text Around 1:1 Visuals -->
           <div id="exp-list" class="divide-y divide-skyLine"></div>
         </div>
       </div>
@@ -1060,9 +983,8 @@
     <!-- VIEW 4: SKILLS (#skills)                                            -->
     <!-- =================================================================== -->
     <section id="view-skills" class="page-view hidden">
-      <!-- Solid Light-Blue Big-Typo Hero -->
-      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto space-y-6">
+      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-6">
           <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[108px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
             SKILLS
           </div>
@@ -1077,11 +999,9 @@
         </div>
       </div>
 
-      <!-- Light Content Body -->
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto space-y-20">
 
-          <!-- 4-Column Tools Matrix -->
           <div class="space-y-8">
             <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.03em] text-navy">
               Tools &amp; AI Stack <span class="italic text-skyHero">Matrix</span>
@@ -1130,7 +1050,6 @@
             </div>
           </div>
 
-          <!-- Copywriting Spotlight -->
           <div class="space-y-8">
             <div class="flex flex-wrap items-end justify-between gap-4 border-b border-skyLine pb-5">
               <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.03em] text-navy">
@@ -1183,9 +1102,8 @@
     <!-- VIEW 5: ACHIEVEMENTS (#achievements)                                -->
     <!-- =================================================================== -->
     <section id="view-achievements" class="page-view hidden">
-      <!-- Solid Light-Blue Big-Typo Hero -->
-      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto space-y-6">
+      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-6">
           <div class="blur-fade text-[11vw] sm:text-[8vw] lg:text-[100px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
             ACHIEVEMENTS
           </div>
@@ -1200,7 +1118,6 @@
         </div>
       </div>
 
-      <!-- Asymmetric 7/5 + 5/7 Bento Grid (Flat Light Blue & Crisp White) -->
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5">
 
@@ -1280,9 +1197,8 @@
     <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social)                              -->
     <!-- =================================================================== -->
     <section id="view-social" class="page-view hidden">
-      <!-- Solid Light-Blue Big-Typo Hero -->
-      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto space-y-6">
+      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-6">
           <div class="blur-fade text-[11vw] sm:text-[8.5vw] lg:text-[104px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
             SOCIAL IMPACT
           </div>
@@ -1297,7 +1213,6 @@
         </div>
       </div>
 
-      <!-- 3-Item Consistent Bento Grid (12 + 5/7) -->
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5">
 
@@ -1366,9 +1281,8 @@
     <!-- VIEW 7: CONTACT (#contact)                                          -->
     <!-- =================================================================== -->
     <section id="view-contact" class="page-view hidden">
-      <!-- Solid Light-Blue Big-Typo Hero -->
-      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto space-y-6">
+      <div class="w-full bg-skyHero text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-6">
           <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[108px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
             CONTACT
           </div>
@@ -1383,7 +1297,6 @@
         </div>
       </div>
 
-      <!-- Contact Cards Grid -->
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
 
@@ -1577,7 +1490,52 @@
     }
 
     // =========================================================================
-    // 2. ADAPTIVE HEADER & BLUR FADE-IN OBSERVER
+    // 2. AUTO-FIT EDGE-TO-EDGE HERO HEADLINE (ODDFORM SCALEPRECISION)
+    // =========================================================================
+    let heroFitRaf = 0;
+
+    function fitHeroHeadline() {
+      const stage = document.getElementById('hero-fit-stage');
+      const headline = document.getElementById('hero-fit-headline');
+      if (!stage || !headline) return;
+
+      const viewHome = document.getElementById('view-home');
+      if (!viewHome || viewHome.classList.contains('hidden')) return;
+
+      const cs = window.getComputedStyle(stage);
+      const padX = parseFloat(cs.paddingLeft || '0') + parseFloat(cs.paddingRight || '0');
+      const availW = stage.clientWidth - padX;
+      if (availW <= 0) return;
+
+      const lines = headline.querySelectorAll('.hero-fit-line');
+      if (!lines.length) return;
+
+      // Measure natural width at 100px reference size
+      headline.style.fontSize = '100px';
+      let widest = 0;
+      lines.forEach((line) => {
+        const w = line.getBoundingClientRect().width;
+        if (w > widest) widest = w;
+      });
+      if (widest <= 0) return;
+
+      const rawSize = (100 * availW) / widest * 0.992;
+      const vhCap = (window.innerHeight || 900) * 0.255;
+      const clampedSize = Math.max(32, Math.min(rawSize, vhCap, 250));
+      headline.style.fontSize = `${clampedSize.toFixed(2)}px`;
+    }
+
+    window.addEventListener(
+      'resize',
+      () => {
+        if (heroFitRaf) cancelAnimationFrame(heroFitRaf);
+        heroFitRaf = requestAnimationFrame(fitHeroHeadline);
+      },
+      { passive: true }
+    );
+
+    // =========================================================================
+    // 3. ADAPTIVE HEADER & BLUR FADE-IN OBSERVER
     // =========================================================================
     const siteHeaderEl = document.getElementById('site-header');
 
@@ -1639,7 +1597,7 @@
     }
 
     // =========================================================================
-    // 3. EXPERIENCE & COLLABORATION DATA (100% VERIFIED REAL DATA)
+    // 4. EXPERIENCE & COLLABORATION DATA (100% VERIFIED REAL DATA)
     // =========================================================================
     const experiences = [
       {
@@ -1845,13 +1803,13 @@
     ];
 
     // =========================================================================
-    // 4. HASH ROUTER (7 MAIN VIEWS + #collab/:id)
+    // 5. HASH ROUTER (7 MAIN VIEWS + #collab/:id)
     // =========================================================================
     const ROUTES = ['home', 'about', 'experience', 'skills', 'achievements', 'social', 'contact'];
     const ROUTE_LABELS = {
       home: 'Home',
       about: 'About',
-      experience: 'Professional Experiences',
+      experience: 'Experiences',
       skills: 'Skills',
       achievements: 'Achievements',
       social: 'Social Contributions',
@@ -1916,14 +1874,6 @@
         }
       });
 
-      if (route === 'home' && activeViewEl) {
-        activeViewEl.querySelectorAll('.hero-enter').forEach((el) => {
-          el.style.animation = 'none';
-          void el.offsetWidth;
-          el.style.animation = '';
-        });
-      }
-
       const activeNavRoute = route === 'collab' ? 'experience' : route;
 
       document.querySelectorAll('.nav-link').forEach((link) => {
@@ -1948,6 +1898,9 @@
 
       window.scrollTo(0, 0);
       updateHeaderAppearance();
+      if (route === 'home') {
+        requestAnimationFrame(fitHeroHeadline);
+      }
       initBlurFadeForView(activeViewEl);
     }
 
@@ -1968,7 +1921,7 @@
     });
 
     // =========================================================================
-    // 5. MOBILE MENU TOGGLE
+    // 6. MOBILE MENU TOGGLE
     // =========================================================================
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileNav = document.getElementById('mobile-nav');
@@ -1987,7 +1940,7 @@
     }
 
     // =========================================================================
-    // 6. HERO SLIDING PARTNER RAIL (LINKS DIRECTLY TO COLLABORATIONS)
+    // 7. PARTNER SLIDING RAIL
     // =========================================================================
     const marqueePartners = [
       { name: 'Advant Labs', targetId: 'advant', slide: 0 },
@@ -2031,7 +1984,7 @@
     }
 
     // =========================================================================
-    // 7. HOME CAPABILITIES: CLEAN SKY-PALE INTERACTIVE LEDGER
+    // 8. HOME CAPABILITIES
     // =========================================================================
     const capabilities = [
       {
@@ -2109,7 +2062,7 @@
     }
 
     // =========================================================================
-    // 8. PROFESSIONAL EXPERIENCES (CREATIVE FLOATING TEXT AROUND 1:1 VISUALS)
+    // 9. PROFESSIONAL EXPERIENCES (FLOATING TEXT AROUND 1:1 VISUALS)
     // =========================================================================
     const expTypes = ['All', 'Full-time', 'Freelance / Part-time', 'Internship'];
     let activeExpFilter = 'All';
@@ -2172,7 +2125,6 @@
 
           return `
           <article class="py-14 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <!-- Narrative Column -->
             <div class="lg:col-span-6 space-y-5 ${reverseDesktop ? 'lg:order-2' : 'lg:order-1'}">
               <div class="space-y-1.5">
                 <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-navy leading-tight">
@@ -2198,24 +2150,19 @@
               </div>
             </div>
 
-            <!-- Creative Floating-Text Editorial Stage Wrapping the 1:1 Image -->
             <div class="lg:col-span-6 ${reverseDesktop ? 'lg:order-1' : 'lg:order-2'}">
               <div class="relative mx-auto max-w-[440px] px-4 py-8 sm:px-10 sm:py-9">
-                <!-- Delicate Architectural Hairline Frame Behind Image -->
                 <div aria-hidden="true" class="hidden sm:block absolute inset-x-12 inset-y-6 border border-skyLine pointer-events-none"></div>
 
-                <!-- Floating Top-Left Pill: Period -->
                 <div class="orbit-float-a absolute top-2 left-0 sm:left-2 z-20 float-card rounded-full px-3.5 py-1.5 flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full ${item.current ? 'bg-skyHero' : 'bg-skySoft'}"></span>
                   <span class="text-[11px] font-bold uppercase tracking-[0.06em] text-navy tabular">${item.period}</span>
                 </div>
 
-                <!-- Floating Top-Right Tag: Type -->
                 <div class="orbit-float-b absolute top-10 sm:top-6 right-0 sm:right-2 z-20 float-card-pale rounded-full px-3.5 py-1.5">
                   <span class="text-[11px] font-bold italic tracking-[0.04em] text-navy">${item.type}</span>
                 </div>
 
-                <!-- Center 1:1 Square Visual -->
                 <button
                   type="button"
                   onclick="openCollaboration('${item.id}', 0)"
@@ -2237,12 +2184,10 @@
                   </div>
                 </button>
 
-                <!-- Floating Bottom-Left Note: Highlight Scope -->
                 <div class="orbit-float-c absolute bottom-2 left-0 sm:left-3 z-20 float-card px-3.5 py-2 max-w-[210px]">
                   <span class="block text-[11px] font-bold uppercase tracking-[0.06em] text-skyHero">${item.floatTag}</span>
                 </div>
 
-                <!-- Floating Bottom-Right Note: Location -->
                 <div class="orbit-float-a absolute bottom-8 sm:bottom-3 right-0 sm:right-2 z-20 float-card-pale rounded-full px-3.5 py-1.5">
                   <span class="text-[11px] font-medium text-navy">${item.location}</span>
                 </div>
@@ -2255,7 +2200,7 @@
     }
 
     // =========================================================================
-    // 9. OUR COLLABORATIONS DETAIL VIEW (SINGLE PAGE + ADVANT AGENCY CAROUSEL)
+    // 10. OUR COLLABORATIONS DETAIL VIEW (SINGLE PAGE + ADVANT CAROUSEL)
     // =========================================================================
     function renderCollaborationView(partnerId) {
       const root = document.getElementById('collab-root');
@@ -2334,9 +2279,8 @@
         `;
 
       root.innerHTML = `
-        <!-- Solid Light-Blue Big-Typo Collaboration Hero -->
-        <div class="w-full bg-skyHero text-white pt-28 pb-14 sm:pt-32 sm:pb-20 px-5 sm:px-8">
-          <div class="max-w-7xl mx-auto space-y-8">
+        <div class="w-full bg-skyHero text-white pt-28 pb-14 sm:pt-32 sm:pb-20 px-5 sm:px-8 lg:px-10">
+          <div class="w-full space-y-8">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <button
                 type="button"
@@ -2362,12 +2306,10 @@
           </div>
         </div>
 
-        <!-- Collaboration Content Stage -->
         <div class="bg-skyMist py-16 sm:py-20 px-5 sm:px-8">
           <div class="max-w-7xl mx-auto space-y-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-              <!-- Left: Visual with Floating Orbiting Text + Summary -->
               <div class="lg:col-span-5 space-y-8">
                 <div class="relative mx-auto max-w-[380px] px-4 py-7 sm:px-7 sm:py-8">
                   <div class="orbit-float-a absolute top-1 left-0 z-20 float-card rounded-full px-3.5 py-1.5">
@@ -2404,11 +2346,9 @@
                 </div>
               </div>
 
-              <!-- Right: Single-Page Breakdown or Advant Agency Carousel -->
               ${rightPanelHtml}
             </div>
 
-            <!-- Bottom Partner Switcher -->
             <div class="bg-surface border border-skyLine px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
               <button
                 type="button"
@@ -2525,7 +2465,7 @@
     });
 
     // =========================================================================
-    // 10. SKILLS VIEW: COPYWRITING SPOTLIGHT
+    // 11. SKILLS VIEW: COPYWRITING SPOTLIGHT
     // =========================================================================
     const copySamples = [
       {
@@ -2649,7 +2589,7 @@
     }
 
     // =========================================================================
-    // 11. CONTACT: COPY EMAIL & PHONE UTILITIES
+    // 12. CONTACT: COPY EMAIL & PHONE UTILITIES
     // =========================================================================
     function copyTextWithFeedback(textToCopy, btnId, defaultLabel) {
       const btn = document.getElementById(btnId);
@@ -2700,7 +2640,7 @@
     }
 
     // =========================================================================
-    // 12. INITIALIZE APPLICATION
+    // 13. INITIALIZE APPLICATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       renderPartnerMarquee();
@@ -2710,6 +2650,9 @@
       renderCopySamples();
       const parsed = parseHashRoute();
       navigateTo(parsed.route, false, parsed.collabId);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitHeroHeadline);
+      }
     });
   </script>
 </body>
