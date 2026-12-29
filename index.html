@@ -157,7 +157,7 @@
     }
 
     /* ======================================================================= */
-    /* MUTED-TO-SHARP FADE BUTTONS (OUTHERE / ECHO REFERENCE STYLE)            */
+    /* MUTED-TO-SHARP FADE BUTTONS                                             */
     /* ======================================================================= */
     .btn-fade {
       display: inline-flex;
@@ -292,8 +292,8 @@
     }
 
     .partner-logo-slot {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
@@ -304,8 +304,8 @@
 
     @media (min-width: 640px) {
       .partner-logo-slot {
-        width: 76px;
-        height: 76px;
+        width: 80px;
+        height: 80px;
       }
     }
 
@@ -322,6 +322,93 @@
       filter: grayscale(0%);
       opacity: 1;
       transform: scale(1.04);
+    }
+
+    /* ======================================================================= */
+    /* EXPERIENCE LOGO REVEAL: BLURRED AT REST, SHARP + CARDS POP ON HOVER/SCROLL */
+    /* ======================================================================= */
+    .exp-visual-stage .exp-logo-btn {
+      transition: transform 0.55s var(--ease-settle), box-shadow 0.55s var(--ease-settle);
+    }
+
+    .exp-visual-stage .exp-logo-img {
+      opacity: 0.42;
+      filter: blur(2.5px) grayscale(30%);
+      transform: scale(1.02);
+      transition: opacity 0.55s var(--ease-settle), filter 0.55s var(--ease-settle), transform 0.6s var(--ease-settle);
+      will-change: opacity, filter, transform;
+    }
+
+    .exp-visual-stage:hover .exp-logo-img,
+    .exp-visual-stage.is-focused .exp-logo-img {
+      opacity: 1;
+      filter: blur(0) grayscale(0%);
+      transform: scale(1);
+    }
+
+    .exp-visual-stage:hover .exp-logo-img {
+      transform: scale(1.03);
+    }
+
+    .exp-float-card {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      transition:
+        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--pop-delay, 0ms);
+      will-change: opacity, filter, transform;
+    }
+
+    .exp-visual-stage:hover .exp-float-card,
+    .exp-visual-stage.is-focused .exp-float-card {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+
+    .float-card {
+      background-color: var(--white);
+      box-shadow: 0 12px 30px -10px rgba(10, 10, 10, 0.14);
+    }
+
+    .float-card-tint {
+      background-color: var(--tint);
+      box-shadow: 0 10px 26px -10px rgba(10, 10, 10, 0.10);
+    }
+
+    /* Subtle continuous drift inside revealed floating cards */
+    @keyframes floatOrbitA {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes floatOrbitB {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(4px);
+      }
+    }
+
+    .orbit-inner-a {
+      animation: floatOrbitA 5.8s ease-in-out infinite;
+    }
+
+    .orbit-inner-b {
+      animation: floatOrbitB 6.4s ease-in-out 0.5s infinite;
+    }
+
+    .orbit-inner-c {
+      animation: floatOrbitA 6.9s ease-in-out 1.1s infinite;
     }
 
     /* ======================================================================= */
@@ -361,7 +448,7 @@
         box-shadow: 0 0 0 0 rgba(31, 147, 224, 0.45);
       }
       70% {
-        box-shadow: 0 0 0 8px rgba(31, 147, 224, 0);
+        box-shadow: 0 0 0 9px rgba(31, 147, 224, 0);
       }
       100% {
         box-shadow: 0 0 0 0 rgba(31, 147, 224, 0);
@@ -418,52 +505,6 @@
     }
 
     /* ======================================================================= */
-    /* ORBITING FLOATING TEXT AROUND VISUALS (EXPERIENCES & COLLABORATIONS)    */
-    /* ======================================================================= */
-    @keyframes floatOrbitA {
-      0%, 100% {
-        transform: translate(0px, 0px);
-      }
-      50% {
-        transform: translate(0px, -5px);
-      }
-    }
-
-    @keyframes floatOrbitB {
-      0%, 100% {
-        transform: translate(0px, 0px);
-      }
-      50% {
-        transform: translate(0px, 5px);
-      }
-    }
-
-    .orbit-float-a {
-      animation: floatOrbitA 5.6s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .orbit-float-b {
-      animation: floatOrbitB 6.2s ease-in-out 0.4s infinite;
-      will-change: transform;
-    }
-
-    .orbit-float-c {
-      animation: floatOrbitA 6.8s ease-in-out 1.0s infinite;
-      will-change: transform;
-    }
-
-    .float-card {
-      background-color: var(--white);
-      box-shadow: 0 10px 28px -10px rgba(10, 10, 10, 0.14);
-    }
-
-    .float-card-tint {
-      background-color: var(--tint);
-      box-shadow: 0 10px 24px -10px rgba(10, 10, 10, 0.10);
-    }
-
-    /* ======================================================================= */
     /* UNIVERSAL EDITORIAL BLUR FADE-IN ENTRANCE (SITE-WIDE)                   */
     /* ======================================================================= */
     .blur-fade {
@@ -501,16 +542,10 @@
       animation: slideSwap 0.32s var(--ease-settle) forwards;
     }
 
-    .clean-zoom {
-      transition: transform 0.5s var(--ease-settle);
-    }
-
-    .group:hover .clean-zoom {
-      transform: scale(1.03);
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .blur-fade {
+      .blur-fade,
+      .exp-float-card,
+      .exp-visual-stage .exp-logo-img {
         opacity: 1;
         filter: none;
         transform: none;
@@ -519,9 +554,9 @@
       .bar-fill {
         transition: none;
       }
-      .orbit-float-a,
-      .orbit-float-b,
-      .orbit-float-c,
+      .orbit-inner-a,
+      .orbit-inner-b,
+      .orbit-inner-c,
       .timeline-dot-current,
       .carousel-slide-enter {
         animation: none;
@@ -552,7 +587,6 @@
         </a>
       </div>
 
-      <!-- All 6 Navigation Items Grouped on the Right -->
       <nav class="hidden lg:flex items-center gap-1.5 text-xs font-medium tracking-[-0.01em]" aria-label="Primary Navigation">
         <a href="#about" data-route="about" onclick="navigateTo('about'); return false;" class="nav-link">About</a>
         <a href="#experience" data-route="experience" onclick="navigateTo('experience'); return false;" class="nav-link">Experiences</a>
@@ -689,7 +723,7 @@
         </div>
       </div>
 
-      <!-- BAND 3: ULTRA-MINIMALIST BORDERLESS DIRECTORY (FADE-TO-SHARP ON HOVER) -->
+      <!-- BAND 3: ULTRA-MINIMALIST BORDERLESS DIRECTORY -->
       <div class="bg-tint py-20 sm:py-28 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto space-y-2">
           <button
@@ -769,7 +803,6 @@
     <!-- VIEW 2: ABOUT (#about)                                              -->
     <!-- =================================================================== -->
     <section id="view-about" class="page-view hidden">
-      <!-- Clean Borderless Editorial Hero (Big Title + Direct Description Only) -->
       <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-5">
           <h1 class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[112px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
@@ -784,7 +817,6 @@
       <div class="bg-surface py-14 sm:py-20 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto space-y-24">
 
-          <!-- Concise Highlighted RMIT Biography -->
           <div class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" style="--delay: 60ms;">
             <div class="lg:col-span-4 space-y-2">
               <span class="text-xs font-semibold uppercase tracking-[0.1em] text-heroBlue">Background</span>
@@ -801,7 +833,6 @@
             </div>
           </div>
 
-          <!-- INTERACTIVE MINIMALIST MINDMAP -->
           <div class="blur-fade pt-6 space-y-12" style="--delay: 100ms;">
             <div class="text-center max-w-2xl mx-auto">
               <h2 class="text-3xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-ink leading-none">
@@ -901,7 +932,6 @@
     <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience)                      -->
     <!-- =================================================================== -->
     <section id="view-experience" class="page-view hidden">
-      <!-- Clean Borderless Editorial Hero -->
       <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-5">
           <h1 class="blur-fade text-[12vw] sm:text-[8.5vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
@@ -914,37 +944,35 @@
       </div>
 
       <div class="bg-surface py-10 sm:py-16 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto space-y-16">
+        <div class="max-w-7xl mx-auto space-y-20">
 
-          <!-- VISUAL HORIZONTAL CAREER TIMELINE (2021 -> PRESENT) -->
-          <div class="blur-fade bg-tint p-6 sm:p-8 space-y-6" style="--delay: 60ms;">
-            <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.08em] text-muted tabular">
+          <!-- LARGER VISUAL HORIZONTAL CAREER TIMELINE (NO EMPLOYMENT TYPE TAGS) -->
+          <div class="blur-fade bg-tint px-6 py-8 sm:px-10 sm:py-11 space-y-8" style="--delay: 60ms;">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-semibold uppercase tracking-[0.1em] text-muted tabular">
               <span>2021</span>
               <span>Timeline</span>
               <span class="text-heroBlue">Present</span>
             </div>
 
             <div class="overflow-x-auto pb-2">
-              <div id="career-timeline-track" class="min-w-[700px] relative pt-5 pb-2 grid grid-cols-7 gap-3"></div>
+              <div id="career-timeline-track" class="min-w-[780px] relative pt-6 pb-3 grid grid-cols-7 gap-4"></div>
             </div>
           </div>
 
-          <!-- Filter Bar (Muted-to-Sharp Text Buttons, Zero Lines) -->
-          <div class="blur-fade flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="--delay: 110ms;">
-            <div id="exp-filters" class="flex flex-wrap items-center gap-6" role="group" aria-label="Filter partnerships by type"></div>
-
+          <!-- Clean Sort Control (Employment Type Filters Removed) -->
+          <div class="blur-fade flex items-center justify-end" style="--delay: 100ms;">
             <button
               type="button"
               id="exp-order-btn"
               onclick="toggleExpOrder()"
-              class="self-start sm:self-auto btn-fade text-xs font-semibold uppercase tracking-[0.08em] tabular"
+              class="btn-fade text-xs font-semibold uppercase tracking-[0.08em] tabular"
             >
               Newest First ↓
             </button>
           </div>
 
-          <!-- 7 Partner Engagements (Clean Whitespace Separation, No Hairlines) -->
-          <div id="exp-list" class="space-y-20 sm:space-y-24"></div>
+          <!-- 7 Partner Engagements (Human-Voiced Short Summary + Hover/Scroll Pop Visuals) -->
+          <div id="exp-list" class="space-y-24 sm:space-y-28"></div>
         </div>
       </div>
     </section>
@@ -960,7 +988,6 @@
     <!-- VIEW 4: SKILLS (#skills)                                            -->
     <!-- =================================================================== -->
     <section id="view-skills" class="page-view hidden">
-      <!-- Clean Borderless Editorial Hero -->
       <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-5">
           <h1 class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[112px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
@@ -975,7 +1002,6 @@
       <div class="bg-surface py-14 sm:py-20 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto space-y-24">
 
-          <!-- VISUAL 4-STAGE WORKFLOW PIPELINE + BORDERLESS TOOLS MATRIX -->
           <div class="blur-fade space-y-10" style="--delay: 60ms;">
             <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.035em] text-ink">
               Tools &amp; AI Stack <span class="italic font-medium text-heroBlue">System</span>
@@ -1046,7 +1072,6 @@
             </div>
           </div>
 
-          <!-- Copywriting Spotlight -->
           <div class="blur-fade space-y-10" style="--delay: 120ms;">
             <div class="flex flex-wrap items-end justify-between gap-4">
               <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.035em] text-ink">
@@ -1099,7 +1124,6 @@
     <!-- VIEW 5: ACHIEVEMENTS (#achievements)                                -->
     <!-- =================================================================== -->
     <section id="view-achievements" class="page-view hidden">
-      <!-- Clean Borderless Editorial Hero -->
       <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-5">
           <h1 class="blur-fade text-[11vw] sm:text-[8vw] lg:text-[104px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
@@ -1122,7 +1146,6 @@
     <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social)                              -->
     <!-- =================================================================== -->
     <section id="view-social" class="page-view hidden">
-      <!-- Clean Borderless Editorial Hero -->
       <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-5">
           <h1 class="blur-fade text-[11vw] sm:text-[8.5vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
@@ -1142,10 +1165,9 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 7: LET'S TALK (#contact) / MINIMALIST BORDERLESS DIRECT LAYOUT -->
+    <!-- VIEW 7: LET'S TALK (#contact)                                       -->
     <!-- =================================================================== -->
     <section id="view-contact" class="page-view hidden">
-      <!-- Clean Borderless Editorial Hero -->
       <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-5">
           <h1 class="blur-fade text-[11vw] sm:text-[8.5vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
@@ -1157,7 +1179,6 @@
         </div>
       </div>
 
-      <!-- Direct, Clutter-Free Contact Info (Blur Fade Entrance, Zero Lines) -->
       <div class="bg-surface py-12 sm:py-20 px-5 sm:px-8 lg:px-10">
         <div class="max-w-7xl mx-auto space-y-14 sm:space-y-16">
 
@@ -1282,7 +1303,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- CLEAN SOLID BLACK FOOTER (NO BORDER, FADE-TO-SHARP NEXT BUTTON)       -->
+  <!-- CLEAN SOLID BLACK FOOTER                                              -->
   <!-- ===================================================================== -->
   <footer class="bg-ink text-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
@@ -1432,7 +1453,7 @@
     );
 
     // =========================================================================
-    // 3. HEADER SCROLL STATE, BLUR FADE-IN & ANIMATED NUMBER COUNT-UPS
+    // 3. HEADER SCROLL STATE, BLUR FADE-IN, FOCUS STAGE OBSERVER & COUNT-UPS
     // =========================================================================
     const siteHeaderEl = document.getElementById('site-header');
     const prefersReducedMotion = () =>
@@ -1450,6 +1471,7 @@
 
     let blurFadeObserver = null;
     let blurFadeRunId = 0;
+    let expFocusObserver = null;
 
     function formatAnimatedNumber(val, decimals, suffix) {
       const formatted = Number(val).toLocaleString('en-US', {
@@ -1564,12 +1586,44 @@
       });
     }
 
+    function observeExpVisualFocus(container) {
+      if (expFocusObserver) {
+        expFocusObserver.disconnect();
+        expFocusObserver = null;
+      }
+      if (!container) return;
+      const stages = container.querySelectorAll('.exp-visual-stage');
+      if (!stages.length) return;
+
+      if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+        stages.forEach((s) => s.classList.add('is-focused'));
+        return;
+      }
+
+      stages.forEach((s) => s.classList.remove('is-focused'));
+
+      expFocusObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-focused', entry.isIntersecting);
+          });
+        },
+        {
+          threshold: 0.35,
+          rootMargin: '-22% 0px -22% 0px',
+        }
+      );
+
+      stages.forEach((stage) => expFocusObserver.observe(stage));
+    }
+
     function initBlurFadeForView(viewEl) {
       if (blurFadeObserver) {
         blurFadeObserver.disconnect();
         blurFadeObserver = null;
       }
       observeBlurFadeTargets(viewEl, true);
+      observeExpVisualFocus(viewEl);
     }
 
     // =========================================================================
@@ -1585,7 +1639,7 @@
     }
 
     // =========================================================================
-    // 5. EXPERIENCE & COLLABORATION DATA (100% VERIFIED REAL DATA)
+    // 5. EXPERIENCE & COLLABORATION DATA (HUMAN VOICE + 4-PART BREAKDOWN)
     // =========================================================================
     const experiences = [
       {
@@ -1596,14 +1650,13 @@
         partner: 'Advant Labs',
         role: 'Social Media & Communication Associate',
         location: 'Ho Chi Minh City',
-        type: 'Full-time',
         current: true,
         url: 'https://advant.ai',
         imageBase: 'exp-advant',
-        floatTag: 'Agency · 3+ Client Tracks',
+        floatTag: 'Luxury Hospitality Agency',
         summary:
-          "Partnered with Advant Labs and luxury hospitality partners including <strong>InterContinental Ishigaki, Six Senses Shaharut, Cottar's Safaris, and Song Saa Private Island</strong> on monthly social calendars, hooks, event campaigns, SEO blogs, Mailchimp/WordPress newsletters, and performance&nbsp;reviews.",
-        tools: ['Meta Ads', 'Google Ads', 'SEO Blogs', 'Mailchimp', 'WordPress', 'AI Visual Workflows'],
+          'I currently work at Advant Labs, a digital solutions agency for luxury hospitality, where I own monthly content production, website content guidelines, SEO blogs, and conversion-focused paid ad creatives for international resort partners and agency&nbsp;clients.',
+        tools: ['Monthly Content Systems', 'Website Guidelines', 'SEO Blogs', 'Conversion Ad Creatives', 'Mailchimp & WordPress'],
         projects: [
           {
             num: '01',
@@ -1613,12 +1666,14 @@
             period: 'Jun 2026 - Present',
             scope: 'Social Media & Communication Associate',
             partners: "Song Saa Private Island, InterContinental Ishigaki Resort, Six Senses Shaharut, Cottar's&nbsp;Safaris",
-            context:
-              'Luxury hospitality partners require restrained, emotionally resonant copy without cliches, while adhering to strict brand guidelines across multiple international&nbsp;markets.',
-            approach:
-              'Paired seasonal, event-driven campaigns with crisp editorial writing that highlights concrete guest experiences (architecture, nature, local culture) instead of generic promotional&nbsp;adjectives.',
-            deliverables:
-              'Monthly social calendars, campaign hooks, SEO blog posts, email newsletters in Mailchimp and WordPress, and regular partner performance reviews translating data into next-cycle&nbsp;optimizations.',
+            challenge:
+              'Luxury hospitality brands needed a consistent flow of monthly social content, SEO articles, and ad creatives that drove direct bookings while honoring strict global brand guidelines and avoiding generic travel&nbsp;cliches.',
+            role:
+              'As the Social Media & Communication Associate, I manage monthly content production from concept to delivery, covering social calendars, hooks, website guidelines, SEO blogs, Mailchimp and WordPress newsletters, and conversion-focused ad&nbsp;creatives.',
+            process:
+              'To align guest expectations with booking goals, I studied each property\'s architecture, local culture, and performance data, iterating on content angles and ad copy after every reporting&nbsp;cycle.',
+            solution:
+              'By replacing vague luxury adjectives with grounded guest stories and disciplined guideline-led templates, we built a cohesive cross-channel presence that kept brand voice intact while lifting conversion&nbsp;clarity.',
           },
           {
             num: '02',
@@ -1626,14 +1681,16 @@
             title: 'OxyFi',
             category: 'Fintech',
             period: '2026',
-            scope: 'Brand Positioning & UX/UI Contributor',
+            scope: 'Brand Positioning & Website Content Contributor',
             partners: '',
-            context:
-              'The existing website and visual identity lacked the trust signals needed for a Vietnamese fintech partner, and the legacy color palette risked visual confusion with major transport and finance&nbsp;competitors.',
-            approach:
-              'Proposed a minimalist bamboo visual direction symbolizing resilience and steady growth, modernized the color palette, and restructured core USPs for immediate clarity in the hero&nbsp;slider.',
-            deliverables:
-              'Brand positioning deck, website UX/UI audit, color palette exploration, moodboard, and minimalist bamboo key visual and mascot&nbsp;concepts.',
+            challenge:
+              'OxyFi needed to earn immediate trust from Vietnamese household businesses and borrowers while overcoming visual confusion with major finance and transport&nbsp;competitors.',
+            role:
+              'I contributed to brand positioning, website UX/UI content review, visual direction exploration, and conversion-oriented messaging for OxyFi\'s landing page and paid&nbsp;creatives.',
+            process:
+              'To align borrower concerns with business goals, I audited the existing site structure, benchmarked regional fintech experiences, and iterated on clearer hero USPs and minimalist bamboo visual&nbsp;concepts.',
+            solution:
+              'By restructuring the hero messaging around straightforward pre-scoring clarity and refreshing the visual direction, we shaped a calmer, more credible fintech experience that simplified the first step for&nbsp;borrowers.',
           },
           {
             num: '03',
@@ -1643,12 +1700,14 @@
             period: '2026 - 2027',
             scope: 'Social Strategy & Bilingual Copywriter',
             partners: '',
-            context:
-              'Our B2B partner did not have a library of real product or lifestyle footage, while AI video generation carried tight quota limits and required time-consuming&nbsp;iterations.',
-            approach:
-              'Recommended shifting production to bilingual (Vietnamese/English) Static and Carousel posts on Facebook and repurposing them directly for TikTok Photo Mode, protecting visual quality and publishing&nbsp;consistency.',
-            deliverables:
-              'Full fanpage audit, bilingual positioning update, and Q1 2027 content package (10 bilingual posts with visual prompts, cover design guidelines, and product mockup&nbsp;directions).',
+            challenge:
+              'TDStamp needed consistent bilingual social presence across Facebook and TikTok while overcoming the lack of real product footage and tight AI video generation&nbsp;limits.',
+            role:
+              'I ran the full fanpage audit, refreshed the bilingual positioning, and produced the Q1 2027 content package with visual direction and product mockup&nbsp;guidelines.',
+            process:
+              'To balance production constraints with visual standards, I audited existing channel gaps and iterated on Static and Carousel formats built to work natively on both Facebook and TikTok Photo&nbsp;Mode.',
+            solution:
+              'By pivoting from quota-heavy AI video to sharp bilingual carousels and clean product visuals, we created a repeatable publishing workflow that kept quality high without waiting on a studio&nbsp;shoot.',
           },
         ],
       },
@@ -1658,16 +1717,15 @@
         shortName: 'Adjunct',
         period: 'Mar 2026 - Present',
         partner: 'Adjunct Intelligence Podcast',
-        role: 'Freelance Social Media Manager & Audio/Video Editor',
+        role: 'Social Media Manager & Audio/Video Editor',
         location: 'Remote',
-        type: 'Freelance / Part-time',
         current: true,
         url: 'https://adjunctintelligence.com',
         imageBase: 'exp-adjunct',
         floatTag: '63,778 Views · 671.9 Hrs',
         summary:
-          'I help AI &amp; higher-education podcasts reach <strong>63,778 YouTube views</strong>, <strong>671.9 watch hours</strong>, and <strong>3,840 podcast downloads</strong> through Gemini-assisted clipping, hook scripting, and end-to-end post-production across Season 3 (30&nbsp;episodes).',
-        tools: ['Gemini Workflows', 'Notion SOPs', 'Premiere Pro', 'Short-Form Clips', 'AI B-Roll'],
+          'I partner with an RMIT lecturer on this multi-platform AI education project across YouTube, website, Facebook, and LinkedIn, producing both long and short videos in Premiere Pro and CapCut with AI-powered visuals that helped reach <strong>63,778 YouTube views</strong> and <strong>671.9 watch&nbsp;hours</strong>.',
+        tools: ['Premiere Pro', 'CapCut', 'Gemini Scripting', 'AI Visuals & B-Roll', 'Multi-Platform Distribution'],
         metrics: {
           statement:
             'I help AI &amp; higher-education podcasts reach 63,778 YouTube views, 671.9 watch hours, and 3,840 podcast downloads through Gemini-assisted clipping, hook scripting, and end-to-end&nbsp;post-production.',
@@ -1679,12 +1737,14 @@
           ],
         },
         collaboration: {
-          context:
-            'A 30-episode Season 3 podcast focused on AI in higher education needed long-form technical discussions converted into accessible, visually engaging social&nbsp;clips.',
-          approach:
-            'Integrated Gemini directly into our partner workflow to extract highlights, draft short-clip scripts, write on-screen hooks and captions, and generate visual prompts for AI-illustrated&nbsp;B-roll.',
-          deliverables:
-            "End-to-end post-production following a documented SOP, Season 3 publishing coordination via Notion, and promotional copy and clip packages for episodes including Betrayal, The Conjurer's Apprentice, and My AI team invented an&nbsp;audit.",
+          challenge:
+            'This AI education project, led by an RMIT lecturer across YouTube, website, Facebook, and LinkedIn, needed a way to turn dense 30-episode Season 3 conversations into engaging multi-platform videos without a full production&nbsp;crew.',
+          role:
+            'I handle end-to-end video and social production from raw recordings to published assets, editing both long-form episodes and short-form clips in Premiere Pro and CapCut while maximizing AI tools for visual assets and editing&nbsp;support.',
+          process:
+            'To match how educators and students actually consume AI topics, I built a Notion SOP powered by Gemini to pull sharp moments, test hook variations, generate custom AI B-roll visuals, and track YouTube Studio retention across&nbsp;formats.',
+          solution:
+            'By pairing Shorts for broad discovery with structured full episodes for depth, we built a streamlined multi-platform workflow that drove 63,778 YouTube views (85% via Shorts), 671.9 watch hours (74% from full episodes), and 3,840 podcast&nbsp;downloads.',
         },
       },
       {
@@ -1693,23 +1753,24 @@
         shortName: 'EDUCAP',
         period: 'Mar 2025 - Mar 2026',
         partner: 'EDUCAP | AIT TESOL',
-        role: 'Marketing Executive',
+        role: 'Marketing Specialist',
         location: 'Ho Chi Minh City',
-        type: 'Full-time',
         current: false,
         url: 'https://www.facebook.com/AustralianTESOLVN',
         imageBase: 'exp-educap',
-        floatTag: '5-Pillar Messaging · SEO',
+        floatTag: 'Official AIT TESOL VN',
         summary:
-          'Partnered with EDUCAP on multi-channel content strategies (website, social, email, PR, video, landing pages), five-pillar messaging, on-page SEO, and recurring TESOL&nbsp;campaigns.',
-        tools: ['Multi-Channel Strategy', 'On-Page SEO', 'Email & PR', 'Landing Pages', 'Campaign Copy'],
+          'At Educap, the official and exclusive representative of Australian International TESOL in Vietnam, I led the end-to-end content and communication strategy for flagship In-class and Online TESOL programs across Hanoi and Ho Chi Minh&nbsp;City.',
+        tools: ['End-to-End Content Strategy', 'Five-Pillar Messaging', 'Campaign Copywriting', 'On-Page SEO', 'Cross-Team Production'],
         collaboration: {
-          context:
-            'Our education partner needed a cohesive brand narrative for flagship TESOL certification programs across Hanoi and Ho Chi Minh City, targeting young professionals and career&nbsp;changers.',
-          approach:
-            'Structured all messaging around five core pillars (Method, Outcome, Program, Credential, Community) and applied on-page SEO to strengthen organic&nbsp;discovery.',
-          deliverables:
-            "Multi-channel content strategy (website, social, email, PR, video, landing pages) and recurring campaigns including TESOL in Action, Educator's Edge, Weekend TESOL, and Experience&nbsp;Day.",
+          challenge:
+            'As the official and exclusive representative of Australian International TESOL in Vietnam, Educap needed a unified brand narrative across Hanoi and Ho Chi Minh City that stood out to Gen Z and career changers considering both In-class and Online&nbsp;programs.',
+          role:
+            'As Marketing Specialist, I led the end-to-end content and communication strategy from concept to weekly delivery, developing monthly and weekly plans, managing course USPs, and spearheading flagship campaigns including TESOL in Action, Educator\'s Edge, Weekend TESOL, and Experience&nbsp;Day.',
+          process:
+            'To connect learner motivations with enrollment goals, I anchored all storytelling in five core pillars (Method, Outcome, Program, Credential, Community), refined tone around kindness, innovation, and empowerment, and partnered closely with the Marketing Lead and design team to review weekly&nbsp;performance.',
+          solution:
+            'By structuring multi-channel pipelines and relatable, story-led campaigns instead of hard-sell course ads, we strengthened Educap\'s brand identity, lifted program awareness, and streamlined consistent weekly&nbsp;publishing.',
         },
       },
       {
@@ -1720,21 +1781,22 @@
         partner: 'Brooklyn Kể Chuyện',
         role: 'Social Media Manager',
         location: 'Hanoi, Hybrid',
-        type: 'Full-time',
         current: false,
         url: 'https://www.facebook.com/brooklynkechuyen',
         imageBase: 'exp-brooklyn',
-        floatTag: 'FB · TikTok · YouTube',
+        floatTag: 'FB · Shorts · YouTube',
         summary:
-          'Partnered across Facebook, TikTok, and YouTube (Meta Business Suite, TikTok Studio, YouTube Studio) and edited Reels, TikToks, and Shorts in CapCut, Canva, and Premiere&nbsp;Pro.',
-        tools: ['Meta Business Suite', 'TikTok Studio', 'YouTube Studio', 'CapCut', 'Canva', 'Premiere Pro'],
+          'I managed Facebook and YouTube for this husband-and-wife English creator duo, producing educational posts, Shorts, and long-form videos designed to help beginners learn naturally and convert into their&nbsp;courses.',
+        tools: ['Content Calendars', 'CapCut & Premiere Pro', 'Canva & Adobe', 'Bilingual Scripting', 'Performance Reviews'],
         collaboration: {
-          context:
-            'Maintaining a cohesive voice and steady short-form publishing cadence across Facebook, TikTok, and&nbsp;YouTube.',
-          approach:
-            'Managed publishing and analytics reviews natively across Meta Business Suite, TikTok Studio, and YouTube Studio while adapting pacing and framing for vertical short-form&nbsp;audiences.',
-          deliverables:
-            'Cross-platform channel management across Facebook, TikTok, and YouTube, alongside edited Reels, TikToks, and Shorts produced in CapCut, Canva, and Premiere&nbsp;Pro.',
+          challenge:
+            'This husband-and-wife English creator channel needed consistent educational content across Facebook and YouTube that genuinely helped beginners overcome learning friction while steadily converting viewers into paid&nbsp;courses.',
+          role:
+            'As Social Media Manager, I owned planning and production across posts, Shorts, and long-form YouTube videos, handling content calendars, English scripting, CapCut video editing, and visual design with Canva, Adobe tools, and AI-assisted&nbsp;optimization.',
+          process:
+            'To align beginner pain points with course conversion goals, I wrote from a true beginner\'s perspective, reviewed engagement metrics regularly, and iterated on story formats, hooks, and pacing across both short and long&nbsp;video.',
+          solution:
+            'By restructuring lessons into approachable stories and practical everyday tips, we created a consistent multi-format learning experience that improved engagement while sharpening my own multitasking across production, design, and&nbsp;analytics.',
         },
       },
       {
@@ -1745,21 +1807,22 @@
         partner: 'NINA Group',
         role: 'Content Marketing Intern',
         location: 'Ho Chi Minh City',
-        type: 'Internship',
         current: false,
         url: 'https://www.facebook.com/ninagroup.company',
         imageBase: 'exp-nina',
         floatTag: 'Studio & On-Set BTS',
         summary:
-          'Partnered on Facebook content for Nina Studio & Venue and supported on-set production and BTS photography with Vietnamese&nbsp;artists.',
-        tools: ['Facebook Content', 'On-Set Production', 'BTS Photography'],
+          'During my internship at NINA Group, a Ho Chi Minh City studio specializing in set design, livestreams, and photography, I ran content for Nina Studio\'s Facebook page while assisting on set and photographing well-known Vietnamese&nbsp;artists.',
+        tools: ['Facebook Content', 'Brand Imagery', 'On-Set Production', 'BTS Photography'],
         collaboration: {
-          context:
-            'Supporting social presence for Nina Studio & Venue while coordinating alongside active studio booking and production&nbsp;schedules.',
-          approach:
-            'Paired concise Facebook copy with hands-on on-set support to capture authentic behind-the-scenes moments during studio&nbsp;sessions.',
-          deliverables:
-            'Facebook content for Nina Studio & Venue, on-set production assistance, and behind-the-scenes photography featuring Vietnamese&nbsp;artists.',
+          challenge:
+            'NINA Group, a production studio specializing in set design, livestream environments, and photography for brands and public figures, needed social content that captured the craft of every client shoot in real time without slowing down busy studio&nbsp;schedules.',
+          role:
+            'As Content Marketing Intern, I managed the Nina Studio Facebook page to translate each client\'s identity into compelling posts, while stepping onto active sets to assist photo shoots and capture behind-the-scenes&nbsp;photography.',
+          process:
+            'To bridge creative direction with social storytelling, I worked alongside studio production teams and well-known Vietnamese artists, observing how sets come together and turning live shoot moments into clear visual&nbsp;stories.',
+          solution:
+            'By pairing hands-on set coverage with focused brand messaging, we showcased NINA\'s spaces and production quality authentically while giving me firsthand fluency in showbiz communication and studio&nbsp;workflows.',
         },
       },
       {
@@ -1768,23 +1831,24 @@
         shortName: 'Bino',
         period: 'Sep 2023 - Jun 2024',
         partner: 'Bino Chém Tiếng Anh',
-        role: 'Content Moderator & Social Media',
+        role: 'Social Media & Content Moderator',
         location: 'Hanoi, Remote',
-        type: 'Freelance / Part-time',
         current: false,
         url: 'https://www.facebook.com/binochemtienganh',
         imageBase: 'exp-bino',
-        floatTag: 'Organic & Discord',
+        floatTag: 'English Creator · Course Funnel',
         summary:
-          'Partnered on English-learning and lifestyle content for Facebook, TikTok, and Bino Academy, driving strong organic engagement alongside AI-assisted advertorial copy and Discord community&nbsp;support.',
-        tools: ['Facebook & TikTok', 'AI-Assisted Copy', 'Discord Moderation', 'Community Support'],
+          'I worked on the creator\'s English-learning channels, producing educational posts, Shorts, and long-form videos to attract learners and drive course conversions alongside moderating the Bino Academy Discord&nbsp;community.',
+        tools: ['Educational Posts & Shorts', 'Long-Form YouTube', 'AI-Assisted Advertorials', 'Discord Moderation'],
         collaboration: {
-          context:
-            'Growing relatable organic engagement for an English-learning and lifestyle audience across social platforms and learner&nbsp;spaces.',
-          approach:
-            'Combined practical English-learning angles with lifestyle storytelling, supported by AI-assisted advertorial copywriting and active daily Discord&nbsp;moderation.',
-          deliverables:
-            'Facebook, TikTok, and Bino Academy content, AI-assisted advertorial copy, and ongoing Discord community moderation for Vietnamese English&nbsp;learners.',
+          challenge:
+            'The creator\'s English-learning channels needed relatable educational content that kept Vietnamese learners engaged organically across Facebook, TikTok, and YouTube while converting audiences into English&nbsp;courses.',
+          role:
+            'I produced educational social posts, short-form clips, long-form YouTube content, and AI-assisted advertorial copy, while also moderating daily discussions inside the Bino Academy Discord&nbsp;community.',
+          process:
+            'To keep content grounded in real learner struggles, I listened directly to daily questions in the Discord community and iterated on practical English angles and advertorial hooks that felt helpful rather than&nbsp;pushy.',
+          solution:
+            'By connecting everyday community insights straight into multi-format educational content, we sustained strong organic engagement and built a warmer path from free lessons to paid&nbsp;courses.',
         },
       },
       {
@@ -1795,27 +1859,28 @@
         partner: 'E-Future',
         role: 'Marketing Intern',
         location: 'Remote / On-site',
-        type: 'Internship',
         current: false,
         url: 'https://www.facebook.com/Efuture.vn',
         imageBase: 'exp-efuture',
         floatTag: 'Cross-Border Amazon',
         summary:
-          'Partnered on cross-border e-commerce market research and product copy/visual preparation for Amazon and website&nbsp;listings.',
+          'I started my marketing journey at E-Future, supporting cross-border e-commerce market research and preparing product copy and visual assets for Amazon and brand website&nbsp;listings.',
         tools: ['Market Research', 'Amazon Listings', 'Product Copy', 'Visual Preparation'],
         collaboration: {
-          context:
-            'Preparing cross-border e-commerce product listings for international shoppers on Amazon and brand&nbsp;websites.',
-          approach:
-            'Conducted market research to understand category positioning and aligned product messaging and visual assets with e-commerce buyer&nbsp;expectations.',
-          deliverables:
-            'Cross-border e-commerce market research reports and product copy and visual preparation for Amazon and website&nbsp;listings.',
+          challenge:
+            'E-Future needed clear, research-backed product listings to compete in cross-border e-commerce categories on Amazon and brand websites where international shoppers decide within&nbsp;seconds.',
+          role:
+            'As Marketing Intern, I supported category market research and prepared product copy and visual listing assets from initial research notes through listing&nbsp;handover.',
+          process:
+            'To align product features with overseas buyer expectations, I analyzed competing listings, identified recurring customer questions, and iterated on clearer product benefits and visual&nbsp;sequencing.',
+          solution:
+            'By grounding every listing in competitor insights and clean product messaging, we delivered sharper Amazon and website product pages and streamlined how new items moved from research to&nbsp;launch.',
         },
       },
     ];
 
     // =========================================================================
-    // 6. ACHIEVEMENTS & SOCIAL TIMELINE DATA (CONSISTENT YEARS, ZERO HAIRLINES)
+    // 6. ACHIEVEMENTS & SOCIAL TIMELINE DATA
     // =========================================================================
     const achievementMilestones = [
       {
@@ -2144,10 +2209,8 @@
     }
 
     // =========================================================================
-    // 10. VISUAL CAREER TIMELINE & EXPERIENCES LIST
+    // 10. LARGER VISUAL CAREER TIMELINE & EXPERIENCES LIST
     // =========================================================================
-    const expTypes = ['All', 'Full-time', 'Freelance / Part-time', 'Internship'];
-    let activeExpFilter = 'All';
     let expNewestFirst = true;
 
     function renderCareerTimeline() {
@@ -2156,7 +2219,7 @@
 
       const chronological = [...experiences].reverse();
       track.innerHTML = `
-        <div aria-hidden="true" class="absolute left-6 right-6 top-[27px] h-px bg-line z-0"></div>
+        <div aria-hidden="true" class="absolute left-8 right-8 top-[32px] h-px bg-line z-0"></div>
         ${chronological
           .map(
             (item) => `
@@ -2165,14 +2228,13 @@
             onclick="jumpToExperience('${item.id}')"
             class="relative z-10 flex flex-col items-center text-center group cursor-pointer px-1 opacity-55 hover:opacity-100 transition-opacity"
           >
-            <span class="w-3.5 h-3.5 rounded-full border-2 ${
+            <span class="w-4 h-4 rounded-full border-2 ${
               item.current
                 ? 'bg-heroBlue border-heroBlue timeline-dot-current'
                 : 'bg-white border-ink group-hover:bg-heroBlue group-hover:border-heroBlue transition-colors'
             }"></span>
-            <span class="mt-3 text-[11px] font-semibold uppercase tracking-[0.06em] ${item.current ? 'text-heroBlue' : 'text-muted'} tabular">${item.yearShort}</span>
-            <span class="mt-0.5 text-xs font-semibold text-ink group-hover:text-heroBlue leading-snug transition-colors">${item.shortName}</span>
-            <span class="text-[10.5px] italic text-muted mt-0.5">${item.type === 'Freelance / Part-time' ? 'Freelance' : item.type}</span>
+            <span class="mt-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.06em] ${item.current ? 'text-heroBlue' : 'text-muted'} tabular">${item.yearShort}</span>
+            <span class="mt-1 text-sm sm:text-[15px] font-bold text-ink group-hover:text-heroBlue leading-snug transition-colors">${item.shortName}</span>
           </button>
         `
           )
@@ -2181,43 +2243,12 @@
     }
 
     function jumpToExperience(id) {
-      if (activeExpFilter !== 'All') {
-        activeExpFilter = 'All';
-        renderExpFilters();
-        renderExperiences();
-      }
       requestAnimationFrame(() => {
         const card = document.getElementById('exp-card-' + id);
         if (card) {
           card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       });
-    }
-
-    function renderExpFilters() {
-      const container = document.getElementById('exp-filters');
-      container.innerHTML = expTypes
-        .map((type) => {
-          const label = type === 'All' ? `All (${experiences.length})` : type;
-          const isActive = activeExpFilter === type;
-          return `
-          <button
-            type="button"
-            onclick="setExpFilter('${type}')"
-            class="btn-fade text-xs font-semibold uppercase tracking-[0.08em] ${isActive ? 'is-active' : ''}"
-          >
-            ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-heroBlue inline-block"></span>' : ''}
-            <span>${label}</span>
-          </button>
-        `;
-        })
-        .join('');
-    }
-
-    function setExpFilter(type) {
-      activeExpFilter = type;
-      renderExpFilters();
-      renderExperiences();
     }
 
     function toggleExpOrder() {
@@ -2229,8 +2260,7 @@
 
     function renderExperiences() {
       const list = document.getElementById('exp-list');
-      let items = experiences.filter((item) => activeExpFilter === 'All' || item.type === activeExpFilter);
-      if (!expNewestFirst) items = [...items].reverse();
+      let items = expNewestFirst ? [...experiences] : [...experiences].reverse();
 
       list.innerHTML = items
         .map((item, idx) => {
@@ -2248,7 +2278,7 @@
             : '';
 
           return `
-          <article id="exp-card-${item.id}" class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center" style="--delay: ${Math.min(idx, 4) * 60}ms;">
+          <article id="exp-card-${item.id}" class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center" style="--delay: ${Math.min(idx, 4) * 60}ms;">
             <div class="lg:col-span-6 space-y-5 ${reverseDesktop ? 'lg:order-2' : 'lg:order-1'}">
               <div class="space-y-1.5">
                 <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink leading-tight">
@@ -2274,21 +2304,21 @@
               </div>
             </div>
 
+            <!-- Larger 1:1 Logo Stage (Dimmed/Blurred at Rest, Pop-In Cards on Hover or Scroll) -->
             <div class="lg:col-span-6 ${reverseDesktop ? 'lg:order-1' : 'lg:order-2'}">
-              <div class="relative mx-auto max-w-[440px] px-4 py-8 sm:px-10 sm:py-9">
-                <div class="orbit-float-a absolute top-2 left-0 sm:left-2 z-20 float-card rounded-sm px-3.5 py-1.5 flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full ${item.current ? 'bg-heroBlue' : 'bg-ink/35'}"></span>
-                  <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink tabular">${item.period}</span>
+              <div class="exp-visual-stage relative mx-auto max-w-[490px] px-4 py-8 sm:px-10 sm:py-9">
+                <!-- Floating Top-Left: Period (No Dot) -->
+                <div class="exp-float-card absolute top-2 left-0 sm:left-2 z-20" style="--pop-delay: 40ms;">
+                  <div class="orbit-inner-a float-card rounded-sm px-3.5 py-1.5">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink tabular">${item.period}</span>
+                  </div>
                 </div>
 
-                <div class="orbit-float-b absolute top-10 sm:top-6 right-0 sm:right-2 z-20 float-card-tint rounded-sm px-3.5 py-1.5">
-                  <span class="text-[11px] font-medium italic tracking-[0.02em] text-ink">${item.type}</span>
-                </div>
-
+                <!-- Larger 1:1 Visual Slot -->
                 <button
                   type="button"
                   onclick="openCollaboration('${item.id}', 0)"
-                  class="relative z-10 block w-full max-w-[300px] sm:max-w-[320px] mx-auto text-left group cursor-pointer bg-tint aspect-square overflow-hidden"
+                  class="exp-logo-btn relative z-10 block w-full max-w-[330px] sm:max-w-[380px] mx-auto text-left group cursor-pointer bg-tint aspect-square overflow-hidden"
                   aria-label="Explore collaborations with ${item.partner}"
                 >
                   <img
@@ -2298,7 +2328,7 @@
                     data-try-index="0"
                     data-fallback-id="${fbId}"
                     alt="${item.partner} visual"
-                    class="w-full h-full object-cover block clean-zoom"
+                    class="exp-logo-img w-full h-full object-cover block"
                     onerror="tryNextImageSource(this, '${item.imageBase}')"
                   />
                   <div id="${fbId}" class="hidden absolute inset-0 bg-tint text-muted items-center justify-center px-4 text-center">
@@ -2306,12 +2336,18 @@
                   </div>
                 </button>
 
-                <div class="orbit-float-c absolute bottom-2 left-0 sm:left-3 z-20 float-card rounded-sm px-3.5 py-2 max-w-[210px]">
-                  <span class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-heroBlue">${item.floatTag}</span>
+                <!-- Floating Bottom-Left: Highlight Tag -->
+                <div class="exp-float-card absolute bottom-2 left-0 sm:left-3 z-20 max-w-[230px]" style="--pop-delay: 140ms;">
+                  <div class="orbit-inner-c float-card rounded-sm px-3.5 py-2">
+                    <span class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-heroBlue">${item.floatTag}</span>
+                  </div>
                 </div>
 
-                <div class="orbit-float-a absolute bottom-8 sm:bottom-3 right-0 sm:right-2 z-20 float-card-tint rounded-sm px-3.5 py-1.5">
-                  <span class="text-[11px] font-medium text-body">${item.location}</span>
+                <!-- Floating Bottom-Right: Location -->
+                <div class="exp-float-card absolute bottom-9 sm:bottom-3 right-0 sm:right-2 z-20" style="--pop-delay: 220ms;">
+                  <div class="orbit-inner-b float-card-tint rounded-sm px-3.5 py-1.5">
+                    <span class="text-[11px] font-medium text-body">${item.location}</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2321,10 +2357,11 @@
         .join('');
 
       observeBlurFadeTargets(list, false);
+      observeExpVisualFocus(list);
     }
 
     // =========================================================================
-    // 11. OUR COLLABORATIONS DETAIL VIEW (BORDERLESS + FADE BUTTONS + CAROUSEL)
+    // 11. OUR COLLABORATIONS DETAIL VIEW (4-PART CHALLENGE/ROLE/PROCESS/SOLUTION)
     // =========================================================================
     function renderCollaborationView(partnerId) {
       const root = document.getElementById('collab-root');
@@ -2424,18 +2461,22 @@
           </div>
         `
         : `
-          <div class="blur-fade lg:col-span-7 bg-surface p-7 sm:p-10 space-y-9" style="--delay: 140ms;">
+          <div class="blur-fade lg:col-span-7 bg-surface p-7 sm:p-10 space-y-8" style="--delay: 140ms;">
             <div class="space-y-2">
-              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / Context</span>
-              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.context}</p>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / The Challenge</span>
+              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.challenge}</p>
             </div>
             <div class="space-y-2">
-              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Approach</span>
-              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.approach}</p>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / My Role</span>
+              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.role}</p>
             </div>
             <div class="space-y-2">
-              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Deliverables</span>
-              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.deliverables}</p>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / The Process</span>
+              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.process}</p>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">04 / The Solution</span>
+              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.solution}</p>
             </div>
           </div>
         `;
@@ -2456,7 +2497,7 @@
 
             <div class="space-y-3">
               <p class="blur-fade text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular" style="--delay: 0ms;">
-                ${item.period} · ${item.type} · ${item.location}
+                ${item.period} · ${item.location}
               </p>
               <h1 class="blur-fade text-4xl sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-[-0.045em] text-ink" style="--delay: 100ms;">
                 ${item.partner}
@@ -2475,19 +2516,21 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
               <div class="blur-fade lg:col-span-5 space-y-8" style="--delay: 80ms;">
-                <div class="relative mx-auto max-w-[380px] px-4 py-7 sm:px-7 sm:py-8">
-                  <div class="orbit-float-a absolute top-1 left-0 z-20 float-card rounded-sm px-3.5 py-1.5">
-                    <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-heroBlue">${item.floatTag}</span>
+                <div class="exp-visual-stage relative mx-auto max-w-[420px] px-4 py-7 sm:px-7 sm:py-8">
+                  <div class="exp-float-card absolute top-1 left-0 z-20" style="--pop-delay: 40ms;">
+                    <div class="orbit-inner-a float-card rounded-sm px-3.5 py-1.5">
+                      <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-heroBlue">${item.floatTag}</span>
+                    </div>
                   </div>
 
-                  <div class="relative z-10 w-full max-w-[290px] mx-auto aspect-square bg-surface overflow-hidden">
+                  <div class="relative z-10 w-full max-w-[320px] mx-auto aspect-square bg-surface overflow-hidden">
                     <img
                       src="images/${item.imageBase}.jpg"
                       data-base="${item.imageBase}"
                       data-try-index="0"
                       data-fallback-id="collab-img-fb"
                       alt="${item.partner} visual"
-                      class="w-full h-full object-cover block"
+                      class="exp-logo-img w-full h-full object-cover block"
                       onerror="tryNextImageSource(this, '${item.imageBase}')"
                     />
                     <div id="collab-img-fb" class="hidden absolute inset-0 bg-surface text-muted items-center justify-center px-4 text-center">
@@ -2495,8 +2538,10 @@
                     </div>
                   </div>
 
-                  <div class="orbit-float-b absolute bottom-1 right-0 z-20 float-card-tint rounded-sm px-3.5 py-1.5">
-                    <span class="text-[11px] font-medium italic text-ink">${item.location}</span>
+                  <div class="exp-float-card absolute bottom-1 right-0 z-20" style="--pop-delay: 150ms;">
+                    <div class="orbit-inner-b float-card-tint rounded-sm px-3.5 py-1.5">
+                      <span class="text-[11px] font-medium italic text-ink">${item.location}</span>
+                    </div>
                   </div>
                 </div>
 
@@ -2604,16 +2649,20 @@
 
           <div class="space-y-7">
             <div class="space-y-2">
-              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / Context</span>
-              <p class="text-[15.5px] leading-[1.72] text-body">${proj.context}</p>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / The Challenge</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.challenge}</p>
             </div>
             <div class="space-y-2">
-              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Approach</span>
-              <p class="text-[15.5px] leading-[1.72] text-body">${proj.approach}</p>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / My Role</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.role}</p>
             </div>
             <div class="space-y-2">
-              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Deliverables</span>
-              <p class="text-[15.5px] leading-[1.72] text-body">${proj.deliverables}</p>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / The Process</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.process}</p>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">04 / The Solution</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.solution}</p>
             </div>
           </div>
         </div>
@@ -2628,7 +2677,7 @@
     });
 
     // =========================================================================
-    // 12. SKILLS VIEW: COPYWRITING SPOTLIGHT (BORDERLESS + FADE BUTTONS)
+    // 12. SKILLS VIEW: COPYWRITING SPOTLIGHT
     // =========================================================================
     const copySamples = [
       {
@@ -2803,7 +2852,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderPartnerMarquee();
       renderCareerTimeline();
-      renderExpFilters();
       renderExperiences();
       renderEditorialSpineTimeline('achievements-timeline', achievementMilestones);
       renderEditorialSpineTimeline('social-timeline', socialMilestones);
