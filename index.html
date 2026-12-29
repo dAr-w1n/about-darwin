@@ -9,7 +9,7 @@
     content="Scroll-stopping is still a human job. Hi, I'm Dat Nguyen (Darwin), a social & content strategist."
   />
 
-  <!-- Typography: Inter (Full Weight + Italic Support) -->
+  <!-- Typography: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -100,7 +100,7 @@
     }
 
     /* ======================================================================= */
-    /* ADAPTIVE FIXED HEADER (WHITE OVER LIGHT HERO, BLACK OVER DARK HERO)     */
+    /* ADAPTIVE FIXED HEADER                                                   */
     /* ======================================================================= */
     .site-header {
       position: fixed;
@@ -227,7 +227,74 @@
     }
 
     /* ======================================================================= */
-    /* BUTTONS, PILLS & MICRO-INTERACTIONS (B&W + HERO LIGHT BLUE ACCENT)      */
+    /* SMOOTH SOFT-EDGE LOGO MARQUEE RAIL                                      */
+    /* ======================================================================= */
+    .partner-marquee {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.9) 12%,
+        rgba(0, 0, 0, 0.9) 88%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.9) 12%,
+        rgba(0, 0, 0, 0.9) 88%,
+        transparent 100%
+      );
+    }
+
+    .partner-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: partnerMarquee 56s linear infinite;
+      will-change: transform;
+    }
+
+    .partner-marquee:hover .partner-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes partnerMarquee {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .partner-logo-img {
+      height: 30px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.72;
+      transition: opacity 0.25s var(--ease-settle), filter 0.25s var(--ease-settle), transform 0.25s var(--ease-settle);
+    }
+
+    @media (min-width: 640px) {
+      .partner-logo-img {
+        height: 36px;
+        max-width: 160px;
+      }
+    }
+
+    .partner-logo-btn:hover .partner-logo-img {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    /* ======================================================================= */
+    /* BUTTONS, PILLS & MICRO-INTERACTIONS                                     */
     /* ======================================================================= */
     .btn-solid-white {
       display: inline-flex;
@@ -306,20 +373,6 @@
       transform: translateY(-1px);
     }
 
-    .pill-tag-light {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 12px;
-      border-radius: 9999px;
-      border: 1px solid var(--line);
-      background-color: var(--white);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
     .pill-tag-accent {
       display: inline-flex;
       align-items: center;
@@ -331,20 +384,6 @@
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .pill-tag-dark {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 12px;
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background-color: transparent;
-      color: var(--hero-blue);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
@@ -362,7 +401,7 @@
     }
 
     /* ======================================================================= */
-    /* MINDMAP & TIMELINE VISUAL ELEMENTS                                      */
+    /* MINDMAP, ANIMATED BARS & EDITORIAL TIMELINE SPINE                       */
     /* ======================================================================= */
     .mindmap-path {
       stroke: var(--line);
@@ -386,6 +425,11 @@
       transform: translateY(-2px);
     }
 
+    .bar-fill {
+      width: 0%;
+      transition: width 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
     @keyframes pulseRing {
       0% {
         box-shadow: 0 0 0 0 rgba(31, 147, 224, 0.45);
@@ -400,6 +444,51 @@
 
     .timeline-dot-current {
       animation: pulseRing 2.6s ease-out infinite;
+    }
+
+    /* Vertical Editorial Spine Timeline (Achievements & Social) */
+    .spine-track {
+      position: relative;
+    }
+
+    .spine-track::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 15px;
+      width: 1px;
+      background-color: var(--line);
+    }
+
+    @media (min-width: 768px) {
+      .spine-track::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .spine-node-dot {
+      position: absolute;
+      left: 15px;
+      top: 30px;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      transform: translateX(-50%);
+      z-index: 10;
+      transition: transform 0.22s var(--ease-settle), background-color 0.22s var(--ease-settle);
+    }
+
+    @media (min-width: 768px) {
+      .spine-node-dot {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .spine-row:hover .spine-node-dot {
+        transform: translate(-50%, -50%) scale(1.25);
+      }
     }
 
     /* ======================================================================= */
@@ -446,34 +535,6 @@
     .float-card-tint {
       background-color: var(--tint);
       border: 1px solid var(--line);
-    }
-
-    /* Continuous Infinite Partner Marquee */
-    .partner-marquee {
-      overflow: hidden;
-      position: relative;
-      width: 100%;
-    }
-
-    .partner-track {
-      display: flex;
-      align-items: center;
-      width: max-content;
-      animation: partnerMarquee 34s linear infinite;
-      will-change: transform;
-    }
-
-    .partner-marquee:hover .partner-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes partnerMarquee {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
     }
 
     /* Top Accent Sweep on Cards */
@@ -584,6 +645,9 @@
         transform: none;
         transition: none;
       }
+      .bar-fill {
+        transition: none;
+      }
       .orbit-float-a,
       .orbit-float-b,
       .orbit-float-c,
@@ -681,11 +745,10 @@
     <!-- =================================================================== -->
     <section id="view-home" class="page-view hidden">
 
-      <!-- PURE MINIMALIST WHITE & BLACK HERO WITH HERO LIGHT BLUE ACCENT -->
-      <div class="w-full min-h-[100dvh] pt-16 bg-surface text-ink flex flex-col justify-end pb-14 sm:pb-20 lg:pb-24 overflow-hidden">
-        <div id="hero-fit-stage" class="w-full px-5 sm:px-8 lg:px-10 space-y-8 sm:space-y-10 lg:space-y-12">
-
-          <!-- Sentence 1: Massive Edge-to-Edge Headline -->
+      <!-- PURE MINIMALIST WHITE & BLACK HERO + SOFT-EDGE LOGO RAIL -->
+      <div class="w-full min-h-[100dvh] pt-16 bg-surface text-ink flex flex-col justify-between overflow-hidden">
+        <!-- Main 2-Sentence Stage -->
+        <div id="hero-fit-stage" class="w-full flex-1 flex flex-col justify-center px-5 sm:px-8 lg:px-10 py-10 space-y-8 sm:space-y-10">
           <h1
             id="hero-fit-headline"
             class="blur-fade font-bold text-ink flex flex-col items-start select-none"
@@ -695,7 +758,6 @@
             <span class="hero-fit-line">still a <span class="italic font-medium text-heroBlue">human</span> job.</span>
           </h1>
 
-          <!-- Sentence 2: Minimalist Intro Directly Underneath -->
           <div class="blur-fade border-t border-line pt-6 sm:pt-7 max-w-2xl" style="--delay: 200ms;">
             <p class="text-lg sm:text-xl lg:text-2xl font-normal leading-[1.48] tracking-[-0.02em] text-body">
               Hi, I'm <span class="font-semibold text-ink">Dat Nguyen (Darwin)</span>, a social &amp; content&nbsp;strategist.<br />
@@ -703,16 +765,91 @@
             </p>
           </div>
         </div>
-      </div>
 
-      <!-- SOLID BLACK PARTNER SLIDING RAIL WITH LIGHT BLUE SLASH ACCENT -->
-      <div class="w-full bg-ink py-4">
-        <div class="partner-marquee" aria-label="Selected partners">
-          <div id="partner-marquee-track" class="partner-track"></div>
+        <!-- Soft-Faded Slow Logo Sliding Rail (Reference Minimalist Style) -->
+        <div class="blur-fade w-full border-t border-b border-line bg-surface py-6 sm:py-8 space-y-4" style="--delay: 300ms;">
+          <div class="px-5 sm:px-8 lg:px-10">
+            <p class="text-xs font-medium tracking-[0.01em] text-muted">
+              Selected partners, past and present
+            </p>
+          </div>
+          <div class="partner-marquee py-1" aria-label="Selected partners, past and present">
+            <div id="partner-marquee-track" class="partner-track"></div>
+          </div>
         </div>
       </div>
 
-      <!-- BAND 2: MINIMALIST METRICS SCALE & INTERACTIVE CAPABILITIES -->
+      <!-- BAND 2: VERIFIED OUTCOME PROOF (ADJUNCT INTELLIGENCE ANIMATED STATS) -->
+      <div class="bg-ink text-white py-20 sm:py-24 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-12">
+          <div class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end border-b border-white/15 pb-8" style="--delay: 40ms;">
+            <div class="lg:col-span-9 space-y-3">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue">Recent Channel Outcome</span>
+              <h2 class="text-2xl sm:text-3xl lg:text-[34px] font-semibold leading-[1.28] tracking-[-0.025em] text-white editorial-balance">
+                I help AI &amp; higher-education podcasts reach <span class="text-heroBlue">63,778 YouTube views</span>, <span class="text-heroBlue">671.9 watch hours</span>, and <span class="text-heroBlue">3,840 podcast downloads</span> through Gemini-assisted clipping, hook scripting, and end-to-end&nbsp;post-production.
+              </h2>
+            </div>
+            <div class="lg:col-span-3 lg:text-right">
+              <button
+                type="button"
+                onclick="openCollaboration('adjunct', 0)"
+                class="btn-outline-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.07em] group"
+              >
+                <span>View Adjunct Work</span>
+                <span class="arrow-glide">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Animated Count-Up Metrics + Format Split Bars -->
+          <div class="blur-fade grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12" style="--delay: 140ms;">
+            <div class="space-y-3">
+              <div class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] text-white tabular">
+                <span class="count-up" data-target="63778" data-decimals="0">0</span>
+              </div>
+              <p class="text-sm font-medium text-white/90">YouTube Views</p>
+              <div class="space-y-1.5 pt-1">
+                <div class="flex items-center justify-between text-xs text-white/65 tabular">
+                  <span>Shorts share</span>
+                  <span class="text-heroBlue font-semibold">85%</span>
+                </div>
+                <div class="w-full h-1.5 bg-white/15 overflow-hidden rounded-full">
+                  <div class="bar-fill h-full bg-heroBlue rounded-full" data-width="85%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] text-heroBlue tabular">
+                <span class="count-up" data-target="671.9" data-decimals="1">0</span>
+              </div>
+              <p class="text-sm font-medium text-white/90">Hours Watched</p>
+              <div class="space-y-1.5 pt-1">
+                <div class="flex items-center justify-between text-xs text-white/65 tabular">
+                  <span>Full episodes share</span>
+                  <span class="text-white font-semibold">74%</span>
+                </div>
+                <div class="w-full h-1.5 bg-white/15 overflow-hidden rounded-full">
+                  <div class="bar-fill h-full bg-white rounded-full" data-width="74%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] text-white tabular">
+                <span class="count-up" data-target="3840" data-decimals="0">0</span>
+              </div>
+              <p class="text-sm font-medium text-white/90">Podcast Downloads</p>
+              <p class="text-xs text-white/55 pt-1 leading-relaxed tabular">
+                Adjunct Intelligence · Apr 7 - Dec 27, 2026<br />
+                YouTube Studio &amp; Buzzsprout
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAND 3: MINIMALIST METRICS SCALE & INTERACTIVE CAPABILITIES -->
       <div class="bg-surface py-20 sm:py-28 px-5 sm:px-8 border-b border-line">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
@@ -722,7 +859,7 @@
               <div class="py-8 space-y-4">
                 <div class="grid grid-cols-12 gap-4 items-center">
                   <div class="col-span-5 text-5xl sm:text-6xl font-bold tracking-[-0.045em] text-ink leading-none tabular">
-                    4+
+                    <span class="count-up" data-target="4" data-decimals="0" data-suffix="+">4+</span>
                   </div>
                   <div class="col-span-7 space-y-1">
                     <div class="text-lg font-semibold tracking-[-0.02em] text-ink">Years</div>
@@ -731,11 +868,10 @@
                     </p>
                   </div>
                 </div>
-                <!-- Minimalist Timeline Span Visual -->
                 <div class="pt-1 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted tabular">
                   <span>2021</span>
                   <div class="flex-1 h-[2px] bg-line relative">
-                    <div class="absolute inset-y-0 left-0 right-0 bg-ink"></div>
+                    <div class="bar-fill absolute inset-y-0 left-0 bg-ink" data-width="100%"></div>
                     <span class="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-ink"></span>
                     <span class="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-heroBlue timeline-dot-current"></span>
                   </div>
@@ -746,7 +882,7 @@
               <div class="py-8 space-y-4">
                 <div class="grid grid-cols-12 gap-4 items-center">
                   <div class="col-span-5 text-5xl sm:text-6xl font-bold tracking-[-0.045em] text-heroBlue leading-none tabular">
-                    10+
+                    <span class="count-up" data-target="10" data-decimals="0" data-suffix="+">10+</span>
                   </div>
                   <div class="col-span-7 space-y-1">
                     <div class="text-lg font-semibold tracking-[-0.02em] text-ink">Brands</div>
@@ -755,7 +891,6 @@
                     </p>
                   </div>
                 </div>
-                <!-- Minimalist Sector Node Strip -->
                 <div class="pt-1 flex flex-wrap gap-1.5">
                   <span class="px-2.5 py-1 rounded-full bg-tint border border-line text-[11px] font-medium text-body">Hospitality</span>
                   <span class="px-2.5 py-1 rounded-full bg-tint border border-line text-[11px] font-medium text-body">Fintech</span>
@@ -803,7 +938,7 @@
         </div>
       </div>
 
-      <!-- BAND 3: ULTRA-MINIMALIST DIRECTORY -->
+      <!-- BAND 4: ULTRA-MINIMALIST DIRECTORY -->
       <div class="bg-tint py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto">
           <div class="blur-fade border-t border-b border-line divide-y divide-line bg-surface" style="--delay: 80ms;">
@@ -814,8 +949,8 @@
             >
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
                 <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / About</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Story &amp;&nbsp;<span class="italic font-medium">Philosophy</span></span>
-                <span class="md:col-span-6 text-[15px] text-body">Background, partnership mindset, and RMIT&nbsp;endorsement.</span>
+                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Story &amp;&nbsp;<span class="italic font-medium">Mindmap</span></span>
+                <span class="md:col-span-6 text-[15px] text-body">RMIT background, working style, and core&nbsp;skills.</span>
               </div>
               <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
             </button>
@@ -877,7 +1012,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 2: ABOUT (#about) / INTERACTIVE CAPABILITY MINDMAP             -->
+    <!-- VIEW 2: ABOUT (#about) / CONCISE RMIT BIO + JARGON-FREE MINDMAP     -->
     <!-- =================================================================== -->
     <section id="view-about" class="page-view hidden">
       <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
@@ -890,7 +1025,7 @@
               Between <span class="italic font-medium text-heroBlue">editorial craft</span> and practical&nbsp;execution.
             </h1>
             <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/75 leading-[1.52]" style="--delay: 240ms;">
-              RMIT Bachelor of Professional Communication alumnus in Ho Chi Minh City, partnering with brands across luxury hospitality, fintech, B2B, and&nbsp;education.
+              RMIT Professional Communication alumnus partnering with brands across hospitality, fintech, B2B, and&nbsp;education.
             </p>
           </div>
         </div>
@@ -899,34 +1034,25 @@
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto space-y-24">
 
-          <!-- Biography & Endorsement -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div class="blur-fade lg:col-span-7 space-y-5" style="--delay: 60ms;">
-              <span class="pill-tag-accent">Biography</span>
-              <p class="text-lg sm:text-xl leading-[1.72] text-body font-normal">
-                I graduated from RMIT University Vietnam with a Bachelor of Professional Communication and now work full-time in social media strategy and copywriting in Ho Chi Minh City. I treat every brand engagement as a working partnership: I audit what is not working on a channel, pick content angles tied to real audience behavior, and build AI-assisted visual workflows to keep design output consistent when product footage is scarce. I care about work that reads clearly, stays true to our partner's voice, and actually moves account&nbsp;metrics.
+          <!-- Concise Highlighted RMIT Biography (Endorsement Removed) -->
+          <div class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" style="--delay: 60ms;">
+            <div class="lg:col-span-4 space-y-3">
+              <span class="pill-tag-accent">About Me</span>
+              <p class="text-sm text-muted leading-relaxed">
+                Bachelor of Professional Communication<br />
+                <span class="font-semibold text-ink">RMIT University Vietnam</span>
               </p>
             </div>
 
-            <div class="blur-fade lg:col-span-5 bg-tint border border-line p-8 sm:p-10 space-y-6" style="--delay: 160ms;">
-              <span class="pill-tag-accent">Endorsement</span>
-              <blockquote class="text-lg sm:text-xl italic leading-[1.6] text-ink">
-                "Thanh Dat demonstrated a deep understanding of Asian popular culture and articulated his insights in a clear and concise manner. He is a creative thinker who comes up with original ideas and works effectively with&nbsp;others."
-              </blockquote>
-              <div class="pt-5 border-t border-line flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-full bg-ink text-white text-xs font-bold flex items-center justify-center shrink-0">
-                  KM
-                </div>
-                <div class="text-sm leading-snug">
-                  <div class="font-semibold text-ink">Mr. Kim&nbsp;Myunjoong</div>
-                  <div class="text-xs text-muted">Lecturer, RMIT University Vietnam (Spring&nbsp;2023)</div>
-                </div>
-              </div>
+            <div class="lg:col-span-8">
+              <p class="text-xl sm:text-2xl lg:text-[26px] leading-[1.55] tracking-[-0.02em] text-body font-normal">
+                I graduated from <span class="font-semibold text-ink">RMIT University Vietnam</span> and work full-time in <span class="font-semibold text-heroBlue">social strategy and copywriting</span>. I partner directly with brands to <span class="font-semibold text-ink">fix underperforming channels</span>, build <span class="font-semibold text-ink">clear content angles</span>, and run <span class="font-semibold text-ink">AI visual workflows</span> when real footage is scarce. The goal is simple: clear words that move real&nbsp;numbers.
+              </p>
             </div>
           </div>
 
-          <!-- INTERACTIVE MINIMALIST MINDMAP: CORE PARTNERSHIP CAPABILITIES -->
-          <div class="blur-fade pt-14 border-t border-line space-y-12" style="--delay: 80ms;">
+          <!-- INTERACTIVE MINIMALIST MINDMAP (SHORT, PLAIN-ENGLISH, ZERO JARGON) -->
+          <div class="blur-fade pt-14 border-t border-line space-y-12" style="--delay: 100ms;">
             <div class="text-center max-w-2xl mx-auto">
               <h2 class="text-3xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-ink leading-none">
                 Core Partnership <span class="italic font-medium text-heroBlue">Mindmap</span>
@@ -937,18 +1063,18 @@
               <!-- Desktop Curved SVG Connectors -->
               <svg
                 aria-hidden="true"
-                viewBox="0 0 1000 380"
+                viewBox="0 0 1000 320"
                 preserveAspectRatio="none"
                 class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"
               >
-                <path id="mm-path-0" class="mindmap-path is-highlighted" d="M 500 190 C 430 190, 415 92, 345 92" />
-                <path id="mm-path-1" class="mindmap-path" d="M 500 190 C 570 190, 585 92, 655 92" />
-                <path id="mm-path-2" class="mindmap-path" d="M 500 190 C 430 190, 415 288, 345 288" />
-                <path id="mm-path-3" class="mindmap-path" d="M 500 190 C 570 190, 585 288, 655 288" />
-                <circle cx="345" cy="92" r="4" fill="#1F93E0" />
-                <circle cx="655" cy="92" r="4" fill="#1F93E0" />
-                <circle cx="345" cy="288" r="4" fill="#1F93E0" />
-                <circle cx="655" cy="288" r="4" fill="#1F93E0" />
+                <path id="mm-path-0" class="mindmap-path is-highlighted" d="M 500 160 C 430 160, 415 78, 345 78" />
+                <path id="mm-path-1" class="mindmap-path" d="M 500 160 C 570 160, 585 78, 655 78" />
+                <path id="mm-path-2" class="mindmap-path" d="M 500 160 C 430 160, 415 242, 345 242" />
+                <path id="mm-path-3" class="mindmap-path" d="M 500 160 C 570 160, 585 242, 655 242" />
+                <circle cx="345" cy="78" r="4" fill="#1F93E0" />
+                <circle cx="655" cy="78" r="4" fill="#1F93E0" />
+                <circle cx="345" cy="242" r="4" fill="#1F93E0" />
+                <circle cx="655" cy="242" r="4" fill="#1F93E0" />
               </svg>
 
               <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -958,12 +1084,12 @@
                     id="mm-node-0"
                     onmouseenter="highlightMindmap(0)"
                     onclick="highlightMindmap(0)"
-                    class="mindmap-node is-highlighted bg-surface border border-line p-6 space-y-2.5 cursor-pointer"
+                    class="mindmap-node is-highlighted bg-surface border border-line p-6 space-y-2 cursor-pointer"
                   >
                     <span class="text-xs font-semibold text-heroBlue tabular">01</span>
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Social Content&nbsp;Strategy</h3>
-                    <p class="text-sm leading-[1.65] text-body">
-                      Build multi-channel content calendars, map content pillars to the customer journey, localize VI/EN copy, and optimize partner performance through regular analytics reviews across Meta Business Suite, TikTok Studio, and YouTube&nbsp;Studio.
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Social&nbsp;Strategy</h3>
+                    <p class="text-sm leading-[1.6] text-body">
+                      Calendars, VI/EN copy, and analytics reviews on Meta, TikTok, and&nbsp;YouTube.
                     </p>
                   </div>
 
@@ -971,19 +1097,19 @@
                     id="mm-node-2"
                     onmouseenter="highlightMindmap(2)"
                     onclick="highlightMindmap(2)"
-                    class="mindmap-node bg-surface border border-line p-6 space-y-2.5 cursor-pointer"
+                    class="mindmap-node bg-surface border border-line p-6 space-y-2 cursor-pointer"
                   >
                     <span class="text-xs font-semibold text-heroBlue tabular">03</span>
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Paid Ad Creatives &amp; Channel&nbsp;Audits</h3>
-                    <p class="text-sm leading-[1.65] text-body">
-                      Produce creative decks for Meta and Google Ads, run full fanpage audits, and refresh brand positioning for B2B, fintech, and luxury hospitality&nbsp;partners.
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Paid Ads &amp;&nbsp;Audits</h3>
+                    <p class="text-sm leading-[1.6] text-body">
+                      Meta and Google ad decks, page audits, and sharper brand&nbsp;positioning.
                     </p>
                   </div>
                 </div>
 
                 <!-- Center Hub -->
                 <div class="lg:col-span-4 flex justify-center py-2 lg:py-0">
-                  <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-full bg-ink text-white flex flex-col items-center justify-center text-center p-6 border-4 border-tint ring-1 ring-line">
+                  <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-ink text-white flex flex-col items-center justify-center text-center p-6 border-4 border-tint ring-1 ring-line">
                     <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-heroBlue">Darwin</span>
                     <span class="text-2xl font-bold tracking-[-0.03em] leading-tight mt-1">Partner<br /><span class="italic font-normal text-white/90">System</span></span>
                   </div>
@@ -995,12 +1121,12 @@
                     id="mm-node-1"
                     onmouseenter="highlightMindmap(1)"
                     onclick="highlightMindmap(1)"
-                    class="mindmap-node bg-surface border border-line p-6 space-y-2.5 cursor-pointer"
+                    class="mindmap-node bg-surface border border-line p-6 space-y-2 cursor-pointer"
                   >
                     <span class="text-xs font-semibold text-heroBlue tabular">02</span>
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Copywriting &amp; Brand&nbsp;Storytelling</h3>
-                    <p class="text-sm leading-[1.65] text-body">
-                      Write editorial captions, SEO blog posts, email newsletters in Mailchimp and WordPress, Reels and TikTok scripts, and UX microcopy in a natural, clutter-free&nbsp;voice.
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Human&nbsp;Copywriting</h3>
+                    <p class="text-sm leading-[1.6] text-body">
+                      Captions, SEO blogs, emails, short-form scripts, and UX copy that sound&nbsp;real.
                     </p>
                   </div>
 
@@ -1008,12 +1134,12 @@
                     id="mm-node-3"
                     onmouseenter="highlightMindmap(3)"
                     onclick="highlightMindmap(3)"
-                    class="mindmap-node bg-surface border border-line p-6 space-y-2.5 cursor-pointer"
+                    class="mindmap-node bg-surface border border-line p-6 space-y-2 cursor-pointer"
                   >
                     <span class="text-xs font-semibold text-heroBlue tabular">04</span>
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">AI-Assisted Visual &amp; Production&nbsp;Workflow</h3>
-                    <p class="text-sm leading-[1.65] text-body">
-                      Build consistent AI image and video prompting workflows when real footage is unavailable, and edit short-form videos, statics, and carousels using Canva, CapCut, Premiere Pro, and After&nbsp;Effects.
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">AI Visuals &amp;&nbsp;Editing</h3>
+                    <p class="text-sm leading-[1.6] text-body">
+                      Consistent AI image and video prompts, plus edits in Canva, CapCut, and&nbsp;Premiere.
                     </p>
                   </div>
                 </div>
@@ -1026,7 +1152,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience) / WITH TIMELINE      -->
+    <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience)                      -->
     <!-- =================================================================== -->
     <section id="view-experience" class="page-view hidden">
       <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
@@ -1058,7 +1184,7 @@
                 RMIT University Vietnam <span class="text-heroBlue font-normal">|</span> Bachelor of Professional&nbsp;Communication
               </h2>
               <p class="text-[15px] leading-[1.68] text-body">
-                Built a strong foundation in communication strategy, audience research, and cultural analysis at RMIT Ho Chi Minh City. That training directly shapes how I audit partner channels and design clear, repeatable editorial&nbsp;systems.
+                Training in communication strategy, audience research, and cultural analysis at RMIT Ho Chi Minh City.
               </p>
             </div>
           </div>
@@ -1104,7 +1230,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 4: SKILLS (#skills) / WITH VISUAL WORKFLOW FLOWCHART           -->
+    <!-- VIEW 4: SKILLS (#skills)                                            -->
     <!-- =================================================================== -->
     <section id="view-skills" class="page-view hidden">
       <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
@@ -1132,7 +1258,6 @@
               Tools &amp; AI Stack <span class="italic font-medium text-heroBlue">System</span>
             </h2>
 
-            <!-- Minimalist Flowchart Bar -->
             <div class="hidden lg:grid grid-cols-4 items-center gap-4 px-2" aria-hidden="true">
               <div class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular">01</span>
@@ -1251,7 +1376,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 5: ACHIEVEMENTS (#achievements)                                -->
+    <!-- VIEW 5: ACHIEVEMENTS (#achievements) / CREATIVE EDITORIAL TIMELINE  -->
     <!-- =================================================================== -->
     <section id="view-achievements" class="page-view hidden">
       <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
@@ -1271,82 +1396,14 @@
       </div>
 
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5">
-
-          <article class="blur-fade md:col-span-7 accent-card bg-ink text-white p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 40ms;">
-            <div class="space-y-5">
-              <span class="pill-tag-dark tabular">2026</span>
-              <div class="space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] leading-tight text-white">
-                  Google Student Ambassador &amp;&nbsp;<span class="italic font-medium text-heroBlue">Trainer</span>
-                </h2>
-                <p class="text-[15.5px] leading-[1.7] text-white/80 max-w-xl">
-                  Represented RMIT Ho Chi Minh City in event coordination and peer training under the Google Student Ambassador Vietnam&nbsp;Program.
-                </p>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-white/15 text-xs uppercase tracking-[0.06em] text-white/60">
-              Google Student Ambassador Vietnam · RMIT&nbsp;HCMC
-            </div>
-          </article>
-
-          <article class="blur-fade md:col-span-5 accent-card bg-tint border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 120ms;">
-            <div class="space-y-5">
-              <span class="pill-tag-accent tabular">2025</span>
-              <div class="space-y-3">
-                <h2 class="text-2xl font-bold tracking-[-0.025em] leading-snug text-ink group-hover:text-heroBlue transition-colors">
-                  Deep Writing Mastery&nbsp;K01
-                </h2>
-                <p class="text-[15px] leading-[1.7] text-body">
-                  Completed intensive editorial writing program at Vũ Trụ&nbsp;Creator.
-                </p>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-line text-xs uppercase tracking-[0.06em] text-muted">
-              Vũ Trụ&nbsp;Creator
-            </div>
-          </article>
-
-          <article class="blur-fade md:col-span-5 accent-card bg-surface border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 180ms;">
-            <div class="space-y-5">
-              <span class="pill-tag-accent">Completed</span>
-              <div class="space-y-3">
-                <h2 class="text-2xl font-bold tracking-[-0.025em] leading-snug text-ink group-hover:text-heroBlue transition-colors">
-                  Facebook Community&nbsp;Building
-                </h2>
-                <p class="text-[15px] leading-[1.7] text-body">
-                  Completed hands-on training focused on how to build, structure, and operate an engaged small community on&nbsp;Facebook.
-                </p>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-line text-xs uppercase tracking-[0.06em] text-muted">
-              Community&nbsp;Operations
-            </div>
-          </article>
-
-          <article class="blur-fade md:col-span-7 accent-card bg-tint border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 240ms;">
-            <div class="space-y-5">
-              <span class="pill-tag-accent">Certified</span>
-              <div class="space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] leading-tight text-ink group-hover:text-heroBlue transition-colors">
-                  IELTS 7.5 &amp; Australian International&nbsp;<span class="italic font-medium text-heroBlue">TESOL</span>
-                </h2>
-                <p class="text-[15.5px] leading-[1.7] text-body max-w-xl">
-                  Bilingual English proficiency and teaching certification for clear cross-market communication, localization, and structured&nbsp;instruction.
-                </p>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-line flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.06em]">
-              <span class="px-3 py-1 rounded-full bg-white border border-line text-ink font-semibold tabular">IELTS 7.5</span>
-              <span class="px-3 py-1 rounded-full bg-white border border-line text-ink font-semibold">AIT TESOL</span>
-            </div>
-          </article>
+        <div class="max-w-6xl mx-auto">
+          <div id="achievements-timeline" class="spine-track space-y-12 md:space-y-16"></div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social)                              -->
+    <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social) / CONSISTENT TIMELINE        -->
     <!-- =================================================================== -->
     <section id="view-social" class="page-view hidden">
       <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
@@ -1366,65 +1423,8 @@
       </div>
 
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5">
-
-          <article class="blur-fade md:col-span-12 accent-card bg-ink text-white p-8 sm:p-10 lg:p-12 group" style="--delay: 40ms;">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-              <div class="lg:col-span-5 space-y-4">
-                <span class="pill-tag-dark tabular">Oct 2024</span>
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] leading-tight text-white">
-                  Guest Speaker: <span class="italic font-medium text-heroBlue">"Podcast for Beginners"</span>&nbsp;Webinar
-                </h2>
-              </div>
-              <div class="lg:col-span-7 space-y-6">
-                <p class="text-[15.5px] leading-[1.72] text-white/80">
-                  Invited by Mrs. Trang Phan for my first guest speaker role to share practical lessons from creating podcasts for beginners. It sharpened how I organize information, present clearly, and respond flexibly to live audience&nbsp;questions.
-                </p>
-                <div class="pt-4 border-t border-white/15 text-xs uppercase tracking-[0.06em] text-white/60">
-                  Invited by Mrs. Trang&nbsp;Phan
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="blur-fade md:col-span-5 accent-card bg-tint border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 120ms;">
-            <div class="space-y-5">
-              <span class="pill-tag-accent tabular">2023 - 2024</span>
-              <div class="space-y-3">
-                <h2 class="text-2xl font-bold tracking-[-0.025em] leading-snug text-ink group-hover:text-heroBlue transition-colors">
-                  English Learner Community &amp;&nbsp;Mentorship
-                </h2>
-                <p class="text-[15px] leading-[1.7] text-body">
-                  Supported English learners on Bino Academy Discord, moderated daily discussions, and built approachable learning habits for Vietnamese&nbsp;students.
-                </p>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-line text-xs uppercase tracking-[0.06em] text-muted">
-              Bino Academy · Discord
-            </div>
-          </article>
-
-          <article class="blur-fade md:col-span-7 accent-card bg-surface border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 180ms;">
-            <div class="space-y-5">
-              <span class="pill-tag-accent tabular">Nov 2019</span>
-              <div class="space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] leading-tight text-ink group-hover:text-heroBlue transition-colors">
-                  Volunteer Tour Guide for Australian&nbsp;<span class="italic font-medium text-heroBlue">Soldiers</span>
-                </h2>
-                <p class="text-[15.5px] leading-[1.7] text-body max-w-xl">
-                  Volunteered to support Australian soldiers during their journey to Trang An, Ninh Binh under the mentorship of Mrs. Trang Phan. Working on the ground built practical presentation skills, effective teamwork, and multitasking that continue to shape how I work inside agency and brand&nbsp;teams.
-                </p>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs uppercase tracking-[0.06em] text-muted">
-              <span>Trang An, Ninh Binh · Mentor: Mrs. Trang&nbsp;Phan</span>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-3 py-1 rounded-full bg-tint border border-line text-ink font-medium">Presentation</span>
-                <span class="px-3 py-1 rounded-full bg-tint border border-line text-ink font-medium">Teamwork</span>
-                <span class="px-3 py-1 rounded-full bg-tint border border-line text-ink font-medium">Multitasking</span>
-              </div>
-            </div>
-          </article>
+        <div class="max-w-6xl mx-auto">
+          <div id="social-timeline" class="spine-track space-y-12 md:space-y-16"></div>
         </div>
       </div>
     </section>
@@ -1598,7 +1598,7 @@
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // 1. RESILIENT IMAGE LOADER (AUTO-CYCLES EXTENSIONS & PATHS)
+    // 1. RESILIENT IMAGE & LOGO LOADERS
     // =========================================================================
     function getImageCandidates(baseName) {
       return [
@@ -1643,6 +1643,38 @@
       }
     }
 
+    function getLogoCandidates(baseName) {
+      return [
+        `images/${baseName}.svg`,
+        `images/${baseName}.png`,
+        `images/${baseName}.webp`,
+        `images/${baseName}.jpg`,
+        `images/${baseName}.PNG`,
+        `Images/${baseName}.svg`,
+        `Images/${baseName}.png`,
+      ];
+    }
+
+    function tryNextLogoSource(imgEl, baseName) {
+      const base = baseName || imgEl.dataset.base;
+      if (!base) return;
+
+      const candidates = getLogoCandidates(base);
+      const currentIdx = parseInt(imgEl.dataset.tryIndex || '0', 10);
+      const nextIdx = currentIdx + 1;
+
+      if (nextIdx < candidates.length) {
+        imgEl.dataset.tryIndex = String(nextIdx);
+        imgEl.src = candidates[nextIdx];
+      } else {
+        imgEl.classList.add('hidden');
+        const wordmark = imgEl.nextElementSibling;
+        if (wordmark) {
+          wordmark.classList.remove('hidden');
+        }
+      }
+    }
+
     // =========================================================================
     // 2. AUTO-FIT EDGE-TO-EDGE HERO HEADLINE
     // =========================================================================
@@ -1673,8 +1705,8 @@
       if (widest <= 0) return;
 
       const rawSize = ((100 * availW) / widest) * 0.992;
-      const vhCap = (window.innerHeight || 900) * 0.255;
-      const clampedSize = Math.max(32, Math.min(rawSize, vhCap, 250));
+      const vhCap = (window.innerHeight || 900) * 0.235;
+      const clampedSize = Math.max(32, Math.min(rawSize, vhCap, 240));
       headline.style.fontSize = `${clampedSize.toFixed(2)}px`;
     }
 
@@ -1688,9 +1720,11 @@
     );
 
     // =========================================================================
-    // 3. ADAPTIVE HEADER & SITE-WIDE BLUR FADE-IN OBSERVER
+    // 3. ADAPTIVE HEADER, BLUR FADE-IN & ANIMATED NUMBER COUNT-UPS
     // =========================================================================
     const siteHeaderEl = document.getElementById('site-header');
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function updateHeaderAppearance() {
       if (!siteHeaderEl) return;
@@ -1712,6 +1746,69 @@
     let blurFadeObserver = null;
     let blurFadeRunId = 0;
 
+    function formatAnimatedNumber(val, decimals, suffix) {
+      const formatted = Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+      return suffix ? `${formatted}${suffix}` : formatted;
+    }
+
+    function runCountUp(el) {
+      if (!el || el.dataset.counted === '1') return;
+      el.dataset.counted = '1';
+
+      const target = parseFloat(el.dataset.target || '0');
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const suffix = el.dataset.suffix || '';
+
+      if (prefersReducedMotion()) {
+        el.textContent = formatAnimatedNumber(target, decimals, suffix);
+        return;
+      }
+
+      const duration = target >= 1000 ? 1250 : 900;
+      const start = performance.now();
+
+      function tick(now) {
+        const raw = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - raw, 3);
+        el.textContent = formatAnimatedNumber(target * eased, decimals, suffix);
+        if (raw < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = formatAnimatedNumber(target, decimals, suffix);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function triggerAnimationsInside(container) {
+      if (!container) return;
+      container.querySelectorAll('.count-up').forEach((numEl) => runCountUp(numEl));
+      container.querySelectorAll('.bar-fill').forEach((bar) => {
+        if (bar.dataset.width) {
+          bar.style.width = bar.dataset.width;
+        }
+      });
+    }
+
+    function resetAnimationsInside(container) {
+      if (!container) return;
+      container.querySelectorAll('.count-up').forEach((numEl) => {
+        numEl.dataset.counted = '0';
+        const decimals = parseInt(numEl.dataset.decimals || '0', 10);
+        const suffix = numEl.dataset.suffix || '';
+        numEl.textContent = prefersReducedMotion()
+          ? formatAnimatedNumber(parseFloat(numEl.dataset.target || '0'), decimals, suffix)
+          : formatAnimatedNumber(0, decimals, suffix);
+      });
+      container.querySelectorAll('.bar-fill').forEach((bar) => {
+        bar.style.width = prefersReducedMotion() ? bar.dataset.width || '0%' : '0%';
+      });
+    }
+
     function observeBlurFadeTargets(container, resetAll = true) {
       if (!container) return;
       const targets = container.querySelectorAll('.blur-fade');
@@ -1719,10 +1816,14 @@
 
       if (resetAll) {
         targets.forEach((el) => el.classList.remove('is-visible'));
+        resetAnimationsInside(container);
       }
 
       if (!('IntersectionObserver' in window)) {
-        targets.forEach((el) => el.classList.add('is-visible'));
+        targets.forEach((el) => {
+          el.classList.add('is-visible');
+          triggerAnimationsInside(el);
+        });
         return;
       }
 
@@ -1737,12 +1838,13 @@
                 entries.forEach((entry) => {
                   if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
+                    triggerAnimationsInside(entry.target);
                     observer.unobserve(entry.target);
                   }
                 });
               },
               {
-                threshold: 0.02,
+                threshold: 0.04,
                 rootMargin: '0px 0px -12px 0px',
               }
             );
@@ -1857,10 +1959,20 @@
         current: true,
         url: 'https://adjunctintelligence.com',
         imageBase: 'exp-adjunct',
-        floatTag: 'Season 3 · 30 Episodes',
+        floatTag: '63,778 Views · 671.9 Hrs',
         summary:
-          'Partnered with Adjunct Intelligence on end-to-end post-production per SOP and Season 3 (30 episodes) via Notion. <strong>Integrated Gemini</strong> to script short clips, hooks, captions, and AI visual B-roll&nbsp;prompts.',
+          'I help AI &amp; higher-education podcasts reach <strong>63,778 YouTube views</strong>, <strong>671.9 watch hours</strong>, and <strong>3,840 podcast downloads</strong> through Gemini-assisted clipping, hook scripting, and end-to-end post-production across Season 3 (30&nbsp;episodes).',
         tools: ['Gemini Workflows', 'Notion SOPs', 'Premiere Pro', 'Short-Form Clips', 'AI B-Roll'],
+        metrics: {
+          statement:
+            'I help AI &amp; higher-education podcasts reach 63,778 YouTube views, 671.9 watch hours, and 3,840 podcast downloads through Gemini-assisted clipping, hook scripting, and end-to-end&nbsp;post-production.',
+          periodLabel: 'Apr 7 - Dec 27, 2026 · YouTube Studio & Buzzsprout',
+          items: [
+            { target: 63778, decimals: 0, label: 'YouTube Views', splitLabel: 'Shorts brought', splitPct: 85 },
+            { target: 671.9, decimals: 1, label: 'Hours Watched', splitLabel: 'Full episodes held', splitPct: 74 },
+            { target: 3840, decimals: 0, label: 'Podcast Downloads', splitLabel: 'Buzzsprout total', splitPct: null },
+          ],
+        },
         collaboration: {
           context:
             'A 30-episode Season 3 podcast focused on AI in higher education needed long-form technical discussions converted into accessible, visually engaging social&nbsp;clips.',
@@ -1930,7 +2042,7 @@
         location: 'Ho Chi Minh City',
         type: 'Internship',
         current: false,
-        url: '',
+        url: 'https://www.facebook.com/ninagroup.company',
         imageBase: 'exp-nina',
         floatTag: 'Studio & On-Set BTS',
         summary:
@@ -1998,7 +2110,146 @@
     ];
 
     // =========================================================================
-    // 6. HASH ROUTER (7 MAIN VIEWS + #collab/:id)
+    // 6. ACHIEVEMENTS & SOCIAL TIMELINE DATA
+    // =========================================================================
+    const achievementMilestones = [
+      {
+        marker: '2026',
+        highlight: true,
+        title: 'Google Student Ambassador &amp;&nbsp;<span class="italic font-medium text-heroBlue">Trainer</span>',
+        desc: 'Represented RMIT Ho Chi Minh City in event coordination and peer training under the Google Student Ambassador Vietnam&nbsp;Program.',
+        meta: 'Google Student Ambassador Vietnam · RMIT HCMC',
+        tags: [],
+      },
+      {
+        marker: '2025',
+        highlight: false,
+        title: 'Deep Writing Mastery&nbsp;K01',
+        desc: 'Completed intensive editorial writing program at Vũ Trụ&nbsp;Creator.',
+        meta: 'Vũ Trụ Creator',
+        tags: [],
+      },
+      {
+        marker: 'Course',
+        highlight: false,
+        title: 'Facebook Community&nbsp;Building',
+        desc: 'Completed hands-on training focused on how to build, structure, and operate an engaged small community on&nbsp;Facebook.',
+        meta: 'Community Operations',
+        tags: [],
+      },
+      {
+        marker: 'Certified',
+        highlight: false,
+        title: 'IELTS 7.5 &amp; Australian International&nbsp;<span class="italic font-medium text-heroBlue">TESOL</span>',
+        desc: 'Bilingual English proficiency and teaching certification for clear cross-market communication, localization, and structured&nbsp;instruction.',
+        meta: '',
+        tags: ['IELTS 7.5', 'AIT TESOL'],
+      },
+    ];
+
+    const socialMilestones = [
+      {
+        marker: 'Oct 2024',
+        highlight: true,
+        title: 'Guest Speaker: <span class="italic font-medium text-heroBlue">"Podcast for Beginners"</span>&nbsp;Webinar',
+        desc: 'Invited by Mrs. Trang Phan for my first guest speaker role to share practical lessons from creating podcasts for beginners. It sharpened how I organize information, present clearly, and respond flexibly to live audience&nbsp;questions.',
+        meta: 'Invited by Mrs. Trang Phan',
+        tags: [],
+      },
+      {
+        marker: '2023 - 2024',
+        highlight: false,
+        title: 'English Learner Community &amp;&nbsp;Mentorship',
+        desc: 'Supported English learners on Bino Academy Discord, moderated daily discussions, and built approachable learning habits for Vietnamese&nbsp;students.',
+        meta: 'Bino Academy · Discord',
+        tags: [],
+      },
+      {
+        marker: 'Nov 2019',
+        highlight: false,
+        title: 'Volunteer Tour Guide for Australian&nbsp;<span class="italic font-medium text-heroBlue">Soldiers</span>',
+        desc: 'Volunteered to support Australian soldiers during their journey to Trang An, Ninh Binh under the mentorship of Mrs. Trang Phan. Working on the ground built practical presentation skills, effective teamwork, and multitasking that continue to shape how I work inside agency and brand&nbsp;teams.',
+        meta: 'Trang An, Ninh Binh · Mentor: Mrs. Trang Phan',
+        tags: ['Presentation', 'Teamwork', 'Multitasking'],
+      },
+    ];
+
+    function renderEditorialSpineTimeline(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = items
+        .map((item, idx) => {
+          const isLeft = idx % 2 === 0;
+          const tagsHtml = item.tags.length
+            ? `<div class="flex flex-wrap gap-1.5 pt-2">
+                ${item.tags
+                  .map(
+                    (t) =>
+                      `<span class="px-3 py-1 rounded-full bg-surface border border-line text-xs font-medium text-ink">${t}</span>`
+                  )
+                  .join('')}
+              </div>`
+            : '';
+
+          const cardClass = item.highlight
+            ? 'accent-card bg-ink text-white p-7 sm:p-9 space-y-4'
+            : 'accent-card bg-tint border border-line p-7 sm:p-9 space-y-4';
+
+          const descClass = item.highlight ? 'text-white/80' : 'text-body';
+          const metaClass = item.highlight ? 'text-white/55 border-white/15' : 'text-muted border-line';
+          const numStr = String(idx + 1).padStart(2, '0');
+
+          return `
+            <article class="spine-row blur-fade relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-12 items-center pl-10 md:pl-0" style="--delay: ${idx * 90}ms;">
+              <!-- Center Timeline Node -->
+              <span class="spine-node-dot ${
+                item.highlight
+                  ? 'bg-heroBlue ring-4 ring-white timeline-dot-current'
+                  : 'bg-white border-2 border-ink'
+              }"></span>
+
+              <!-- Marker Side (Oversized Editorial Date/Status) -->
+              <div class="md:col-span-6 ${
+                isLeft ? 'md:order-1 md:text-right md:pr-10' : 'md:order-2 md:text-left md:pl-10'
+              }">
+                <span class="block text-xs font-semibold uppercase tracking-[0.12em] text-heroBlue tabular">${numStr}</span>
+                <div class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.04em] ${
+                  item.highlight ? 'text-ink' : 'text-ink/80'
+                } tabular leading-none mt-1">
+                  ${item.marker}
+                </div>
+              </div>
+
+              <!-- Content Card Side -->
+              <div class="md:col-span-6 ${isLeft ? 'md:order-2 md:pl-6' : 'md:order-1 md:pr-6'}">
+                <div class="${cardClass}">
+                  <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.025em] leading-snug ${
+                    item.highlight ? 'text-white' : 'text-ink'
+                  }">
+                    ${item.title}
+                  </h2>
+                  <p class="text-[15px] leading-[1.7] ${descClass}">
+                    ${item.desc}
+                  </p>
+                  ${
+                    item.meta || tagsHtml
+                      ? `<div class="pt-4 border-t ${metaClass} space-y-2">
+                          ${item.meta ? `<div class="text-xs uppercase tracking-[0.06em]">${item.meta}</div>` : ''}
+                          ${tagsHtml}
+                        </div>`
+                      : ''
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // 7. HASH ROUTER (7 MAIN VIEWS + #collab/:id)
     // =========================================================================
     const ROUTES = ['home', 'about', 'experience', 'skills', 'achievements', 'social', 'contact'];
     const ROUTE_LABELS = {
@@ -2112,7 +2363,7 @@
     });
 
     // =========================================================================
-    // 7. MOBILE MENU TOGGLE
+    // 8. MOBILE MENU TOGGLE
     // =========================================================================
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileNav = document.getElementById('mobile-nav');
@@ -2131,22 +2382,22 @@
     }
 
     // =========================================================================
-    // 8. PARTNER SLIDING RAIL (WHITE ON BLACK WITH HERO LIGHT BLUE SLASH)
+    // 9. HERO LOGO SLIDING RAIL (SOFT EDGES, SLOW SMOOTH SCROLL, LOGO SUPPORT)
     // =========================================================================
     const marqueePartners = [
-      { name: 'Advant Labs', targetId: 'advant', slide: 0 },
-      { name: 'Song Saa Private Island', targetId: 'advant', slide: 0 },
-      { name: 'InterContinental Ishigaki', targetId: 'advant', slide: 0 },
-      { name: 'Six Senses Shaharut', targetId: 'advant', slide: 0 },
-      { name: "Cottar's Safaris", targetId: 'advant', slide: 0 },
-      { name: 'OxyFi', targetId: 'advant', slide: 1 },
-      { name: 'TDStamp', targetId: 'advant', slide: 2 },
-      { name: 'EDUCAP | AIT TESOL', targetId: 'educap', slide: 0 },
-      { name: 'Adjunct Intelligence', targetId: 'adjunct', slide: 0 },
-      { name: 'Brooklyn Kể Chuyện', targetId: 'brooklyn', slide: 0 },
-      { name: 'NINA Group', targetId: 'nina', slide: 0 },
-      { name: 'Bino Chém Tiếng Anh', targetId: 'bino', slide: 0 },
-      { name: 'E-Future', targetId: 'efuture', slide: 0 },
+      { name: 'Advant Labs', logoBase: 'logo-advant', targetId: 'advant', slide: 0 },
+      { name: 'Song Saa Private Island', logoBase: 'logo-songsaa', targetId: 'advant', slide: 0 },
+      { name: 'InterContinental Ishigaki', logoBase: 'logo-ishigaki', targetId: 'advant', slide: 0 },
+      { name: 'Six Senses Shaharut', logoBase: 'logo-sixsenses', targetId: 'advant', slide: 0 },
+      { name: "Cottar's Safaris", logoBase: 'logo-cottars', targetId: 'advant', slide: 0 },
+      { name: 'OxyFi', logoBase: 'logo-oxyfi', targetId: 'advant', slide: 1 },
+      { name: 'TDStamp', logoBase: 'logo-tdstamp', targetId: 'advant', slide: 2 },
+      { name: 'EDUCAP | AIT TESOL', logoBase: 'logo-educap', targetId: 'educap', slide: 0 },
+      { name: 'Adjunct Intelligence', logoBase: 'logo-adjunct', targetId: 'adjunct', slide: 0 },
+      { name: 'Brooklyn Kể Chuyện', logoBase: 'logo-brooklyn', targetId: 'brooklyn', slide: 0 },
+      { name: 'NINA Group', logoBase: 'logo-nina', targetId: 'nina', slide: 0 },
+      { name: 'Bino Chém Tiếng Anh', logoBase: 'logo-bino', targetId: 'bino', slide: 0 },
+      { name: 'E-Future', logoBase: 'logo-efuture', targetId: 'efuture', slide: 0 },
     ];
 
     function renderPartnerMarquee() {
@@ -2157,15 +2408,25 @@
         marqueePartners
           .map(
             (item) => `
-          <div class="inline-flex items-center shrink-0">
+          <div class="inline-flex items-center shrink-0 px-8 sm:px-12">
             <button
               type="button"
               onclick="openCollaboration('${item.targetId}', ${item.slide})"
-              class="text-xs sm:text-sm font-medium tracking-[0.07em] uppercase text-white/90 hover:text-heroBlue transition-colors px-5 sm:px-7 whitespace-nowrap cursor-pointer"
+              class="partner-logo-btn inline-flex items-center justify-center cursor-pointer group"
+              aria-label="View collaboration with ${item.name}"
             >
-              ${item.name}
+              <img
+                src="images/${item.logoBase}.svg"
+                data-base="${item.logoBase}"
+                data-try-index="0"
+                alt="${item.name} logo"
+                class="partner-logo-img block"
+                onerror="tryNextLogoSource(this, '${item.logoBase}')"
+              />
+              <span class="hidden text-sm sm:text-base font-semibold tracking-[-0.02em] text-ink/75 group-hover:text-heroBlue transition-colors whitespace-nowrap">
+                ${item.name}
+              </span>
             </button>
-            <span class="text-heroBlue font-semibold text-xs select-none" aria-hidden="true">/</span>
           </div>
         `
           )
@@ -2175,35 +2436,35 @@
     }
 
     // =========================================================================
-    // 9. HOME CAPABILITIES
+    // 10. HOME CAPABILITIES
     // =========================================================================
     const capabilities = [
       {
         num: '01',
         label: 'SOCIAL STRATEGY',
         title: 'Social Strategy & Channel Systems',
-        desc: 'Multi-channel calendars, audience-backed content pillars, VI/EN localization, and analytics reviews that turn inconsistent posting into reliable growth.',
+        desc: 'Calendars, VI/EN copy, and analytics reviews on Meta, TikTok, and YouTube.',
         tools: ['Meta Business Suite', 'TikTok Studio', 'YouTube Studio', 'Notion SOPs'],
       },
       {
         num: '02',
         label: 'BRAND COPYWRITING',
         title: 'Sharp Human Copywriting',
-        desc: 'Editorial captions, SEO blogs, Mailchimp and WordPress newsletters, short-form scripts, and UX microcopy written with clarity and zero generic filler.',
+        desc: 'Captions, SEO blogs, emails, short-form scripts, and UX copy that sound real.',
         tools: ['Editorial Voice', 'SEO Blogs', 'Mailchimp', 'WordPress'],
       },
       {
         num: '03',
         label: 'PAID AD CREATIVES',
-        title: 'Paid Ad Creatives & Audits',
-        desc: 'Full fanpage audits, positioning refreshes, and performance creative decks built for Meta and Google Ads across B2B, fintech, and hospitality.',
+        title: 'Paid Ads & Channel Audits',
+        desc: 'Meta and Google ad decks, full page audits, and sharper brand positioning.',
         tools: ['Fanpage Audits', 'Meta Ads', 'Google Ads', 'Positioning Decks'],
       },
       {
         num: '04',
         label: 'AI VISUAL WORKFLOWS',
-        title: 'AI-Assisted Visual Production',
-        desc: 'Repeatable AI image and video prompting workflows that protect brand consistency when real footage is scarce, paired with hands-on video editing.',
+        title: 'AI Visuals & Editing',
+        desc: 'Consistent AI image and video prompts, plus edits in Canva, CapCut, and Premiere.',
         tools: ['Gemini Workflows', 'AI Prompting', 'CapCut', 'Premiere Pro'],
       },
     ];
@@ -2253,7 +2514,7 @@
     }
 
     // =========================================================================
-    // 10. VISUAL CAREER TIMELINE & EXPERIENCES LIST
+    // 11. VISUAL CAREER TIMELINE & EXPERIENCES LIST
     // =========================================================================
     const expTypes = ['All', 'Full-time', 'Freelance / Part-time', 'Internship'];
     let activeExpFilter = 'All';
@@ -2437,7 +2698,7 @@
     }
 
     // =========================================================================
-    // 11. OUR COLLABORATIONS DETAIL VIEW (SINGLE PAGE + ADVANT CAROUSEL)
+    // 12. OUR COLLABORATIONS DETAIL VIEW (WITH ANIMATED METRICS & CAROUSEL)
     // =========================================================================
     function renderCollaborationView(partnerId) {
       const root = document.getElementById('collab-root');
@@ -2470,6 +2731,46 @@
             `<span class="px-3 py-1 rounded-full bg-tint border border-line text-xs font-medium text-ink">${t}</span>`
         )
         .join('');
+
+      const metricsBannerHtml = item.metrics
+        ? `
+          <div class="blur-fade bg-ink text-white p-7 sm:p-10 space-y-8" style="--delay: 60ms;">
+            <div class="space-y-2 border-b border-white/15 pb-6">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue">${item.metrics.periodLabel}</span>
+              <p class="text-xl sm:text-2xl font-semibold leading-[1.38] tracking-[-0.02em] text-white">
+                ${item.metrics.statement}
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+              ${item.metrics.items
+                .map(
+                  (m, mIdx) => `
+                <div class="space-y-2.5">
+                  <div class="text-4xl sm:text-5xl font-bold tracking-[-0.04em] ${mIdx === 1 ? 'text-heroBlue' : 'text-white'} tabular">
+                    <span class="count-up" data-target="${m.target}" data-decimals="${m.decimals}">0</span>
+                  </div>
+                  <p class="text-sm font-medium text-white/90">${m.label}</p>
+                  ${
+                    m.splitPct !== null
+                      ? `<div class="space-y-1.5 pt-1">
+                          <div class="flex items-center justify-between text-xs text-white/65 tabular">
+                            <span>${m.splitLabel}</span>
+                            <span class="${mIdx === 0 ? 'text-heroBlue' : 'text-white'} font-semibold">${m.splitPct}%</span>
+                          </div>
+                          <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                            <div class="bar-fill h-full ${mIdx === 0 ? 'bg-heroBlue' : 'bg-white'} rounded-full" data-width="${m.splitPct}%"></div>
+                          </div>
+                        </div>`
+                      : `<p class="text-xs text-white/55 pt-1">${m.splitLabel}</p>`
+                  }
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+        : '';
 
       const rightPanelHtml = isAgency
         ? `
@@ -2544,7 +2845,9 @@
         </div>
 
         <div class="bg-tint py-16 sm:py-20 px-5 sm:px-8">
-          <div class="max-w-7xl mx-auto space-y-12">
+          <div class="max-w-7xl mx-auto space-y-10">
+            ${metricsBannerHtml}
+
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
               <div class="blur-fade lg:col-span-5 space-y-8" style="--delay: 80ms;">
@@ -2702,7 +3005,7 @@
     });
 
     // =========================================================================
-    // 12. SKILLS VIEW: COPYWRITING SPOTLIGHT
+    // 13. SKILLS VIEW: COPYWRITING SPOTLIGHT
     // =========================================================================
     const copySamples = [
       {
@@ -2828,7 +3131,7 @@
     }
 
     // =========================================================================
-    // 13. CONTACT: COPY EMAIL & PHONE UTILITIES
+    // 14. CONTACT: COPY EMAIL & PHONE UTILITIES
     // =========================================================================
     function copyTextWithFeedback(textToCopy, btnId, defaultLabel) {
       const btn = document.getElementById(btnId);
@@ -2879,7 +3182,7 @@
     }
 
     // =========================================================================
-    // 14. INITIALIZE APPLICATION
+    // 15. INITIALIZE APPLICATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       renderPartnerMarquee();
@@ -2887,6 +3190,8 @@
       renderCareerTimeline();
       renderExpFilters();
       renderExperiences();
+      renderEditorialSpineTimeline('achievements-timeline', achievementMilestones);
+      renderEditorialSpineTimeline('social-timeline', socialMilestones);
       renderCopySamples();
       const parsed = parseHashRoute();
       navigateTo(parsed.route, false, parsed.collabId);
