@@ -9,6 +9,14 @@
     content="Scroll-stopping is still a human job. Hi, I'm Dat Nguyen (Darwin), a social & content strategist."
   />
 
+  <!-- Typography: Inter (Full Weight + Italic Support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&display=swap"
+    rel="stylesheet"
+  />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -17,18 +25,19 @@
       theme: {
         extend: {
           colors: {
-            sky: '#1F93E0',
-            skyDeep: '#167CC2',
-            skyMid: '#5BB4F0',
-            skySoft: '#9ED4FA',
-            skyLine: '#D6EEFD',
-            skyTint: '#F3FAFF',
+            ink: '#0A0A0A',
+            inkSoft: '#18181B',
+            body: '#3F3F46',
+            muted: '#71717A',
+            line: '#E4E4E7',
+            tint: '#F7F7F8',
             surface: '#FFFFFF',
+            heroBlue: '#1F93E0',
           },
           fontFamily: {
-            sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
-            serif: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
-            mono: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
         },
       },
@@ -37,13 +46,14 @@
 
   <style>
     :root {
-      --sky: #1F93E0;
-      --sky-deep: #167CC2;
-      --sky-mid: #5BB4F0;
-      --sky-soft: #9ED4FA;
-      --sky-line: #D6EEFD;
-      --sky-tint: #F3FAFF;
+      --ink: #0A0A0A;
+      --body: #3F3F46;
+      --muted: #71717A;
+      --line: #E4E4E7;
+      --line-dark: rgba(255, 255, 255, 0.16);
+      --tint: #F7F7F8;
       --white: #FFFFFF;
+      --hero-blue: #1F93E0;
       --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -54,7 +64,7 @@
     input,
     textarea,
     select {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     html {
@@ -65,7 +75,7 @@
 
     body {
       background-color: var(--white);
-      color: var(--sky-deep);
+      color: var(--ink);
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -90,7 +100,7 @@
     }
 
     /* ======================================================================= */
-    /* ADAPTIVE HEADER (PURE LIGHT BLUE OVER HERO, CRISP WHITE ON SCROLL)      */
+    /* ADAPTIVE FIXED HEADER (WHITE OVER LIGHT HERO, BLACK OVER DARK HERO)     */
     /* ======================================================================= */
     .site-header {
       position: fixed;
@@ -98,47 +108,54 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background-color: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--sky-line);
+      background-color: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       transition: background-color 0.25s var(--ease-settle), border-color 0.25s var(--ease-settle);
     }
 
-    .site-header.is-over-blue {
-      background-color: var(--sky);
+    .site-header.is-home-top {
+      background-color: var(--white);
       border-bottom-color: transparent;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
 
+    .site-header.is-over-dark {
+      background-color: var(--ink);
+      border-bottom-color: var(--line-dark);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
     .header-brand {
-      color: var(--sky);
+      color: var(--ink);
       transition: color 0.2s ease;
     }
 
-    .site-header.is-over-blue .header-brand {
+    .site-header.is-over-dark .header-brand {
       color: var(--white);
     }
 
     .nav-link {
       position: relative;
-      color: var(--sky-deep);
+      color: var(--muted);
       padding: 6px 0;
-      transition: color 0.18s var(--ease-settle), opacity 0.18s var(--ease-settle);
+      transition: color 0.18s var(--ease-settle);
     }
 
     .nav-link:hover,
     .nav-link.is-active {
-      color: var(--sky);
+      color: var(--ink);
     }
 
-    .site-header.is-over-blue .nav-link {
-      color: rgba(255, 255, 255, 0.84);
+    .site-header.is-over-dark .nav-link {
+      color: rgba(255, 255, 255, 0.68);
     }
 
-    .site-header.is-over-blue .nav-link:hover,
-    .site-header.is-over-blue .nav-link.is-active {
+    .site-header.is-over-dark .nav-link:hover,
+    .site-header.is-over-dark .nav-link.is-active {
       color: var(--white);
     }
 
@@ -149,14 +166,10 @@
       right: 0;
       bottom: 0;
       height: 1.5px;
-      background-color: var(--sky);
+      background-color: var(--hero-blue);
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.22s var(--ease-settle);
-    }
-
-    .site-header.is-over-blue .nav-link::after {
-      background-color: var(--white);
     }
 
     .nav-link:hover::after,
@@ -165,42 +178,41 @@
     }
 
     .nav-link.is-active {
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .header-cta {
-      color: var(--sky);
-      transition: opacity 0.18s var(--ease-settle), color 0.18s var(--ease-settle);
+      color: var(--ink);
+      transition: color 0.18s var(--ease-settle);
     }
 
     .header-cta:hover {
-      color: var(--sky-deep);
+      color: var(--hero-blue);
     }
 
-    .site-header.is-over-blue .header-cta {
+    .site-header.is-over-dark .header-cta {
       color: var(--white);
     }
 
-    .site-header.is-over-blue .header-cta:hover {
-      opacity: 0.78;
-      color: var(--white);
+    .site-header.is-over-dark .header-cta:hover {
+      color: var(--hero-blue);
     }
 
     .mobile-toggle-btn {
-      border: 1px solid var(--sky-soft);
-      color: var(--sky);
+      border: 1px solid var(--line);
+      color: var(--ink);
     }
 
     .mobile-toggle-btn span {
-      background-color: var(--sky);
+      background-color: var(--ink);
     }
 
-    .site-header.is-over-blue .mobile-toggle-btn {
-      border-color: rgba(255, 255, 255, 0.6);
+    .site-header.is-over-dark .mobile-toggle-btn {
+      border-color: rgba(255, 255, 255, 0.35);
       color: var(--white);
     }
 
-    .site-header.is-over-blue .mobile-toggle-btn span {
+    .site-header.is-over-dark .mobile-toggle-btn span {
       background-color: var(--white);
     }
 
@@ -210,12 +222,12 @@
     .hero-fit-line {
       display: inline-block;
       white-space: nowrap;
-      letter-spacing: -0.045em;
+      letter-spacing: -0.05em;
       line-height: 0.96;
     }
 
     /* ======================================================================= */
-    /* BUTTONS, PILLS & MICRO-INTERACTIONS (STRICTLY LIGHT BLUE & WHITE)       */
+    /* BUTTONS, PILLS & MICRO-INTERACTIONS (B&W + HERO LIGHT BLUE ACCENT)      */
     /* ======================================================================= */
     .btn-solid-white {
       display: inline-flex;
@@ -224,15 +236,16 @@
       gap: 0.5rem;
       border-radius: 9999px;
       background-color: var(--white);
-      color: var(--sky);
+      color: var(--ink);
       border: 1.5px solid var(--white);
-      transition: background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle), transform 0.15s var(--ease-settle);
+      transition: background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle), transform 0.15s var(--ease-settle);
       cursor: pointer;
     }
 
     .btn-solid-white:hover {
-      background-color: var(--sky-tint);
-      color: var(--sky-deep);
+      background-color: var(--hero-blue);
+      color: var(--white);
+      border-color: var(--hero-blue);
       transform: translateY(-1px);
     }
 
@@ -244,53 +257,52 @@
       border-radius: 9999px;
       background-color: transparent;
       color: var(--white);
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       transition: background-color 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle), transform 0.15s var(--ease-settle);
       cursor: pointer;
     }
 
     .btn-outline-white:hover {
-      background-color: rgba(255, 255, 255, 0.16);
-      border-color: var(--white);
+      border-color: var(--hero-blue);
+      background-color: var(--hero-blue);
       transform: translateY(-1px);
     }
 
-    .btn-sky {
+    .btn-ink {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
       border-radius: 9999px;
-      background-color: var(--sky);
+      background-color: var(--ink);
       color: var(--white);
-      border: 1.5px solid var(--sky);
+      border: 1.5px solid var(--ink);
       transition: background-color 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle), transform 0.15s var(--ease-settle);
       cursor: pointer;
     }
 
-    .btn-sky:hover {
-      background-color: var(--sky-deep);
-      border-color: var(--sky-deep);
+    .btn-ink:hover {
+      background-color: var(--hero-blue);
+      border-color: var(--hero-blue);
       transform: translateY(-1px);
     }
 
-    .btn-outline-sky {
+    .btn-outline-ink {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
       border-radius: 9999px;
       background-color: var(--white);
-      color: var(--sky);
-      border: 1px solid var(--sky-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
       transition: border-color 0.18s var(--ease-settle), background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle), transform 0.15s var(--ease-settle);
       cursor: pointer;
     }
 
-    .btn-outline-sky:hover {
-      border-color: var(--sky);
-      background-color: var(--sky-tint);
-      color: var(--sky-deep);
+    .btn-outline-ink:hover {
+      border-color: var(--hero-blue);
+      color: var(--hero-blue);
       transform: translateY(-1px);
     }
 
@@ -299,25 +311,39 @@
       align-items: center;
       padding: 4px 12px;
       border-radius: 9999px;
-      border: 1px solid var(--sky-soft);
+      border: 1px solid var(--line);
       background-color: var(--white);
-      color: var(--sky);
+      color: var(--ink);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
-    .pill-tag-blue {
+    .pill-tag-accent {
       display: inline-flex;
       align-items: center;
       padding: 4px 12px;
       border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      background-color: transparent;
-      color: var(--white);
+      border: 1px solid rgba(31, 147, 224, 0.35);
+      background-color: var(--white);
+      color: var(--hero-blue);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pill-tag-dark {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background-color: transparent;
+      color: var(--hero-blue);
+      font-size: 11px;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -330,8 +356,8 @@
     .group:hover .arrow-glide,
     .btn-solid-white:hover .arrow-glide,
     .btn-outline-white:hover .arrow-glide,
-    .btn-sky:hover .arrow-glide,
-    .btn-outline-sky:hover .arrow-glide {
+    .btn-ink:hover .arrow-glide,
+    .btn-outline-ink:hover .arrow-glide {
       transform: translateX(4px);
     }
 
@@ -339,15 +365,15 @@
     /* MINDMAP & TIMELINE VISUAL ELEMENTS                                      */
     /* ======================================================================= */
     .mindmap-path {
-      stroke: var(--sky-line);
+      stroke: var(--line);
       stroke-width: 1.5;
       fill: none;
       transition: stroke 0.25s var(--ease-settle), stroke-width 0.25s var(--ease-settle);
     }
 
     .mindmap-path.is-highlighted {
-      stroke: var(--sky);
-      stroke-width: 2.5;
+      stroke: var(--hero-blue);
+      stroke-width: 2.25;
     }
 
     .mindmap-node {
@@ -355,14 +381,14 @@
     }
 
     .mindmap-node.is-highlighted {
-      border-color: var(--sky);
-      background-color: var(--sky-tint);
+      border-color: var(--hero-blue);
+      background-color: var(--tint);
       transform: translateY(-2px);
     }
 
     @keyframes pulseRing {
       0% {
-        box-shadow: 0 0 0 0 rgba(31, 147, 224, 0.42);
+        box-shadow: 0 0 0 0 rgba(31, 147, 224, 0.45);
       }
       70% {
         box-shadow: 0 0 0 8px rgba(31, 147, 224, 0);
@@ -414,12 +440,12 @@
 
     .float-card {
       background-color: var(--white);
-      border: 1px solid var(--sky-soft);
+      border: 1px solid var(--line);
     }
 
     .float-card-tint {
-      background-color: var(--sky-tint);
-      border: 1px solid var(--sky-soft);
+      background-color: var(--tint);
+      border: 1px solid var(--line);
     }
 
     /* Continuous Infinite Partner Marquee */
@@ -450,30 +476,26 @@
       }
     }
 
-    /* Top Sweep on Cards */
-    .sky-card {
+    /* Top Accent Sweep on Cards */
+    .accent-card {
       position: relative;
       overflow: hidden;
       transition: border-color 0.22s var(--ease-settle), background-color 0.22s var(--ease-settle);
     }
 
-    .sky-card::before {
+    .accent-card::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
       width: 0%;
       height: 2.5px;
-      background-color: var(--sky);
+      background-color: var(--hero-blue);
       transition: width 0.35s var(--ease-settle);
       z-index: 2;
     }
 
-    .sky-card.sky-card-blue::before {
-      background-color: var(--white);
-    }
-
-    .sky-card:hover::before {
+    .accent-card:hover::before {
       width: 100%;
     }
 
@@ -491,12 +513,12 @@
       top: 0;
       bottom: 0;
       width: 2px;
-      background-color: var(--sky-line);
+      background-color: var(--line);
       transition: background-color 0.2s var(--ease-settle), width 0.2s var(--ease-settle);
     }
 
     .cap-row.is-active::before {
-      background-color: var(--sky);
+      background-color: var(--hero-blue);
       width: 5px;
     }
 
@@ -573,29 +595,29 @@
 
     a:focus-visible,
     button:focus-visible {
-      outline: 2px solid var(--sky);
+      outline: 2px solid var(--hero-blue);
       outline-offset: 2px;
     }
   </style>
 </head>
-<body class="bg-surface text-skyDeep min-h-screen flex flex-col selection:bg-sky selection:text-white">
+<body class="bg-surface text-ink min-h-screen flex flex-col selection:bg-heroBlue selection:text-white">
 
   <!-- ===================================================================== -->
   <!-- MINIMALIST FULL-WIDTH FIXED HEADER                                    -->
   <!-- ===================================================================== -->
-  <header id="site-header" class="site-header is-over-blue">
+  <header id="site-header" class="site-header is-home-top">
     <div class="w-full px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center shrink-0">
         <a
           href="#home"
           onclick="navigateTo('home'); return false;"
-          class="header-brand font-bold text-sm sm:text-base tracking-[-0.02em]"
+          class="header-brand font-bold text-sm sm:text-base tracking-[-0.03em]"
         >
-          Darwin
+          Darwin<span class="text-heroBlue">.</span>
         </a>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-[0.01em]" aria-label="Primary Navigation">
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-[-0.01em]" aria-label="Primary Navigation">
         <a href="#about" data-route="about" onclick="navigateTo('about'); return false;" class="nav-link">About</a>
         <a href="#experience" data-route="experience" onclick="navigateTo('experience'); return false;" class="nav-link">Experiences</a>
         <a href="#skills" data-route="skills" onclick="navigateTo('skills'); return false;" class="nav-link">Skills</a>
@@ -608,7 +630,7 @@
           href="#contact"
           data-route="contact"
           onclick="navigateTo('contact'); return false;"
-          class="header-cta hidden sm:inline-flex items-center text-xs sm:text-sm font-bold tracking-[-0.01em]"
+          class="header-cta hidden sm:inline-flex items-center text-xs sm:text-sm font-semibold tracking-[-0.01em]"
         >
           Get in Touch
         </a>
@@ -628,20 +650,20 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav" class="hidden lg:hidden bg-surface border-t border-skyLine">
-      <nav class="w-full px-5 py-5 flex flex-col gap-1 text-xs font-medium uppercase tracking-[0.06em] text-skyDeep" aria-label="Mobile Navigation">
-        <a href="#home" data-mobile-route="home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyLine hover:text-sky">Home</a>
-        <a href="#about" data-mobile-route="about" onclick="navigateTo('about'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyLine hover:text-sky">About</a>
-        <a href="#experience" data-mobile-route="experience" onclick="navigateTo('experience'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyLine hover:text-sky">Experiences</a>
-        <a href="#skills" data-mobile-route="skills" onclick="navigateTo('skills'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyLine hover:text-sky">Skills</a>
-        <a href="#achievements" data-mobile-route="achievements" onclick="navigateTo('achievements'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyLine hover:text-sky">Achievements</a>
-        <a href="#social" data-mobile-route="social" onclick="navigateTo('social'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyLine hover:text-sky">Social Contributions</a>
-        <a href="#contact" data-mobile-route="contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-skyLine hover:text-sky">Get in Touch</a>
+    <div id="mobile-nav" class="hidden lg:hidden bg-surface border-t border-line">
+      <nav class="w-full px-5 py-5 flex flex-col gap-1 text-xs font-medium uppercase tracking-[0.06em] text-body" aria-label="Mobile Navigation">
+        <a href="#home" data-mobile-route="home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Home</a>
+        <a href="#about" data-mobile-route="about" onclick="navigateTo('about'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">About</a>
+        <a href="#experience" data-mobile-route="experience" onclick="navigateTo('experience'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Experiences</a>
+        <a href="#skills" data-mobile-route="skills" onclick="navigateTo('skills'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Skills</a>
+        <a href="#achievements" data-mobile-route="achievements" onclick="navigateTo('achievements'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Achievements</a>
+        <a href="#social" data-mobile-route="social" onclick="navigateTo('social'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Social Contributions</a>
+        <a href="#contact" data-mobile-route="contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Get in Touch</a>
         <a
           href="https://drive.google.com/drive/folders/1vZr9IrxWe00qK8VnG7dNX_yFeyD9RfUe"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-3 text-center rounded-full bg-sky text-white py-3 px-4 font-bold hover:bg-skyDeep transition-colors"
+          class="mt-3 text-center rounded-full bg-ink text-white py-3 px-4 font-semibold hover:bg-heroBlue transition-colors"
         >
           View / Download CV ↗
         </a>
@@ -659,87 +681,87 @@
     <!-- =================================================================== -->
     <section id="view-home" class="page-view hidden">
 
-      <!-- PURE MINIMALIST EDGE-TO-EDGE LIGHT BLUE HERO (ONLY 2 SENTENCES) -->
-      <div class="w-full min-h-[100dvh] pt-16 bg-sky text-white flex flex-col justify-end pb-14 sm:pb-20 lg:pb-24 overflow-hidden">
+      <!-- PURE MINIMALIST WHITE & BLACK HERO WITH HERO LIGHT BLUE ACCENT -->
+      <div class="w-full min-h-[100dvh] pt-16 bg-surface text-ink flex flex-col justify-end pb-14 sm:pb-20 lg:pb-24 overflow-hidden">
         <div id="hero-fit-stage" class="w-full px-5 sm:px-8 lg:px-10 space-y-8 sm:space-y-10 lg:space-y-12">
 
-          <!-- Sentence 1: Edge-to-Edge Massive Typography -->
+          <!-- Sentence 1: Massive Edge-to-Edge Headline -->
           <h1
             id="hero-fit-headline"
-            class="blur-fade font-bold text-white flex flex-col items-start select-none"
+            class="blur-fade font-bold text-ink flex flex-col items-start select-none"
             style="--delay: 40ms; font-size: clamp(2.5rem, 9.5vw, 10.5rem);"
           >
             <span class="hero-fit-line">Scroll-stopping is</span>
-            <span class="hero-fit-line">still a <span class="italic font-normal">human</span> job.</span>
+            <span class="hero-fit-line">still a <span class="italic font-medium text-heroBlue">human</span> job.</span>
           </h1>
 
-          <!-- Sentence 2: Minimalist Intro -->
-          <div class="blur-fade border-t border-white/30 pt-6 sm:pt-7 max-w-2xl" style="--delay: 200ms;">
-            <p class="text-lg sm:text-xl lg:text-2xl font-normal leading-[1.48] tracking-[-0.015em] text-white/95">
-              Hi, I'm <span class="font-bold text-white">Dat Nguyen (Darwin)</span>, a social &amp; content&nbsp;strategist.<br />
-              I grow with brands as a <span class="italic font-medium text-white">partner</span>, not just someone you hand tasks&nbsp;to.
+          <!-- Sentence 2: Minimalist Intro Directly Underneath -->
+          <div class="blur-fade border-t border-line pt-6 sm:pt-7 max-w-2xl" style="--delay: 200ms;">
+            <p class="text-lg sm:text-xl lg:text-2xl font-normal leading-[1.48] tracking-[-0.02em] text-body">
+              Hi, I'm <span class="font-semibold text-ink">Dat Nguyen (Darwin)</span>, a social &amp; content&nbsp;strategist.<br />
+              I grow with brands as a <span class="italic font-semibold text-heroBlue">partner</span>, not just someone you hand tasks&nbsp;to.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- CLEAN WHITE PARTNER SLIDING RAIL (PURE LIGHT BLUE & WHITE) -->
-      <div class="w-full bg-surface border-b border-skyLine py-4">
+      <!-- SOLID BLACK PARTNER SLIDING RAIL WITH LIGHT BLUE SLASH ACCENT -->
+      <div class="w-full bg-ink py-4">
         <div class="partner-marquee" aria-label="Selected partners">
           <div id="partner-marquee-track" class="partner-track"></div>
         </div>
       </div>
 
       <!-- BAND 2: MINIMALIST METRICS SCALE & INTERACTIVE CAPABILITIES -->
-      <div class="bg-surface py-20 sm:py-28 px-5 sm:px-8 border-b border-skyLine">
+      <div class="bg-surface py-20 sm:py-28 px-5 sm:px-8 border-b border-line">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
           <!-- Left Column (5 cols): Visual Metrics & Span Bar -->
           <div class="blur-fade lg:col-span-5 space-y-8" style="--delay: 60ms;">
-            <div class="divide-y divide-skyLine border-t border-b border-skyLine">
+            <div class="divide-y divide-line border-t border-b border-line">
               <div class="py-8 space-y-4">
                 <div class="grid grid-cols-12 gap-4 items-center">
-                  <div class="col-span-5 text-5xl sm:text-6xl font-bold tracking-[-0.04em] text-sky leading-none tabular">
+                  <div class="col-span-5 text-5xl sm:text-6xl font-bold tracking-[-0.045em] text-ink leading-none tabular">
                     4+
                   </div>
                   <div class="col-span-7 space-y-1">
-                    <div class="text-lg font-bold tracking-[-0.015em] text-sky">Years</div>
-                    <p class="text-sm leading-[1.55] text-skyDeep">
+                    <div class="text-lg font-semibold tracking-[-0.02em] text-ink">Years</div>
+                    <p class="text-sm leading-[1.58] text-body">
                       Hands-on experience in content strategy, copywriting &amp; social&nbsp;media.
                     </p>
                   </div>
                 </div>
                 <!-- Minimalist Timeline Span Visual -->
-                <div class="pt-1 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.08em] text-skyMid tabular">
+                <div class="pt-1 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted tabular">
                   <span>2021</span>
-                  <div class="flex-1 h-[2px] bg-skyLine relative">
-                    <div class="absolute inset-y-0 left-0 right-0 bg-sky"></div>
-                    <span class="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-sky"></span>
-                    <span class="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-sky timeline-dot-current"></span>
+                  <div class="flex-1 h-[2px] bg-line relative">
+                    <div class="absolute inset-y-0 left-0 right-0 bg-ink"></div>
+                    <span class="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-ink"></span>
+                    <span class="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-heroBlue timeline-dot-current"></span>
                   </div>
-                  <span class="text-sky">Present</span>
+                  <span class="text-heroBlue">Present</span>
                 </div>
               </div>
 
               <div class="py-8 space-y-4">
                 <div class="grid grid-cols-12 gap-4 items-center">
-                  <div class="col-span-5 text-5xl sm:text-6xl font-bold tracking-[-0.04em] text-sky leading-none tabular">
+                  <div class="col-span-5 text-5xl sm:text-6xl font-bold tracking-[-0.045em] text-heroBlue leading-none tabular">
                     10+
                   </div>
                   <div class="col-span-7 space-y-1">
-                    <div class="text-lg font-bold tracking-[-0.015em] text-sky">Brands</div>
-                    <p class="text-sm leading-[1.55] text-skyDeep">
+                    <div class="text-lg font-semibold tracking-[-0.02em] text-ink">Brands</div>
+                    <p class="text-sm leading-[1.58] text-body">
                       Shaped across luxury hospitality, fintech, B2B, education &amp; AI&nbsp;media.
                     </p>
                   </div>
                 </div>
                 <!-- Minimalist Sector Node Strip -->
                 <div class="pt-1 flex flex-wrap gap-1.5">
-                  <span class="px-2.5 py-1 rounded-full bg-skyTint border border-skyLine text-[11px] font-medium text-skyDeep">Hospitality</span>
-                  <span class="px-2.5 py-1 rounded-full bg-skyTint border border-skyLine text-[11px] font-medium text-skyDeep">Fintech</span>
-                  <span class="px-2.5 py-1 rounded-full bg-skyTint border border-skyLine text-[11px] font-medium text-skyDeep">B2B</span>
-                  <span class="px-2.5 py-1 rounded-full bg-skyTint border border-skyLine text-[11px] font-medium text-skyDeep">Education</span>
-                  <span class="px-2.5 py-1 rounded-full bg-skyTint border border-skyLine text-[11px] font-medium text-skyDeep">AI Media</span>
+                  <span class="px-2.5 py-1 rounded-full bg-tint border border-line text-[11px] font-medium text-body">Hospitality</span>
+                  <span class="px-2.5 py-1 rounded-full bg-tint border border-line text-[11px] font-medium text-body">Fintech</span>
+                  <span class="px-2.5 py-1 rounded-full bg-tint border border-line text-[11px] font-medium text-body">B2B</span>
+                  <span class="px-2.5 py-1 rounded-full bg-tint border border-line text-[11px] font-medium text-body">Education</span>
+                  <span class="px-2.5 py-1 rounded-full bg-tint border border-line text-[11px] font-medium text-body">AI Media</span>
                 </div>
               </div>
             </div>
@@ -747,7 +769,7 @@
             <button
               type="button"
               onclick="navigateTo('experience')"
-              class="btn-sky px-6 py-3 text-xs font-bold uppercase tracking-[0.07em] group"
+              class="btn-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.07em] group"
             >
               <span>Explore Experiences</span>
               <span class="arrow-glide">→</span>
@@ -755,99 +777,99 @@
           </div>
 
           <!-- Right Column (7 cols): Interactive Capabilities -->
-          <div class="blur-fade lg:col-span-7 bg-skyTint border border-skyLine p-7 sm:p-10 space-y-8" style="--delay: 160ms;">
-            <div class="border-b border-skyLine pb-5">
-              <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.03em] text-sky leading-tight">
-                Here is what I bring <span class="italic font-normal">to the&nbsp;table</span>
+          <div class="blur-fade lg:col-span-7 bg-tint border border-line p-7 sm:p-10 space-y-8" style="--delay: 160ms;">
+            <div class="border-b border-line pb-5">
+              <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.035em] text-ink leading-tight">
+                Here is what I bring <span class="italic font-medium text-heroBlue">to the&nbsp;table</span>
               </h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
               <div class="sm:col-span-3">
-                <div id="cap-active-index" class="text-5xl font-bold tracking-[-0.04em] text-sky tabular">
+                <div id="cap-active-index" class="text-5xl font-bold tracking-[-0.045em] text-heroBlue tabular">
                   01
                 </div>
               </div>
 
               <div class="sm:col-span-9 space-y-3 min-h-[140px]">
-                <h3 id="cap-active-title" class="text-2xl font-bold tracking-[-0.02em] text-sky leading-snug"></h3>
-                <p id="cap-active-desc" class="text-[15px] leading-[1.68] text-skyDeep"></p>
+                <h3 id="cap-active-title" class="text-2xl font-bold tracking-[-0.025em] text-ink leading-snug"></h3>
+                <p id="cap-active-desc" class="text-[15px] leading-[1.68] text-body"></p>
                 <div id="cap-active-tools" class="pt-2 flex flex-wrap gap-2"></div>
               </div>
             </div>
 
-            <div id="cap-list" class="flex flex-col border-t border-skyLine"></div>
+            <div id="cap-list" class="flex flex-col border-t border-line"></div>
           </div>
         </div>
       </div>
 
       <!-- BAND 3: ULTRA-MINIMALIST DIRECTORY -->
-      <div class="bg-skyTint py-20 sm:py-24 px-5 sm:px-8">
+      <div class="bg-tint py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto">
-          <div class="blur-fade border-t border-b border-skyLine divide-y divide-skyLine bg-surface" style="--delay: 80ms;">
+          <div class="blur-fade border-t border-b border-line divide-y divide-line bg-surface" style="--delay: 80ms;">
             <button
               type="button"
               onclick="navigateTo('about')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-skyTint transition-colors cursor-pointer"
+              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
             >
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-bold uppercase tracking-[0.08em] text-skyMid tabular">01 / About</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.02em] text-sky">Story &amp;&nbsp;<span class="italic font-normal">Philosophy</span></span>
-                <span class="md:col-span-6 text-[15px] text-skyDeep">Background, partnership mindset, and RMIT&nbsp;endorsement.</span>
+                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / About</span>
+                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Story &amp;&nbsp;<span class="italic font-medium">Philosophy</span></span>
+                <span class="md:col-span-6 text-[15px] text-body">Background, partnership mindset, and RMIT&nbsp;endorsement.</span>
               </div>
-              <span class="text-lg font-bold text-sky arrow-glide shrink-0">→</span>
+              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
             </button>
 
             <button
               type="button"
               onclick="navigateTo('experience')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-skyTint transition-colors cursor-pointer"
+              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
             >
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-bold uppercase tracking-[0.08em] text-skyMid tabular">02 / Experiences</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.02em] text-sky">Professional&nbsp;<span class="italic font-normal">Experiences</span></span>
-                <span class="md:col-span-6 text-[15px] text-skyDeep">7 partner engagements, agency collaborations, and RMIT&nbsp;foundation.</span>
+                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Experiences</span>
+                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Professional&nbsp;<span class="italic font-medium">Experiences</span></span>
+                <span class="md:col-span-6 text-[15px] text-body">7 partner engagements, agency collaborations, and RMIT&nbsp;foundation.</span>
               </div>
-              <span class="text-lg font-bold text-sky arrow-glide shrink-0">→</span>
+              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
             </button>
 
             <button
               type="button"
               onclick="navigateTo('skills')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-skyTint transition-colors cursor-pointer"
+              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
             >
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-bold uppercase tracking-[0.08em] text-skyMid tabular">03 / Skills</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.02em] text-sky">Tools, AI Stack &amp;&nbsp;<span class="italic font-normal">Copy</span></span>
-                <span class="md:col-span-6 text-[15px] text-skyDeep">Everyday production tools and before/after copywriting&nbsp;rewrites.</span>
+                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Skills</span>
+                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Tools, AI Stack &amp;&nbsp;<span class="italic font-medium">Copy</span></span>
+                <span class="md:col-span-6 text-[15px] text-body">Everyday production tools and before/after copywriting&nbsp;rewrites.</span>
               </div>
-              <span class="text-lg font-bold text-sky arrow-glide shrink-0">→</span>
+              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
             </button>
 
             <button
               type="button"
               onclick="navigateTo('achievements')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-skyTint transition-colors cursor-pointer"
+              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
             >
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-bold uppercase tracking-[0.08em] text-skyMid tabular">04 / Achievements</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.02em] text-sky">Credentials &amp;&nbsp;<span class="italic font-normal">Milestones</span></span>
-                <span class="md:col-span-6 text-[15px] text-skyDeep">Ambassador leadership, writing mastery, community building &amp;&nbsp;certifications.</span>
+                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">04 / Achievements</span>
+                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Credentials &amp;&nbsp;<span class="italic font-medium">Milestones</span></span>
+                <span class="md:col-span-6 text-[15px] text-body">Ambassador leadership, writing mastery, community building &amp;&nbsp;certifications.</span>
               </div>
-              <span class="text-lg font-bold text-sky arrow-glide shrink-0">→</span>
+              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
             </button>
 
             <button
               type="button"
               onclick="navigateTo('social')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-skyTint transition-colors cursor-pointer"
+              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
             >
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-bold uppercase tracking-[0.08em] text-skyMid tabular">05 / Social</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.02em] text-sky">Social&nbsp;<span class="italic font-normal">Contributions</span></span>
-                <span class="md:col-span-6 text-[15px] text-skyDeep">Guest speaking, learner communities, and&nbsp;volunteering.</span>
+                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">05 / Social</span>
+                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Social&nbsp;<span class="italic font-medium">Contributions</span></span>
+                <span class="md:col-span-6 text-[15px] text-body">Guest speaking, learner communities, and&nbsp;volunteering.</span>
               </div>
-              <span class="text-lg font-bold text-sky arrow-glide shrink-0">→</span>
+              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
             </button>
           </div>
         </div>
@@ -855,19 +877,19 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 2: ABOUT (#about) — WITH INTERACTIVE CAPABILITY MINDMAP        -->
+    <!-- VIEW 2: ABOUT (#about) / INTERACTIVE CAPABILITY MINDMAP             -->
     <!-- =================================================================== -->
     <section id="view-about" class="page-view hidden">
-      <div class="w-full bg-sky text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+      <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-6">
-          <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[108px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
+          <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-white" style="--delay: 0ms;">
             ABOUT
           </div>
-          <div class="border-t border-white/25 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.03em]" style="--delay: 120ms;">
-              Between <span class="italic font-normal">editorial craft</span> and practical&nbsp;execution.
+          <div class="border-t border-white/15 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em]" style="--delay: 120ms;">
+              Between <span class="italic font-medium text-heroBlue">editorial craft</span> and practical&nbsp;execution.
             </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/90 leading-[1.5]" style="--delay: 240ms;">
+            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/75 leading-[1.52]" style="--delay: 240ms;">
               RMIT Bachelor of Professional Communication alumnus in Ho Chi Minh City, partnering with brands across luxury hospitality, fintech, B2B, and&nbsp;education.
             </p>
           </div>
@@ -880,38 +902,37 @@
           <!-- Biography & Endorsement -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div class="blur-fade lg:col-span-7 space-y-5" style="--delay: 60ms;">
-              <span class="pill-tag-light">Biography</span>
-              <p class="text-lg sm:text-xl leading-[1.72] text-skyDeep font-normal">
+              <span class="pill-tag-accent">Biography</span>
+              <p class="text-lg sm:text-xl leading-[1.72] text-body font-normal">
                 I graduated from RMIT University Vietnam with a Bachelor of Professional Communication and now work full-time in social media strategy and copywriting in Ho Chi Minh City. I treat every brand engagement as a working partnership: I audit what is not working on a channel, pick content angles tied to real audience behavior, and build AI-assisted visual workflows to keep design output consistent when product footage is scarce. I care about work that reads clearly, stays true to our partner's voice, and actually moves account&nbsp;metrics.
               </p>
             </div>
 
-            <div class="blur-fade lg:col-span-5 bg-skyTint border border-skyLine p-8 sm:p-10 space-y-6" style="--delay: 160ms;">
-              <span class="pill-tag-light">Endorsement</span>
-              <blockquote class="text-lg sm:text-xl italic leading-[1.6] text-sky">
+            <div class="blur-fade lg:col-span-5 bg-tint border border-line p-8 sm:p-10 space-y-6" style="--delay: 160ms;">
+              <span class="pill-tag-accent">Endorsement</span>
+              <blockquote class="text-lg sm:text-xl italic leading-[1.6] text-ink">
                 "Thanh Dat demonstrated a deep understanding of Asian popular culture and articulated his insights in a clear and concise manner. He is a creative thinker who comes up with original ideas and works effectively with&nbsp;others."
               </blockquote>
-              <div class="pt-5 border-t border-skyLine flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-full bg-sky text-white text-xs font-bold flex items-center justify-center shrink-0">
+              <div class="pt-5 border-t border-line flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-ink text-white text-xs font-bold flex items-center justify-center shrink-0">
                   KM
                 </div>
                 <div class="text-sm leading-snug">
-                  <div class="font-bold text-sky">Mr. Kim&nbsp;Myunjoong</div>
-                  <div class="text-xs text-skyMid">Lecturer, RMIT University Vietnam (Spring&nbsp;2023)</div>
+                  <div class="font-semibold text-ink">Mr. Kim&nbsp;Myunjoong</div>
+                  <div class="text-xs text-muted">Lecturer, RMIT University Vietnam (Spring&nbsp;2023)</div>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- INTERACTIVE MINIMALIST MINDMAP: CORE PARTNERSHIP CAPABILITIES -->
-          <div class="blur-fade pt-14 border-t border-skyLine space-y-12" style="--delay: 80ms;">
+          <div class="blur-fade pt-14 border-t border-line space-y-12" style="--delay: 80ms;">
             <div class="text-center max-w-2xl mx-auto">
-              <h2 class="text-3xl sm:text-5xl font-bold uppercase tracking-[-0.035em] text-sky leading-none">
-                Core Partnership <span class="italic font-normal">Mindmap</span>
+              <h2 class="text-3xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-ink leading-none">
+                Core Partnership <span class="italic font-medium text-heroBlue">Mindmap</span>
               </h2>
             </div>
 
-            <!-- Symmetrical Mindmap Stage (2 Left Branches <-> Center Hub <-> 2 Right Branches) -->
             <div class="relative" id="about-mindmap">
               <!-- Desktop Curved SVG Connectors -->
               <svg
@@ -937,11 +958,11 @@
                     id="mm-node-0"
                     onmouseenter="highlightMindmap(0)"
                     onclick="highlightMindmap(0)"
-                    class="mindmap-node is-highlighted bg-surface border border-skyLine p-6 space-y-2.5 cursor-pointer"
+                    class="mindmap-node is-highlighted bg-surface border border-line p-6 space-y-2.5 cursor-pointer"
                   >
-                    <span class="text-xs font-bold text-skyMid tabular">01</span>
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-sky">Social Content&nbsp;Strategy</h3>
-                    <p class="text-sm leading-[1.65] text-skyDeep">
+                    <span class="text-xs font-semibold text-heroBlue tabular">01</span>
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Social Content&nbsp;Strategy</h3>
+                    <p class="text-sm leading-[1.65] text-body">
                       Build multi-channel content calendars, map content pillars to the customer journey, localize VI/EN copy, and optimize partner performance through regular analytics reviews across Meta Business Suite, TikTok Studio, and YouTube&nbsp;Studio.
                     </p>
                   </div>
@@ -950,11 +971,11 @@
                     id="mm-node-2"
                     onmouseenter="highlightMindmap(2)"
                     onclick="highlightMindmap(2)"
-                    class="mindmap-node bg-surface border border-skyLine p-6 space-y-2.5 cursor-pointer"
+                    class="mindmap-node bg-surface border border-line p-6 space-y-2.5 cursor-pointer"
                   >
-                    <span class="text-xs font-bold text-skyMid tabular">03</span>
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-sky">Paid Ad Creatives &amp; Channel&nbsp;Audits</h3>
-                    <p class="text-sm leading-[1.65] text-skyDeep">
+                    <span class="text-xs font-semibold text-heroBlue tabular">03</span>
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Paid Ad Creatives &amp; Channel&nbsp;Audits</h3>
+                    <p class="text-sm leading-[1.65] text-body">
                       Produce creative decks for Meta and Google Ads, run full fanpage audits, and refresh brand positioning for B2B, fintech, and luxury hospitality&nbsp;partners.
                     </p>
                   </div>
@@ -962,9 +983,9 @@
 
                 <!-- Center Hub -->
                 <div class="lg:col-span-4 flex justify-center py-2 lg:py-0">
-                  <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-full bg-sky text-white flex flex-col items-center justify-center text-center p-6 border-4 border-skyTint ring-1 ring-skySoft">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-white/80">Darwin</span>
-                    <span class="text-2xl font-bold tracking-[-0.03em] leading-tight mt-1">Partner<br /><span class="italic font-normal">System</span></span>
+                  <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-full bg-ink text-white flex flex-col items-center justify-center text-center p-6 border-4 border-tint ring-1 ring-line">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-heroBlue">Darwin</span>
+                    <span class="text-2xl font-bold tracking-[-0.03em] leading-tight mt-1">Partner<br /><span class="italic font-normal text-white/90">System</span></span>
                   </div>
                 </div>
 
@@ -974,11 +995,11 @@
                     id="mm-node-1"
                     onmouseenter="highlightMindmap(1)"
                     onclick="highlightMindmap(1)"
-                    class="mindmap-node bg-surface border border-skyLine p-6 space-y-2.5 cursor-pointer"
+                    class="mindmap-node bg-surface border border-line p-6 space-y-2.5 cursor-pointer"
                   >
-                    <span class="text-xs font-bold text-skyMid tabular">02</span>
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-sky">Copywriting &amp; Brand&nbsp;Storytelling</h3>
-                    <p class="text-sm leading-[1.65] text-skyDeep">
+                    <span class="text-xs font-semibold text-heroBlue tabular">02</span>
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Copywriting &amp; Brand&nbsp;Storytelling</h3>
+                    <p class="text-sm leading-[1.65] text-body">
                       Write editorial captions, SEO blog posts, email newsletters in Mailchimp and WordPress, Reels and TikTok scripts, and UX microcopy in a natural, clutter-free&nbsp;voice.
                     </p>
                   </div>
@@ -987,11 +1008,11 @@
                     id="mm-node-3"
                     onmouseenter="highlightMindmap(3)"
                     onclick="highlightMindmap(3)"
-                    class="mindmap-node bg-surface border border-skyLine p-6 space-y-2.5 cursor-pointer"
+                    class="mindmap-node bg-surface border border-line p-6 space-y-2.5 cursor-pointer"
                   >
-                    <span class="text-xs font-bold text-skyMid tabular">04</span>
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-sky">AI-Assisted Visual &amp; Production&nbsp;Workflow</h3>
-                    <p class="text-sm leading-[1.65] text-skyDeep">
+                    <span class="text-xs font-semibold text-heroBlue tabular">04</span>
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">AI-Assisted Visual &amp; Production&nbsp;Workflow</h3>
+                    <p class="text-sm leading-[1.65] text-body">
                       Build consistent AI image and video prompting workflows when real footage is unavailable, and edit short-form videos, statics, and carousels using Canva, CapCut, Premiere Pro, and After&nbsp;Effects.
                     </p>
                   </div>
@@ -1005,19 +1026,19 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience) — WITH TIMELINE      -->
+    <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience) / WITH TIMELINE      -->
     <!-- =================================================================== -->
     <section id="view-experience" class="page-view hidden">
-      <div class="w-full bg-sky text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+      <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-6">
-          <div class="blur-fade text-[12vw] sm:text-[8.5vw] lg:text-[104px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
+          <div class="blur-fade text-[12vw] sm:text-[8.5vw] lg:text-[104px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-white" style="--delay: 0ms;">
             EXPERIENCES
           </div>
-          <div class="border-t border-white/25 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.03em]" style="--delay: 120ms;">
-              Partnerships &amp; <span class="italic font-normal">Track&nbsp;Record.</span>
+          <div class="border-t border-white/15 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em]" style="--delay: 120ms;">
+              Partnerships &amp; <span class="italic font-medium text-heroBlue">Track&nbsp;Record.</span>
             </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/90 leading-[1.5]" style="--delay: 240ms;">
+            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/75 leading-[1.52]" style="--delay: 240ms;">
               Working alongside agency, in-house, and AI media partners from 2021 to&nbsp;present.
             </p>
           </div>
@@ -1028,26 +1049,26 @@
         <div class="max-w-7xl mx-auto space-y-16">
 
           <!-- RMIT Education -->
-          <div class="blur-fade bg-skyTint border border-skyLine p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center" style="--delay: 40ms;">
-            <div class="md:col-span-3 md:border-r md:border-skyLine md:pr-6">
-              <span class="pill-tag-light">Education</span>
+          <div class="blur-fade bg-tint border border-line p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center" style="--delay: 40ms;">
+            <div class="md:col-span-3 md:border-r md:border-line md:pr-6">
+              <span class="pill-tag-accent">Education</span>
             </div>
             <div class="md:col-span-9 space-y-2">
-              <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-sky">
-                RMIT University Vietnam <span class="text-skySoft font-normal">|</span> Bachelor of Professional&nbsp;Communication
+              <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-ink">
+                RMIT University Vietnam <span class="text-heroBlue font-normal">|</span> Bachelor of Professional&nbsp;Communication
               </h2>
-              <p class="text-[15px] leading-[1.68] text-skyDeep">
+              <p class="text-[15px] leading-[1.68] text-body">
                 Built a strong foundation in communication strategy, audience research, and cultural analysis at RMIT Ho Chi Minh City. That training directly shapes how I audit partner channels and design clear, repeatable editorial&nbsp;systems.
               </p>
             </div>
           </div>
 
           <!-- VISUAL HORIZONTAL CAREER TIMELINE (2021 -> PRESENT) -->
-          <div class="blur-fade bg-surface border border-skyLine p-6 sm:p-8 space-y-6" style="--delay: 100ms;">
-            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-[0.08em] text-skyMid tabular">
+          <div class="blur-fade bg-surface border border-line p-6 sm:p-8 space-y-6" style="--delay: 100ms;">
+            <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.08em] text-muted tabular">
               <span>2021</span>
               <span>Timeline</span>
-              <span class="text-sky">Present</span>
+              <span class="text-heroBlue">Present</span>
             </div>
 
             <div class="overflow-x-auto pb-2">
@@ -1056,21 +1077,21 @@
           </div>
 
           <!-- Filter Bar -->
-          <div class="blur-fade flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-skyLine pb-6" style="--delay: 140ms;">
+          <div class="blur-fade flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-6" style="--delay: 140ms;">
             <div id="exp-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter partnerships by type"></div>
 
             <button
               type="button"
               id="exp-order-btn"
               onclick="toggleExpOrder()"
-              class="self-start sm:self-auto px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] btn-outline-sky tabular"
+              class="self-start sm:self-auto px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] btn-outline-ink tabular"
             >
               Newest First ↓
             </button>
           </div>
 
           <!-- 7 Partner Engagements -->
-          <div id="exp-list" class="divide-y divide-skyLine"></div>
+          <div id="exp-list" class="divide-y divide-line"></div>
         </div>
       </div>
     </section>
@@ -1083,19 +1104,19 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 4: SKILLS (#skills) — WITH VISUAL WORKFLOW FLOWCHART           -->
+    <!-- VIEW 4: SKILLS (#skills) / WITH VISUAL WORKFLOW FLOWCHART           -->
     <!-- =================================================================== -->
     <section id="view-skills" class="page-view hidden">
-      <div class="w-full bg-sky text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+      <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-6">
-          <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[108px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
+          <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-white" style="--delay: 0ms;">
             SKILLS
           </div>
-          <div class="border-t border-white/25 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.03em]" style="--delay: 120ms;">
-              Tools, AI Stack &amp;&nbsp;<span class="italic font-normal">Craft.</span>
+          <div class="border-t border-white/15 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em]" style="--delay: 120ms;">
+              Tools, AI Stack &amp;&nbsp;<span class="italic font-medium text-heroBlue">Craft.</span>
             </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/90 leading-[1.5]" style="--delay: 240ms;">
+            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/75 leading-[1.52]" style="--delay: 240ms;">
               Everyday strategy, publishing, and AI production systems paired with real copy&nbsp;rewrites.
             </p>
           </div>
@@ -1107,40 +1128,40 @@
 
           <!-- VISUAL 4-STAGE WORKFLOW PIPELINE + TOOLS MATRIX -->
           <div class="blur-fade space-y-8" style="--delay: 60ms;">
-            <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.03em] text-sky">
-              Tools &amp; AI Stack <span class="italic font-normal">System</span>
+            <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.035em] text-ink">
+              Tools &amp; AI Stack <span class="italic font-medium text-heroBlue">System</span>
             </h2>
 
             <!-- Minimalist Flowchart Bar -->
             <div class="hidden lg:grid grid-cols-4 items-center gap-4 px-2" aria-hidden="true">
               <div class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-sky text-white text-xs font-bold flex items-center justify-center shrink-0 tabular">01</span>
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky">Audit &amp; Read</span>
-                <span class="flex-1 h-px bg-skySoft"></span>
-                <span class="text-sky text-xs">→</span>
+                <span class="w-7 h-7 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular">01</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-ink">Audit &amp; Read</span>
+                <span class="flex-1 h-px bg-line"></span>
+                <span class="text-heroBlue text-xs font-bold">→</span>
               </div>
               <div class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-sky text-white text-xs font-bold flex items-center justify-center shrink-0 tabular">02</span>
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky">Shape Copy</span>
-                <span class="flex-1 h-px bg-skySoft"></span>
-                <span class="text-sky text-xs">→</span>
+                <span class="w-7 h-7 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular">02</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-ink">Shape Copy</span>
+                <span class="flex-1 h-px bg-line"></span>
+                <span class="text-heroBlue text-xs font-bold">→</span>
               </div>
               <div class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-sky text-white text-xs font-bold flex items-center justify-center shrink-0 tabular">03</span>
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky">Prompt &amp; Stage</span>
-                <span class="flex-1 h-px bg-skySoft"></span>
-                <span class="text-sky text-xs">→</span>
+                <span class="w-7 h-7 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular">03</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-ink">Prompt &amp; Stage</span>
+                <span class="flex-1 h-px bg-line"></span>
+                <span class="text-heroBlue text-xs font-bold">→</span>
               </div>
               <div class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-sky text-white text-xs font-bold flex items-center justify-center shrink-0 tabular">04</span>
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky">Cut &amp; Ship</span>
+                <span class="w-7 h-7 rounded-full bg-heroBlue text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular">04</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-ink">Cut &amp; Ship</span>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-skyLine bg-skyTint divide-y sm:divide-y-0 lg:divide-x divide-skyLine">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line bg-tint divide-y sm:divide-y-0 lg:divide-x divide-line">
               <div class="p-7 space-y-4">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">01 / Content &amp; Analytics</span>
-                <ul class="space-y-2.5 text-[15px] text-skyDeep">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / Content &amp; Analytics</span>
+                <ul class="space-y-2.5 text-[15px] text-body">
                   <li>Meta Business&nbsp;Suite</li>
                   <li>TikTok&nbsp;Studio</li>
                   <li>YouTube&nbsp;Studio</li>
@@ -1149,8 +1170,8 @@
               </div>
 
               <div class="p-7 space-y-4">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">02 / Copy &amp; CMS</span>
-                <ul class="space-y-2.5 text-[15px] text-skyDeep">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Copy &amp; CMS</span>
+                <ul class="space-y-2.5 text-[15px] text-body">
                   <li>Editorial&nbsp;Copywriting</li>
                   <li>Mailchimp &amp;&nbsp;WordPress</li>
                   <li>Notion Production&nbsp;SOPs</li>
@@ -1159,8 +1180,8 @@
               </div>
 
               <div class="p-7 space-y-4">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">03 / AI &amp; Visual Production</span>
-                <ul class="space-y-2.5 text-[15px] text-skyDeep">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / AI &amp; Visual Production</span>
+                <ul class="space-y-2.5 text-[15px] text-body">
                   <li>Gemini Scripting&nbsp;Workflows</li>
                   <li>AI Image Prompt&nbsp;Systems</li>
                   <li>AI B-Roll &amp;&nbsp;Concepting</li>
@@ -1169,8 +1190,8 @@
               </div>
 
               <div class="p-7 space-y-4">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">04 / Design &amp; Video</span>
-                <ul class="space-y-2.5 text-[15px] text-skyDeep">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">04 / Design &amp; Video</span>
+                <ul class="space-y-2.5 text-[15px] text-body">
                   <li>Canva &amp;&nbsp;Carousels</li>
                   <li>CapCut&nbsp;Short-Form</li>
                   <li>Premiere&nbsp;Pro</li>
@@ -1182,9 +1203,9 @@
 
           <!-- Copywriting Spotlight -->
           <div class="blur-fade space-y-8" style="--delay: 120ms;">
-            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-skyLine pb-5">
-              <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.03em] text-sky">
-                Clarity over <span class="italic font-normal">buzzwords.</span>
+            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+              <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.035em] text-ink">
+                Clarity over <span class="italic font-medium text-heroBlue">buzzwords.</span>
               </h2>
 
               <div class="inline-flex items-center gap-2" role="group" aria-label="Comparison display mode">
@@ -1192,7 +1213,7 @@
                   type="button"
                   id="copy-mode-split"
                   onclick="setCopyMode('split')"
-                  class="px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] rounded-full border border-sky bg-sky text-white cursor-pointer"
+                  class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-full border border-ink bg-ink text-white cursor-pointer"
                 >
                   Side-by-Side
                 </button>
@@ -1200,7 +1221,7 @@
                   type="button"
                   id="copy-mode-toggle"
                   onclick="setCopyMode('toggle')"
-                  class="px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] btn-outline-sky"
+                  class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] btn-outline-ink"
                 >
                   Toggle
                 </button>
@@ -1209,18 +1230,18 @@
 
             <div id="copy-samples-container" class="space-y-6"></div>
 
-            <div class="blur-fade grid grid-cols-1 md:grid-cols-3 border-t border-b border-skyLine divide-y md:divide-y-0 md:divide-x divide-skyLine" style="--delay: 160ms;">
+            <div class="blur-fade grid grid-cols-1 md:grid-cols-3 border-t border-b border-line divide-y md:divide-y-0 md:divide-x divide-line" style="--delay: 160ms;">
               <div class="py-6 md:pr-6">
-                <span class="text-xs font-bold text-skyMid tabular">01.</span>
-                <p class="font-bold text-lg tracking-[-0.015em] text-sky mt-1">Name the&nbsp;constraint</p>
+                <span class="text-xs font-semibold text-heroBlue tabular">01.</span>
+                <p class="font-bold text-lg tracking-[-0.02em] text-ink mt-1">Name the&nbsp;constraint</p>
               </div>
               <div class="py-6 md:px-6">
-                <span class="text-xs font-bold text-skyMid tabular">02.</span>
-                <p class="font-bold text-lg tracking-[-0.015em] text-sky mt-1">Cut the&nbsp;warm-up</p>
+                <span class="text-xs font-semibold text-heroBlue tabular">02.</span>
+                <p class="font-bold text-lg tracking-[-0.02em] text-ink mt-1">Cut the&nbsp;warm-up</p>
               </div>
               <div class="py-6 md:pl-6">
-                <span class="text-xs font-bold text-skyMid tabular">03.</span>
-                <p class="font-bold text-lg tracking-[-0.015em] text-sky mt-1">Write like a human, use AI for&nbsp;leverage</p>
+                <span class="text-xs font-semibold text-heroBlue tabular">03.</span>
+                <p class="font-bold text-lg tracking-[-0.02em] text-ink mt-1">Write like a human, use AI for&nbsp;leverage</p>
               </div>
             </div>
           </div>
@@ -1233,16 +1254,16 @@
     <!-- VIEW 5: ACHIEVEMENTS (#achievements)                                -->
     <!-- =================================================================== -->
     <section id="view-achievements" class="page-view hidden">
-      <div class="w-full bg-sky text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+      <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-6">
-          <div class="blur-fade text-[11vw] sm:text-[8vw] lg:text-[100px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
+          <div class="blur-fade text-[11vw] sm:text-[8vw] lg:text-[100px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-white" style="--delay: 0ms;">
             ACHIEVEMENTS
           </div>
-          <div class="border-t border-white/25 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.03em]" style="--delay: 120ms;">
-              Credentials &amp;&nbsp;<span class="italic font-normal">Milestones.</span>
+          <div class="border-t border-white/15 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em]" style="--delay: 120ms;">
+              Credentials &amp;&nbsp;<span class="italic font-medium text-heroBlue">Milestones.</span>
             </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/90 leading-[1.5]" style="--delay: 240ms;">
+            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/75 leading-[1.52]" style="--delay: 240ms;">
               Leadership recognition, intensive writing mastery, community building, and formal language&nbsp;certifications.
             </p>
           </div>
@@ -1252,72 +1273,72 @@
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5">
 
-          <article class="blur-fade md:col-span-7 sky-card sky-card-blue bg-sky text-white p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 40ms;">
+          <article class="blur-fade md:col-span-7 accent-card bg-ink text-white p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 40ms;">
             <div class="space-y-5">
-              <span class="pill-tag-blue tabular">2026</span>
+              <span class="pill-tag-dark tabular">2026</span>
               <div class="space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-tight text-white">
-                  Google Student Ambassador &amp;&nbsp;<span class="italic font-normal">Trainer</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] leading-tight text-white">
+                  Google Student Ambassador &amp;&nbsp;<span class="italic font-medium text-heroBlue">Trainer</span>
                 </h2>
-                <p class="text-[15.5px] leading-[1.7] text-white/95 max-w-xl">
+                <p class="text-[15.5px] leading-[1.7] text-white/80 max-w-xl">
                   Represented RMIT Ho Chi Minh City in event coordination and peer training under the Google Student Ambassador Vietnam&nbsp;Program.
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-white/25 text-xs uppercase tracking-[0.06em] text-white/85">
+            <div class="pt-4 border-t border-white/15 text-xs uppercase tracking-[0.06em] text-white/60">
               Google Student Ambassador Vietnam · RMIT&nbsp;HCMC
             </div>
           </article>
 
-          <article class="blur-fade md:col-span-5 sky-card bg-skyTint border border-skyLine p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 120ms;">
+          <article class="blur-fade md:col-span-5 accent-card bg-tint border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 120ms;">
             <div class="space-y-5">
-              <span class="pill-tag-light tabular">2025</span>
+              <span class="pill-tag-accent tabular">2025</span>
               <div class="space-y-3">
-                <h2 class="text-2xl font-bold tracking-[-0.025em] leading-snug text-sky">
+                <h2 class="text-2xl font-bold tracking-[-0.025em] leading-snug text-ink group-hover:text-heroBlue transition-colors">
                   Deep Writing Mastery&nbsp;K01
                 </h2>
-                <p class="text-[15px] leading-[1.7] text-skyDeep">
+                <p class="text-[15px] leading-[1.7] text-body">
                   Completed intensive editorial writing program at Vũ Trụ&nbsp;Creator.
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-skyLine text-xs uppercase tracking-[0.06em] text-skyMid">
+            <div class="pt-4 border-t border-line text-xs uppercase tracking-[0.06em] text-muted">
               Vũ Trụ&nbsp;Creator
             </div>
           </article>
 
-          <article class="blur-fade md:col-span-5 sky-card bg-surface border border-skyLine p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 180ms;">
+          <article class="blur-fade md:col-span-5 accent-card bg-surface border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 180ms;">
             <div class="space-y-5">
-              <span class="pill-tag-light">Completed</span>
+              <span class="pill-tag-accent">Completed</span>
               <div class="space-y-3">
-                <h2 class="text-2xl font-bold tracking-[-0.025em] leading-snug text-sky">
+                <h2 class="text-2xl font-bold tracking-[-0.025em] leading-snug text-ink group-hover:text-heroBlue transition-colors">
                   Facebook Community&nbsp;Building
                 </h2>
-                <p class="text-[15px] leading-[1.7] text-skyDeep">
+                <p class="text-[15px] leading-[1.7] text-body">
                   Completed hands-on training focused on how to build, structure, and operate an engaged small community on&nbsp;Facebook.
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-skyLine text-xs uppercase tracking-[0.06em] text-skyMid">
+            <div class="pt-4 border-t border-line text-xs uppercase tracking-[0.06em] text-muted">
               Community&nbsp;Operations
             </div>
           </article>
 
-          <article class="blur-fade md:col-span-7 sky-card bg-skyTint border border-skySoft p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 240ms;">
+          <article class="blur-fade md:col-span-7 accent-card bg-tint border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 240ms;">
             <div class="space-y-5">
-              <span class="pill-tag-light">Certified</span>
+              <span class="pill-tag-accent">Certified</span>
               <div class="space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-tight text-sky">
-                  IELTS 7.5 &amp; Australian International&nbsp;<span class="italic font-normal">TESOL</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] leading-tight text-ink group-hover:text-heroBlue transition-colors">
+                  IELTS 7.5 &amp; Australian International&nbsp;<span class="italic font-medium text-heroBlue">TESOL</span>
                 </h2>
-                <p class="text-[15.5px] leading-[1.7] text-skyDeep max-w-xl">
+                <p class="text-[15.5px] leading-[1.7] text-body max-w-xl">
                   Bilingual English proficiency and teaching certification for clear cross-market communication, localization, and structured&nbsp;instruction.
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-skyLine flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.06em]">
-              <span class="px-3 py-1 rounded-full bg-white border border-skySoft text-sky font-bold tabular">IELTS 7.5</span>
-              <span class="px-3 py-1 rounded-full bg-white border border-skySoft text-sky font-bold">AIT TESOL</span>
+            <div class="pt-4 border-t border-line flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.06em]">
+              <span class="px-3 py-1 rounded-full bg-white border border-line text-ink font-semibold tabular">IELTS 7.5</span>
+              <span class="px-3 py-1 rounded-full bg-white border border-line text-ink font-semibold">AIT TESOL</span>
             </div>
           </article>
         </div>
@@ -1328,16 +1349,16 @@
     <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social)                              -->
     <!-- =================================================================== -->
     <section id="view-social" class="page-view hidden">
-      <div class="w-full bg-sky text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+      <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-6">
-          <div class="blur-fade text-[11vw] sm:text-[8.5vw] lg:text-[104px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
+          <div class="blur-fade text-[11vw] sm:text-[8.5vw] lg:text-[104px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-white" style="--delay: 0ms;">
             SOCIAL IMPACT
           </div>
-          <div class="border-t border-white/25 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.03em]" style="--delay: 120ms;">
-              Speaking, Community &amp;&nbsp;<span class="italic font-normal">Volunteering.</span>
+          <div class="border-t border-white/15 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em]" style="--delay: 120ms;">
+              Speaking, Community &amp;&nbsp;<span class="italic font-medium text-heroBlue">Volunteering.</span>
             </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/90 leading-[1.5]" style="--delay: 240ms;">
+            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/75 leading-[1.52]" style="--delay: 240ms;">
               Guest speaking, learner communities, and hands-on volunteering that shaped how I communicate and&nbsp;collaborate.
             </p>
           </div>
@@ -1347,60 +1368,60 @@
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5">
 
-          <article class="blur-fade md:col-span-12 sky-card sky-card-blue bg-sky text-white p-8 sm:p-10 lg:p-12 group" style="--delay: 40ms;">
+          <article class="blur-fade md:col-span-12 accent-card bg-ink text-white p-8 sm:p-10 lg:p-12 group" style="--delay: 40ms;">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div class="lg:col-span-5 space-y-4">
-                <span class="pill-tag-blue tabular">Oct 2024</span>
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-tight text-white">
-                  Guest Speaker: <span class="italic font-normal">"Podcast for Beginners"</span>&nbsp;Webinar
+                <span class="pill-tag-dark tabular">Oct 2024</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] leading-tight text-white">
+                  Guest Speaker: <span class="italic font-medium text-heroBlue">"Podcast for Beginners"</span>&nbsp;Webinar
                 </h2>
               </div>
               <div class="lg:col-span-7 space-y-6">
-                <p class="text-[15.5px] leading-[1.72] text-white/95">
+                <p class="text-[15.5px] leading-[1.72] text-white/80">
                   Invited by Mrs. Trang Phan for my first guest speaker role to share practical lessons from creating podcasts for beginners. It sharpened how I organize information, present clearly, and respond flexibly to live audience&nbsp;questions.
                 </p>
-                <div class="pt-4 border-t border-white/25 text-xs uppercase tracking-[0.06em] text-white/85">
+                <div class="pt-4 border-t border-white/15 text-xs uppercase tracking-[0.06em] text-white/60">
                   Invited by Mrs. Trang&nbsp;Phan
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="blur-fade md:col-span-5 sky-card bg-skyTint border border-skyLine p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 120ms;">
+          <article class="blur-fade md:col-span-5 accent-card bg-tint border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 120ms;">
             <div class="space-y-5">
-              <span class="pill-tag-light tabular">2023 - 2024</span>
+              <span class="pill-tag-accent tabular">2023 - 2024</span>
               <div class="space-y-3">
-                <h2 class="text-2xl font-bold tracking-[-0.025em] leading-snug text-sky">
+                <h2 class="text-2xl font-bold tracking-[-0.025em] leading-snug text-ink group-hover:text-heroBlue transition-colors">
                   English Learner Community &amp;&nbsp;Mentorship
                 </h2>
-                <p class="text-[15px] leading-[1.7] text-skyDeep">
+                <p class="text-[15px] leading-[1.7] text-body">
                   Supported English learners on Bino Academy Discord, moderated daily discussions, and built approachable learning habits for Vietnamese&nbsp;students.
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-skyLine text-xs uppercase tracking-[0.06em] text-skyMid">
+            <div class="pt-4 border-t border-line text-xs uppercase tracking-[0.06em] text-muted">
               Bino Academy · Discord
             </div>
           </article>
 
-          <article class="blur-fade md:col-span-7 sky-card bg-surface border border-skySoft p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 180ms;">
+          <article class="blur-fade md:col-span-7 accent-card bg-surface border border-line p-8 sm:p-10 flex flex-col justify-between gap-10 group" style="--delay: 180ms;">
             <div class="space-y-5">
-              <span class="pill-tag-light tabular">Nov 2019</span>
+              <span class="pill-tag-accent tabular">Nov 2019</span>
               <div class="space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-tight text-sky">
-                  Volunteer Tour Guide for Australian&nbsp;<span class="italic font-normal">Soldiers</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] leading-tight text-ink group-hover:text-heroBlue transition-colors">
+                  Volunteer Tour Guide for Australian&nbsp;<span class="italic font-medium text-heroBlue">Soldiers</span>
                 </h2>
-                <p class="text-[15.5px] leading-[1.7] text-skyDeep max-w-xl">
+                <p class="text-[15.5px] leading-[1.7] text-body max-w-xl">
                   Volunteered to support Australian soldiers during their journey to Trang An, Ninh Binh under the mentorship of Mrs. Trang Phan. Working on the ground built practical presentation skills, effective teamwork, and multitasking that continue to shape how I work inside agency and brand&nbsp;teams.
                 </p>
               </div>
             </div>
-            <div class="pt-4 border-t border-skyLine flex flex-wrap items-center justify-between gap-3 text-xs uppercase tracking-[0.06em] text-skyMid">
+            <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs uppercase tracking-[0.06em] text-muted">
               <span>Trang An, Ninh Binh · Mentor: Mrs. Trang&nbsp;Phan</span>
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-3 py-1 rounded-full bg-skyTint border border-skySoft text-sky font-medium">Presentation</span>
-                <span class="px-3 py-1 rounded-full bg-skyTint border border-skySoft text-sky font-medium">Teamwork</span>
-                <span class="px-3 py-1 rounded-full bg-skyTint border border-skySoft text-sky font-medium">Multitasking</span>
+                <span class="px-3 py-1 rounded-full bg-tint border border-line text-ink font-medium">Presentation</span>
+                <span class="px-3 py-1 rounded-full bg-tint border border-line text-ink font-medium">Teamwork</span>
+                <span class="px-3 py-1 rounded-full bg-tint border border-line text-ink font-medium">Multitasking</span>
               </div>
             </div>
           </article>
@@ -1412,16 +1433,16 @@
     <!-- VIEW 7: CONTACT (#contact)                                          -->
     <!-- =================================================================== -->
     <section id="view-contact" class="page-view hidden">
-      <div class="w-full bg-sky text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
+      <div class="w-full bg-ink text-white pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-10">
         <div class="w-full space-y-6">
-          <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[108px] font-bold uppercase tracking-[-0.045em] leading-[0.88] text-white" style="--delay: 0ms;">
+          <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-white" style="--delay: 0ms;">
             CONTACT
           </div>
-          <div class="border-t border-white/25 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.03em]" style="--delay: 120ms;">
-              Let's build something that <span class="italic font-normal">moves&nbsp;forward.</span>
+          <div class="border-t border-white/15 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em]" style="--delay: 120ms;">
+              Let's build something that <span class="italic font-medium text-heroBlue">moves&nbsp;forward.</span>
             </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/90 leading-[1.5]" style="--delay: 240ms;">
+            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-white/75 leading-[1.52]" style="--delay: 240ms;">
               Open for senior content roles and select brand partnerships in social strategy, copywriting, and AI-assisted&nbsp;production.
             </p>
           </div>
@@ -1431,17 +1452,17 @@
       <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
 
-          <div class="blur-fade sky-card bg-skyTint border border-skyLine p-8 sm:p-10 flex flex-col justify-between gap-8" style="--delay: 40ms;">
+          <div class="blur-fade accent-card bg-tint border border-line p-8 sm:p-10 flex flex-col justify-between gap-8" style="--delay: 40ms;">
             <div class="space-y-3">
-              <span class="pill-tag-light">Email</span>
-              <p id="work-email-text" class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-sky break-all">
+              <span class="pill-tag-accent">Email</span>
+              <p id="work-email-text" class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-ink break-all">
                 dat.work277@gmail.com
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
               <a
                 href="mailto:dat.work277@gmail.com"
-                class="btn-sky px-6 py-3 text-xs font-bold uppercase tracking-[0.07em]"
+                class="btn-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.07em]"
               >
                 Send Email <span class="arrow-glide">→</span>
               </a>
@@ -1449,27 +1470,27 @@
                 type="button"
                 id="copy-email-btn"
                 onclick="copyWorkEmail()"
-                class="btn-outline-sky px-5 py-3 text-xs font-bold uppercase tracking-[0.07em]"
+                class="btn-outline-ink px-5 py-3 text-xs font-semibold uppercase tracking-[0.07em]"
               >
                 Copy Email
               </button>
             </div>
           </div>
 
-          <div class="blur-fade sky-card bg-surface border border-skyLine p-8 sm:p-10 flex flex-col justify-between gap-8" style="--delay: 110ms;">
+          <div class="blur-fade accent-card bg-surface border border-line p-8 sm:p-10 flex flex-col justify-between gap-8" style="--delay: 110ms;">
             <div class="space-y-3">
-              <span class="pill-tag-light">Direct Channels</span>
-              <p id="work-phone-text" class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-sky tabular">
+              <span class="pill-tag-accent">Direct Channels</span>
+              <p id="work-phone-text" class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-ink tabular">
                 0975 139 766
               </p>
-              <p class="text-sm text-skyDeep">
+              <p class="text-sm text-body">
                 Available on Email, WhatsApp, Zalo (same number), and Meta (Facebook or&nbsp;Instagram).
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
               <a
                 href="tel:+84975139766"
-                class="btn-sky px-5 py-2.5 text-xs font-bold uppercase tracking-[0.07em]"
+                class="btn-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
               >
                 Call <span class="arrow-glide">→</span>
               </a>
@@ -1477,7 +1498,7 @@
                 href="https://wa.me/84975139766"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-outline-sky px-4 py-2.5 text-xs font-bold uppercase tracking-[0.07em]"
+                class="btn-outline-ink px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
               >
                 WhatsApp ↗
               </a>
@@ -1485,7 +1506,7 @@
                 href="https://zalo.me/0975139766"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-outline-sky px-4 py-2.5 text-xs font-bold uppercase tracking-[0.07em]"
+                class="btn-outline-ink px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
               >
                 Zalo ↗
               </a>
@@ -1493,7 +1514,7 @@
                 href="https://www.facebook.com/nguyen.thanh.dat.305018/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-outline-sky px-4 py-2.5 text-xs font-bold uppercase tracking-[0.07em]"
+                class="btn-outline-ink px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
               >
                 Facebook ↗
               </a>
@@ -1501,7 +1522,7 @@
                 type="button"
                 id="copy-phone-btn"
                 onclick="copyPhoneNumber()"
-                class="btn-outline-sky px-4 py-2.5 text-xs font-bold uppercase tracking-[0.07em]"
+                class="btn-outline-ink px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
               >
                 Copy Number
               </button>
@@ -1512,16 +1533,16 @@
             href="https://www.linkedin.com/in/dat-nguyen-479b2b215/"
             target="_blank"
             rel="noopener noreferrer"
-            class="blur-fade sky-card bg-surface border border-skyLine p-8 sm:p-10 flex flex-col justify-between gap-8 group hover:bg-skyTint transition-colors"
+            class="blur-fade accent-card bg-surface border border-line p-8 sm:p-10 flex flex-col justify-between gap-8 group hover:bg-tint transition-colors"
             style="--delay: 180ms;"
           >
             <div class="space-y-3">
-              <span class="pill-tag-light">LinkedIn</span>
-              <p class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-sky">
+              <span class="pill-tag-accent">LinkedIn</span>
+              <p class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">
                 Connect on LinkedIn ↗
               </p>
             </div>
-            <span class="text-xs font-bold uppercase tracking-[0.07em] text-sky inline-flex items-center gap-1.5">
+            <span class="text-xs font-semibold uppercase tracking-[0.07em] text-ink group-hover:text-heroBlue inline-flex items-center gap-1.5">
               Open Profile <span class="arrow-glide">→</span>
             </span>
           </a>
@@ -1530,16 +1551,16 @@
             href="https://drive.google.com/drive/folders/1vZr9IrxWe00qK8VnG7dNX_yFeyD9RfUe"
             target="_blank"
             rel="noopener noreferrer"
-            class="blur-fade sky-card bg-skyTint border border-skySoft p-8 sm:p-10 flex flex-col justify-between gap-8 group hover:bg-surface transition-colors"
+            class="blur-fade accent-card bg-tint border border-line p-8 sm:p-10 flex flex-col justify-between gap-8 group hover:bg-surface transition-colors"
             style="--delay: 240ms;"
           >
             <div class="space-y-3">
-              <span class="pill-tag-light">Curriculum Vitae</span>
-              <p class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-sky">
+              <span class="pill-tag-accent">Curriculum Vitae</span>
+              <p class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">
                 View &amp; Download CV ↗
               </p>
             </div>
-            <span class="text-xs font-bold uppercase tracking-[0.07em] text-sky inline-flex items-center gap-1.5">
+            <span class="text-xs font-semibold uppercase tracking-[0.07em] text-ink group-hover:text-heroBlue inline-flex items-center gap-1.5">
               Open Folder <span class="arrow-glide">→</span>
             </span>
           </a>
@@ -1550,13 +1571,13 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- PURE LIGHT BLUE & WHITE FOOTER                                        -->
+  <!-- SOLID BLACK FOOTER WITH LIGHT BLUE ACCENT                             -->
   <!-- ===================================================================== -->
-  <footer class="bg-sky text-white">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/85">
+  <footer class="bg-ink text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-        <span class="text-white font-bold">Đạt Nguyễn <span class="italic font-normal">(Darwin)</span></span>
-        <span class="text-white/50">/</span>
+        <span class="text-white font-semibold">Đạt Nguyễn <span class="italic font-normal text-white/80">(Darwin)</span></span>
+        <span class="text-heroBlue">/</span>
         <a href="mailto:dat.work277@gmail.com" class="hover:text-white transition-colors">dat.work277@gmail.com</a>
       </div>
 
@@ -1564,7 +1585,7 @@
         type="button"
         id="footer-next-btn"
         onclick="goToNextView()"
-        class="btn-solid-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.07em] group"
+        class="btn-solid-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.07em] group"
       >
         <span id="footer-next-label">Next: About</span>
         <span class="arrow-glide">→</span>
@@ -1675,8 +1696,15 @@
       if (!siteHeaderEl) return;
       const mobileNavEl = document.getElementById('mobile-nav');
       const isMobileOpen = mobileNavEl && !mobileNavEl.classList.contains('hidden');
-      const isOverHeroBlue = window.scrollY < 48 && !isMobileOpen;
-      siteHeaderEl.classList.toggle('is-over-blue', isOverHeroBlue);
+      const atTop = window.scrollY < 48 && !isMobileOpen;
+
+      if (currentRoute === 'home') {
+        siteHeaderEl.classList.remove('is-over-dark');
+        siteHeaderEl.classList.toggle('is-home-top', atTop);
+      } else {
+        siteHeaderEl.classList.remove('is-home-top');
+        siteHeaderEl.classList.toggle('is-over-dark', atTop);
+      }
     }
 
     window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
@@ -2045,9 +2073,9 @@
 
       document.querySelectorAll('[data-mobile-route]').forEach((link) => {
         if (link.dataset.mobileRoute === activeNavRoute) {
-          link.classList.add('text-sky', 'font-bold');
+          link.classList.add('text-heroBlue', 'font-semibold');
         } else {
-          link.classList.remove('text-sky', 'font-bold');
+          link.classList.remove('text-heroBlue', 'font-semibold');
         }
       });
 
@@ -2103,7 +2131,7 @@
     }
 
     // =========================================================================
-    // 8. PARTNER SLIDING RAIL (CLEAN LIGHT BLUE ON WHITE)
+    // 8. PARTNER SLIDING RAIL (WHITE ON BLACK WITH HERO LIGHT BLUE SLASH)
     // =========================================================================
     const marqueePartners = [
       { name: 'Advant Labs', targetId: 'advant', slide: 0 },
@@ -2133,11 +2161,11 @@
             <button
               type="button"
               onclick="openCollaboration('${item.targetId}', ${item.slide})"
-              class="text-xs sm:text-sm font-medium tracking-[0.07em] uppercase text-sky hover:text-skyDeep transition-colors px-5 sm:px-7 whitespace-nowrap cursor-pointer"
+              class="text-xs sm:text-sm font-medium tracking-[0.07em] uppercase text-white/90 hover:text-heroBlue transition-colors px-5 sm:px-7 whitespace-nowrap cursor-pointer"
             >
               ${item.name}
             </button>
-            <span class="text-skySoft font-normal text-xs select-none" aria-hidden="true">/</span>
+            <span class="text-heroBlue font-semibold text-xs select-none" aria-hidden="true">/</span>
           </div>
         `
           )
@@ -2191,7 +2219,7 @@
       document.getElementById('cap-active-tools').innerHTML = cap.tools
         .map(
           (t) =>
-            `<span class="text-[11px] font-medium uppercase tracking-[0.06em] px-3 py-1 rounded-full border border-skySoft bg-white text-sky">${t}</span>`
+            `<span class="text-[11px] font-medium uppercase tracking-[0.05em] px-3 py-1 rounded-full border border-line bg-white text-ink">${t}</span>`
         )
         .join('');
 
@@ -2209,15 +2237,15 @@
             type="button"
             onclick="selectCapability(${idx})"
             onmouseenter="selectCapability(${idx})"
-            class="cap-row w-full py-3.5 pr-3 border-b border-skyLine flex items-center justify-between text-left cursor-pointer ${
-              isActive ? 'is-active bg-white text-sky' : 'text-skyMid hover:text-sky hover:bg-white/70'
+            class="cap-row w-full py-3.5 pr-3 border-b border-line flex items-center justify-between text-left cursor-pointer ${
+              isActive ? 'is-active bg-white text-ink' : 'text-muted hover:text-ink hover:bg-white/70'
             }"
           >
             <span class="inline-flex items-center gap-3">
-              <span class="text-xs font-bold tabular ${isActive ? 'text-sky' : 'text-skyMid'}">${cap.num}</span>
-              <span class="text-xs font-bold uppercase tracking-[0.08em]">${cap.label}</span>
+              <span class="text-xs font-semibold tabular ${isActive ? 'text-heroBlue' : 'text-muted'}">${cap.num}</span>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em]">${cap.label}</span>
             </span>
-            <span class="cap-plus text-base font-bold leading-none ${isActive ? 'text-sky' : 'text-skyMid'}" aria-hidden="true">+</span>
+            <span class="cap-plus text-base font-semibold leading-none ${isActive ? 'text-heroBlue' : 'text-muted'}" aria-hidden="true">+</span>
           </button>
         `;
         })
@@ -2237,7 +2265,7 @@
 
       const chronological = [...experiences].reverse();
       track.innerHTML = `
-        <div aria-hidden="true" class="absolute left-6 right-6 top-[27px] h-px bg-skyLine z-0"></div>
+        <div aria-hidden="true" class="absolute left-6 right-6 top-[27px] h-px bg-line z-0"></div>
         ${chronological
           .map(
             (item) => `
@@ -2248,12 +2276,12 @@
           >
             <span class="w-3.5 h-3.5 rounded-full border-2 ${
               item.current
-                ? 'bg-sky border-sky timeline-dot-current'
-                : 'bg-white border-sky group-hover:bg-sky transition-colors'
+                ? 'bg-heroBlue border-heroBlue timeline-dot-current'
+                : 'bg-white border-ink group-hover:bg-heroBlue group-hover:border-heroBlue transition-colors'
             }"></span>
-            <span class="mt-3 text-[11px] font-bold uppercase tracking-[0.06em] text-skyMid tabular">${item.yearShort}</span>
-            <span class="mt-0.5 text-xs font-bold text-sky group-hover:text-skyDeep leading-snug">${item.shortName}</span>
-            <span class="text-[10.5px] italic text-skyMid mt-0.5">${item.type === 'Freelance / Part-time' ? 'Freelance' : item.type}</span>
+            <span class="mt-3 text-[11px] font-semibold uppercase tracking-[0.06em] ${item.current ? 'text-heroBlue' : 'text-muted'} tabular">${item.yearShort}</span>
+            <span class="mt-0.5 text-xs font-semibold text-ink group-hover:text-heroBlue leading-snug transition-colors">${item.shortName}</span>
+            <span class="text-[10.5px] italic text-muted mt-0.5">${item.type === 'Freelance / Part-time' ? 'Freelance' : item.type}</span>
           </button>
         `
           )
@@ -2282,13 +2310,13 @@
           const label = type === 'All' ? `All (${experiences.length})` : type;
           const isActive = activeExpFilter === type;
           const styleClass = isActive
-            ? 'rounded-full border border-sky bg-sky text-white cursor-pointer'
-            : 'btn-outline-sky';
+            ? 'rounded-full border border-ink bg-ink text-white cursor-pointer'
+            : 'btn-outline-ink';
           return `
           <button
             type="button"
             onclick="setExpFilter('${type}')"
-            class="px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] ${styleClass}"
+            class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] ${styleClass}"
           >
             ${label}
           </button>
@@ -2324,7 +2352,7 @@
               href="${item.url}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-outline-sky px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em]"
+              class="btn-outline-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em]"
             >
               Visit ↗
             </a>`
@@ -2334,13 +2362,13 @@
           <article id="exp-card-${item.id}" class="blur-fade py-14 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center" style="--delay: ${Math.min(idx, 4) * 60}ms;">
             <div class="lg:col-span-6 space-y-5 ${reverseDesktop ? 'lg:order-2' : 'lg:order-1'}">
               <div class="space-y-1.5">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-sky leading-tight">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink leading-tight">
                   ${item.partner}
                 </h2>
-                <p class="text-base italic font-medium text-skyMid">${item.role}</p>
+                <p class="text-base italic font-medium text-heroBlue">${item.role}</p>
               </div>
 
-              <p class="text-[15.5px] leading-[1.72] text-skyDeep">
+              <p class="text-[15.5px] leading-[1.72] text-body">
                 ${item.summary}
               </p>
 
@@ -2349,7 +2377,7 @@
                 <button
                   type="button"
                   onclick="openCollaboration('${item.id}', 0)"
-                  class="btn-sky px-5 py-2.5 text-xs font-bold uppercase tracking-[0.07em] group"
+                  class="btn-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.07em] group"
                 >
                   <span>Our Collaborations</span>
                   <span class="arrow-glide">→</span>
@@ -2359,21 +2387,21 @@
 
             <div class="lg:col-span-6 ${reverseDesktop ? 'lg:order-1' : 'lg:order-2'}">
               <div class="relative mx-auto max-w-[440px] px-4 py-8 sm:px-10 sm:py-9">
-                <div aria-hidden="true" class="hidden sm:block absolute inset-x-12 inset-y-6 border border-skyLine pointer-events-none"></div>
+                <div aria-hidden="true" class="hidden sm:block absolute inset-x-12 inset-y-6 border border-line pointer-events-none"></div>
 
                 <div class="orbit-float-a absolute top-2 left-0 sm:left-2 z-20 float-card rounded-full px-3.5 py-1.5 flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full ${item.current ? 'bg-sky' : 'bg-skySoft'}"></span>
-                  <span class="text-[11px] font-bold uppercase tracking-[0.06em] text-sky tabular">${item.period}</span>
+                  <span class="w-1.5 h-1.5 rounded-full ${item.current ? 'bg-heroBlue' : 'bg-ink/35'}"></span>
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink tabular">${item.period}</span>
                 </div>
 
                 <div class="orbit-float-b absolute top-10 sm:top-6 right-0 sm:right-2 z-20 float-card-tint rounded-full px-3.5 py-1.5">
-                  <span class="text-[11px] font-bold italic tracking-[0.04em] text-sky">${item.type}</span>
+                  <span class="text-[11px] font-medium italic tracking-[0.02em] text-ink">${item.type}</span>
                 </div>
 
                 <button
                   type="button"
                   onclick="openCollaboration('${item.id}', 0)"
-                  class="relative z-10 block w-full max-w-[300px] sm:max-w-[320px] mx-auto text-left group cursor-pointer bg-skyTint border border-skyLine aspect-square overflow-hidden"
+                  class="relative z-10 block w-full max-w-[300px] sm:max-w-[320px] mx-auto text-left group cursor-pointer bg-tint border border-line aspect-square overflow-hidden"
                   aria-label="Explore collaborations with ${item.partner}"
                 >
                   <img
@@ -2386,17 +2414,17 @@
                     class="w-full h-full object-cover block clean-zoom"
                     onerror="tryNextImageSource(this, '${item.imageBase}')"
                   />
-                  <div id="${fbId}" class="hidden absolute inset-0 bg-skyTint text-skyMid items-center justify-center px-4 text-center">
+                  <div id="${fbId}" class="hidden absolute inset-0 bg-tint text-muted items-center justify-center px-4 text-center">
                     <span class="text-xs font-medium">images/${item.imageBase}.jpg</span>
                   </div>
                 </button>
 
                 <div class="orbit-float-c absolute bottom-2 left-0 sm:left-3 z-20 float-card px-3.5 py-2 max-w-[210px]">
-                  <span class="block text-[11px] font-bold uppercase tracking-[0.06em] text-sky">${item.floatTag}</span>
+                  <span class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-heroBlue">${item.floatTag}</span>
                 </div>
 
                 <div class="orbit-float-a absolute bottom-8 sm:bottom-3 right-0 sm:right-2 z-20 float-card-tint rounded-full px-3.5 py-1.5">
-                  <span class="text-[11px] font-medium text-skyDeep">${item.location}</span>
+                  <span class="text-[11px] font-medium text-body">${item.location}</span>
                 </div>
               </div>
             </div>
@@ -2430,7 +2458,7 @@
             href="${item.url}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-outline-white px-5 py-2 text-xs font-bold uppercase tracking-[0.07em]"
+            class="btn-outline-white px-5 py-2 text-xs font-semibold uppercase tracking-[0.07em]"
           >
             Visit ↗
           </a>`
@@ -2439,27 +2467,27 @@
       const toolsHtml = (item.tools || [])
         .map(
           (t) =>
-            `<span class="px-3 py-1 rounded-full bg-white border border-skySoft text-xs font-medium text-sky">${t}</span>`
+            `<span class="px-3 py-1 rounded-full bg-tint border border-line text-xs font-medium text-ink">${t}</span>`
         )
         .join('');
 
       const rightPanelHtml = isAgency
         ? `
-          <div class="blur-fade lg:col-span-7 bg-surface border border-skyLine p-7 sm:p-10 space-y-6" style="--delay: 140ms;">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-skyLine pb-5">
+          <div class="blur-fade lg:col-span-7 bg-surface border border-line p-7 sm:p-10 space-y-6" style="--delay: 140ms;">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
               <div id="agency-carousel-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Agency projects"></div>
               <div class="inline-flex items-center gap-2">
-                <span id="agency-slide-counter" class="text-xs font-bold text-skyMid tabular mr-1"></span>
+                <span id="agency-slide-counter" class="text-xs font-semibold text-muted tabular mr-1"></span>
                 <button
                   type="button"
                   onclick="stepAgencySlide(-1)"
-                  class="w-9 h-9 btn-outline-sky text-sm font-bold"
+                  class="w-9 h-9 btn-outline-ink text-sm font-semibold"
                   aria-label="Previous project"
                 >←</button>
                 <button
                   type="button"
                   onclick="stepAgencySlide(1)"
-                  class="w-9 h-9 rounded-full bg-sky text-white hover:bg-skyDeep transition-colors flex items-center justify-center text-sm font-bold cursor-pointer"
+                  class="w-9 h-9 rounded-full bg-ink text-white hover:bg-heroBlue transition-colors flex items-center justify-center text-sm font-semibold cursor-pointer"
                   aria-label="Next project"
                 >→</button>
               </div>
@@ -2469,32 +2497,32 @@
           </div>
         `
         : `
-          <div class="blur-fade lg:col-span-7 bg-surface border border-skyLine p-7 sm:p-10" style="--delay: 140ms;">
-            <div class="divide-y divide-skyLine">
+          <div class="blur-fade lg:col-span-7 bg-surface border border-line p-7 sm:p-10" style="--delay: 140ms;">
+            <div class="divide-y divide-line">
               <div class="pb-7 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">01 / Context</span>
-                <p class="text-[15.5px] sm:text-base leading-[1.75] text-skyDeep">${item.collaboration.context}</p>
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / Context</span>
+                <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.context}</p>
               </div>
               <div class="py-7 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">02 / Approach</span>
-                <p class="text-[15.5px] sm:text-base leading-[1.75] text-skyDeep">${item.collaboration.approach}</p>
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Approach</span>
+                <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.approach}</p>
               </div>
               <div class="pt-7 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">03 / Deliverables</span>
-                <p class="text-[15.5px] sm:text-base leading-[1.75] text-skyDeep">${item.collaboration.deliverables}</p>
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Deliverables</span>
+                <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.deliverables}</p>
               </div>
             </div>
           </div>
         `;
 
       root.innerHTML = `
-        <div class="w-full bg-sky text-white pt-28 pb-14 sm:pt-32 sm:pb-20 px-5 sm:px-8 lg:px-10">
+        <div class="w-full bg-ink text-white pt-28 pb-14 sm:pt-32 sm:pb-20 px-5 sm:px-8 lg:px-10">
           <div class="w-full space-y-8">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <button
                 type="button"
                 onclick="navigateTo('experience')"
-                class="btn-outline-white px-5 py-2 text-xs font-bold uppercase tracking-[0.07em]"
+                class="btn-outline-white px-5 py-2 text-xs font-semibold uppercase tracking-[0.07em]"
               >
                 ← Experiences
               </button>
@@ -2502,30 +2530,30 @@
             </div>
 
             <div class="space-y-3">
-              <p class="blur-fade text-xs font-bold uppercase tracking-[0.08em] text-white/90 tabular" style="--delay: 0ms;">
+              <p class="blur-fade text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular" style="--delay: 0ms;">
                 ${item.period} · ${item.type} · ${item.location}
               </p>
-              <h1 class="blur-fade text-4xl sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-[-0.04em] text-white" style="--delay: 100ms;">
+              <h1 class="blur-fade text-4xl sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-[-0.045em] text-white" style="--delay: 100ms;">
                 ${item.partner}
               </h1>
-              <p class="blur-fade text-lg sm:text-2xl italic font-light text-white/95 leading-[1.35]" style="--delay: 200ms;">
+              <p class="blur-fade text-lg sm:text-2xl italic font-normal text-white/75 leading-[1.35]" style="--delay: 200ms;">
                 ${item.role}
               </p>
             </div>
           </div>
         </div>
 
-        <div class="bg-skyTint py-16 sm:py-20 px-5 sm:px-8">
+        <div class="bg-tint py-16 sm:py-20 px-5 sm:px-8">
           <div class="max-w-7xl mx-auto space-y-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
               <div class="blur-fade lg:col-span-5 space-y-8" style="--delay: 80ms;">
                 <div class="relative mx-auto max-w-[380px] px-4 py-7 sm:px-7 sm:py-8">
                   <div class="orbit-float-a absolute top-1 left-0 z-20 float-card rounded-full px-3.5 py-1.5">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.06em] text-sky">${item.floatTag}</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-heroBlue">${item.floatTag}</span>
                   </div>
 
-                  <div class="relative z-10 w-full max-w-[290px] mx-auto aspect-square bg-surface border border-skyLine overflow-hidden">
+                  <div class="relative z-10 w-full max-w-[290px] mx-auto aspect-square bg-surface border border-line overflow-hidden">
                     <img
                       src="images/${item.imageBase}.jpg"
                       data-base="${item.imageBase}"
@@ -2535,21 +2563,21 @@
                       class="w-full h-full object-cover block"
                       onerror="tryNextImageSource(this, '${item.imageBase}')"
                     />
-                    <div id="collab-img-fb" class="hidden absolute inset-0 bg-skyTint text-skyMid items-center justify-center px-4 text-center">
+                    <div id="collab-img-fb" class="hidden absolute inset-0 bg-surface text-muted items-center justify-center px-4 text-center">
                       <span class="text-xs font-medium">images/${item.imageBase}.jpg</span>
                     </div>
                   </div>
 
                   <div class="orbit-float-b absolute bottom-1 right-0 z-20 float-card-tint rounded-full px-3.5 py-1.5">
-                    <span class="text-[11px] font-bold italic text-sky">${item.location}</span>
+                    <span class="text-[11px] font-medium italic text-ink">${item.location}</span>
                   </div>
                 </div>
 
-                <div class="bg-surface border border-skyLine p-6 sm:p-7 space-y-5">
-                  <p class="text-[15px] leading-[1.7] text-skyDeep">
+                <div class="bg-surface border border-line p-6 sm:p-7 space-y-5">
+                  <p class="text-[15px] leading-[1.7] text-body">
                     ${item.summary}
                   </p>
-                  <div class="pt-4 border-t border-skyLine flex flex-wrap gap-2">
+                  <div class="pt-4 border-t border-line flex flex-wrap gap-2">
                     ${toolsHtml}
                   </div>
                 </div>
@@ -2558,11 +2586,11 @@
               ${rightPanelHtml}
             </div>
 
-            <div class="blur-fade bg-surface border border-skyLine px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4" style="--delay: 180ms;">
+            <div class="blur-fade bg-surface border border-line px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4" style="--delay: 180ms;">
               <button
                 type="button"
                 onclick="openCollaboration('${prevItem.id}', 0)"
-                class="text-xs font-bold uppercase tracking-[0.07em] text-skyMid hover:text-sky transition-colors cursor-pointer"
+                class="text-xs font-semibold uppercase tracking-[0.07em] text-muted hover:text-heroBlue transition-colors cursor-pointer"
               >
                 ← ${prevItem.partner}
               </button>
@@ -2570,7 +2598,7 @@
               <button
                 type="button"
                 onclick="navigateTo('experience')"
-                class="text-xs font-bold uppercase tracking-[0.07em] text-sky hover:text-skyDeep transition-colors cursor-pointer"
+                class="text-xs font-semibold uppercase tracking-[0.07em] text-ink hover:text-heroBlue transition-colors cursor-pointer"
               >
                 All Experiences
               </button>
@@ -2578,7 +2606,7 @@
               <button
                 type="button"
                 onclick="openCollaboration('${nextItem.id}', 0)"
-                class="text-xs font-bold uppercase tracking-[0.07em] text-skyMid hover:text-sky transition-colors cursor-pointer"
+                class="text-xs font-semibold uppercase tracking-[0.07em] text-muted hover:text-heroBlue transition-colors cursor-pointer"
               >
                 ${nextItem.partner} →
               </button>
@@ -2618,8 +2646,8 @@
               role="tab"
               aria-selected="${isActive}"
               onclick="selectAgencySlide(${idx})"
-              class="px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] rounded-full cursor-pointer transition-colors ${
-                isActive ? 'bg-sky text-white border border-sky' : 'btn-outline-sky'
+              class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-full cursor-pointer transition-colors ${
+                isActive ? 'bg-heroBlue text-white border border-heroBlue' : 'btn-outline-ink'
               }"
             >
               <span class="tabular mr-1.5">${proj.num}</span>${proj.shortLabel}
@@ -2635,31 +2663,31 @@
 
       stageEl.innerHTML = `
         <div class="carousel-slide-enter space-y-6">
-          <div class="space-y-2 pb-6 border-b border-skyLine">
+          <div class="space-y-2 pb-6 border-b border-line">
             <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.08em]">
-              <span class="font-bold text-sky">${proj.category}</span>
-              <span class="text-skySoft">/</span>
-              <span class="text-skyMid tabular">${proj.period}</span>
+              <span class="font-semibold text-heroBlue">${proj.category}</span>
+              <span class="text-line">/</span>
+              <span class="text-muted tabular">${proj.period}</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-sky">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">
               ${proj.title}
             </h2>
-            <p class="text-sm italic text-skyMid">${proj.scope}</p>
-            ${proj.partners ? `<p class="text-sm text-skyDeep pt-1"><span class="font-bold text-sky">Brands:</span> ${proj.partners}</p>` : ''}
+            <p class="text-sm italic text-muted">${proj.scope}</p>
+            ${proj.partners ? `<p class="text-sm text-body pt-1"><span class="font-semibold text-ink">Brands:</span> ${proj.partners}</p>` : ''}
           </div>
 
-          <div class="divide-y divide-skyLine">
+          <div class="divide-y divide-line">
             <div class="pb-6 space-y-2">
-              <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">01 / Context</span>
-              <p class="text-[15.5px] leading-[1.72] text-skyDeep">${proj.context}</p>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / Context</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.context}</p>
             </div>
             <div class="py-6 space-y-2">
-              <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">02 / Approach</span>
-              <p class="text-[15.5px] leading-[1.72] text-skyDeep">${proj.approach}</p>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Approach</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.approach}</p>
             </div>
             <div class="pt-6 space-y-2">
-              <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">03 / Deliverables</span>
-              <p class="text-[15.5px] leading-[1.72] text-skyDeep">${proj.deliverables}</p>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Deliverables</span>
+              <p class="text-[15.5px] leading-[1.72] text-body">${proj.deliverables}</p>
             </div>
           </div>
         </div>
@@ -2706,11 +2734,11 @@
       const toggleBtn = document.getElementById('copy-mode-toggle');
 
       if (mode === 'split') {
-        splitBtn.className = 'px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] rounded-full border border-sky bg-sky text-white cursor-pointer';
-        toggleBtn.className = 'px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] btn-outline-sky';
+        splitBtn.className = 'px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-full border border-ink bg-ink text-white cursor-pointer';
+        toggleBtn.className = 'px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] btn-outline-ink';
       } else {
-        splitBtn.className = 'px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] btn-outline-sky';
-        toggleBtn.className = 'px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] rounded-full border border-sky bg-sky text-white cursor-pointer';
+        splitBtn.className = 'px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] btn-outline-ink';
+        toggleBtn.className = 'px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-full border border-ink bg-ink text-white cursor-pointer';
       }
 
       renderCopySamples();
@@ -2727,50 +2755,50 @@
         .map((sample, idx) => {
           if (copyDisplayMode === 'split') {
             return `
-            <article class="blur-fade bg-surface border border-skyLine overflow-hidden" style="--delay: ${idx * 80}ms;">
-              <div class="px-6 sm:px-8 py-4 border-b border-skyLine flex items-center justify-between gap-4 bg-skyTint">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">${sample.num}</span>
-                <h3 class="font-bold text-sm sm:text-base text-sky">${sample.title}</h3>
+            <article class="blur-fade bg-surface border border-line overflow-hidden" style="--delay: ${idx * 80}ms;">
+              <div class="px-6 sm:px-8 py-4 border-b border-line flex items-center justify-between gap-4 bg-tint">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">${sample.num}</span>
+                <h3 class="font-semibold text-sm sm:text-base text-ink">${sample.title}</h3>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-skyLine">
-                <div class="p-6 sm:p-8 bg-skyTint/50">
-                  <span class="block text-xs font-bold uppercase tracking-[0.08em] text-skyMid mb-3">Before</span>
-                  <p class="text-[15px] text-skyMid leading-[1.68]">${sample.before}</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-line">
+                <div class="p-6 sm:p-8 bg-tint/60">
+                  <span class="block text-xs font-semibold uppercase tracking-[0.08em] text-muted mb-3">Before</span>
+                  <p class="text-[15px] text-muted leading-[1.68]">${sample.before}</p>
                 </div>
                 <div class="p-6 sm:p-8 bg-surface">
-                  <span class="block text-xs font-bold uppercase tracking-[0.08em] text-sky mb-3">After</span>
-                  <p class="text-base sm:text-lg font-medium text-skyDeep leading-[1.5]">${sample.after}</p>
+                  <span class="block text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue mb-3">After</span>
+                  <p class="text-base sm:text-lg font-medium text-ink leading-[1.5]">${sample.after}</p>
                 </div>
               </div>
 
-              <div class="px-6 sm:px-8 py-4 border-t border-skyLine bg-skyTint text-sm flex flex-col sm:flex-row sm:items-center gap-1.5">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky shrink-0">Why it works:</span>
-                <span class="text-skyDeep">${sample.why}</span>
+              <div class="px-6 sm:px-8 py-4 border-t border-line bg-tint text-sm flex flex-col sm:flex-row sm:items-center gap-1.5">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue shrink-0">Why it works:</span>
+                <span class="text-body">${sample.why}</span>
               </div>
             </article>
           `;
           } else {
             const isAfter = copyToggleStates[idx] === 'after';
             return `
-            <article class="blur-fade bg-surface border border-skyLine overflow-hidden" style="--delay: ${idx * 80}ms;">
-              <div class="px-6 sm:px-8 py-4 border-b border-skyLine flex flex-wrap items-center justify-between gap-3 bg-skyTint">
+            <article class="blur-fade bg-surface border border-line overflow-hidden" style="--delay: ${idx * 80}ms;">
+              <div class="px-6 sm:px-8 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3 bg-tint">
                 <div class="flex items-center gap-3">
-                  <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky tabular">${sample.num}</span>
-                  <h3 class="font-bold text-sm sm:text-base text-sky">${sample.title}</h3>
+                  <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">${sample.num}</span>
+                  <h3 class="font-semibold text-sm sm:text-base text-ink">${sample.title}</h3>
                 </div>
                 <div class="inline-flex items-center gap-2">
                   <button
                     type="button"
                     onclick="toggleSampleVersion(${idx}, 'before')"
-                    class="px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.06em] rounded-full cursor-pointer ${!isAfter ? 'bg-sky text-white border border-sky' : 'btn-outline-sky'}"
+                    class="px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] rounded-full cursor-pointer ${!isAfter ? 'bg-ink text-white border border-ink' : 'btn-outline-ink'}"
                   >
                     Before
                   </button>
                   <button
                     type="button"
                     onclick="toggleSampleVersion(${idx}, 'after')"
-                    class="px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.06em] rounded-full cursor-pointer ${isAfter ? 'bg-sky text-white border border-sky' : 'btn-outline-sky'}"
+                    class="px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] rounded-full cursor-pointer ${isAfter ? 'bg-heroBlue text-white border border-heroBlue' : 'btn-outline-ink'}"
                   >
                     After
                   </button>
@@ -2778,17 +2806,17 @@
               </div>
 
               <div class="p-6 sm:p-10 min-h-[140px] flex flex-col justify-center">
-                <span class="block text-xs font-bold uppercase tracking-[0.08em] ${isAfter ? 'text-sky' : 'text-skyMid'} mb-3">
+                <span class="block text-xs font-semibold uppercase tracking-[0.08em] ${isAfter ? 'text-heroBlue' : 'text-muted'} mb-3">
                   ${isAfter ? 'After' : 'Before'}
                 </span>
-                <p class="${isAfter ? 'text-lg sm:text-xl font-medium text-skyDeep leading-[1.5]' : 'text-base text-skyMid leading-[1.68]'}">
+                <p class="${isAfter ? 'text-lg sm:text-xl font-medium text-ink leading-[1.5]' : 'text-base text-muted leading-[1.68]'}">
                   ${isAfter ? sample.after : sample.before}
                 </p>
               </div>
 
-              <div class="px-6 sm:px-8 py-4 border-t border-skyLine bg-skyTint text-sm flex flex-col sm:flex-row sm:items-center gap-1.5">
-                <span class="text-xs font-bold uppercase tracking-[0.08em] text-sky shrink-0">Why it works:</span>
-                <span class="text-skyDeep">${sample.why}</span>
+              <div class="px-6 sm:px-8 py-4 border-t border-line bg-tint text-sm flex flex-col sm:flex-row sm:items-center gap-1.5">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue shrink-0">Why it works:</span>
+                <span class="text-body">${sample.why}</span>
               </div>
             </article>
           `;
