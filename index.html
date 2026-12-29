@@ -99,7 +99,7 @@
     }
 
     /* ======================================================================= */
-    /* CONSISTENT MINIMALIST WHITE FIXED HEADER                                */
+    /* BORDERLESS FIXED HEADER + BLUE FILL SWEEP NAVIGATION                    */
     /* ======================================================================= */
     .site-header {
       position: fixed;
@@ -107,52 +107,134 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background-color: rgba(255, 255, 255, 0.94);
-      border-bottom: 1px solid var(--line);
+      background-color: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      transition: background-color 0.25s var(--ease-settle), border-color 0.25s var(--ease-settle);
+      transition: background-color 0.25s var(--ease-settle);
     }
 
     .site-header.is-at-top {
       background-color: var(--white);
-      border-bottom-color: transparent;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
 
     .nav-link {
       position: relative;
-      color: var(--muted);
-      padding: 6px 0;
-      transition: color 0.18s var(--ease-settle);
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 3px;
+      color: rgba(10, 10, 10, 0.52);
+      overflow: hidden;
+      transition: color 0.26s var(--ease-settle);
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--hero-blue);
+      transform: scaleY(0);
+      transform-origin: bottom center;
+      z-index: -1;
+      transition: transform 0.28s var(--ease-settle);
     }
 
     .nav-link:hover,
     .nav-link.is-active {
-      color: var(--ink);
+      color: var(--white);
     }
 
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1.5px;
-      background-color: var(--hero-blue);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.22s var(--ease-settle);
-    }
-
-    .nav-link:hover::after,
-    .nav-link.is-active::after {
-      transform: scaleX(1);
+    .nav-link:hover::before,
+    .nav-link.is-active::before {
+      transform: scaleY(1);
     }
 
     .nav-link.is-active {
       font-weight: 600;
+    }
+
+    /* ======================================================================= */
+    /* MUTED-TO-SHARP FADE BUTTONS (OUTHERE / ECHO REFERENCE STYLE)            */
+    /* ======================================================================= */
+    .btn-fade {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      color: var(--ink);
+      opacity: 0.4;
+      transition: opacity 0.25s var(--ease-settle), color 0.25s var(--ease-settle);
+      cursor: pointer;
+    }
+
+    .btn-fade:hover,
+    .btn-fade.is-active {
+      opacity: 1;
+      color: var(--ink);
+    }
+
+    .btn-fade-blue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      color: var(--ink);
+      opacity: 0.42;
+      transition: opacity 0.25s var(--ease-settle), color 0.25s var(--ease-settle);
+      cursor: pointer;
+    }
+
+    .btn-fade-blue:hover,
+    .btn-fade-blue.is-active {
+      opacity: 1;
+      color: var(--hero-blue);
+    }
+
+    .btn-fade-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      color: var(--white);
+      opacity: 0.45;
+      transition: opacity 0.25s var(--ease-settle), color 0.25s var(--ease-settle);
+      cursor: pointer;
+    }
+
+    .btn-fade-dark:hover,
+    .btn-fade-dark.is-active {
+      opacity: 1;
+      color: var(--white);
+    }
+
+    .fade-row {
+      opacity: 0.45;
+      transition: opacity 0.26s var(--ease-settle);
+    }
+
+    .fade-row:hover {
+      opacity: 1;
+    }
+
+    .arrow-glide {
+      display: inline-block;
+      transition: transform 0.22s var(--ease-settle);
+    }
+
+    .group:hover .arrow-glide,
+    .btn-fade:hover .arrow-glide,
+    .btn-fade-blue:hover .arrow-glide,
+    .btn-fade-dark:hover .arrow-glide {
+      transform: translateX(4px);
     }
 
     /* ======================================================================= */
@@ -218,7 +300,6 @@
       justify-content: center;
       overflow: hidden;
       border-radius: 4px;
-      transition: transform 0.25s var(--ease-settle);
     }
 
     @media (min-width: 640px) {
@@ -233,7 +314,7 @@
       height: 100%;
       object-fit: contain;
       filter: grayscale(100%);
-      opacity: 0.72;
+      opacity: 0.48;
       transition: opacity 0.25s var(--ease-settle), filter 0.25s var(--ease-settle), transform 0.25s var(--ease-settle);
     }
 
@@ -241,93 +322,6 @@
       filter: grayscale(0%);
       opacity: 1;
       transform: scale(1.04);
-    }
-
-    /* ======================================================================= */
-    /* BUTTONS, PILLS & MICRO-INTERACTIONS                                     */
-    /* ======================================================================= */
-    .btn-solid-white {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      border-radius: 9999px;
-      background-color: var(--white);
-      color: var(--ink);
-      border: 1.5px solid var(--white);
-      transition: background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle), transform 0.15s var(--ease-settle);
-      cursor: pointer;
-    }
-
-    .btn-solid-white:hover {
-      background-color: var(--hero-blue);
-      color: var(--white);
-      border-color: var(--hero-blue);
-      transform: translateY(-1px);
-    }
-
-    .btn-ink {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      border-radius: 9999px;
-      background-color: var(--ink);
-      color: var(--white);
-      border: 1.5px solid var(--ink);
-      transition: background-color 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle), transform 0.15s var(--ease-settle);
-      cursor: pointer;
-    }
-
-    .btn-ink:hover {
-      background-color: var(--hero-blue);
-      border-color: var(--hero-blue);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline-ink {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      border-radius: 9999px;
-      background-color: var(--white);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      transition: border-color 0.18s var(--ease-settle), background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle), transform 0.15s var(--ease-settle);
-      cursor: pointer;
-    }
-
-    .btn-outline-ink:hover {
-      border-color: var(--hero-blue);
-      color: var(--hero-blue);
-      transform: translateY(-1px);
-    }
-
-    .pill-tag-accent {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 12px;
-      border-radius: 9999px;
-      border: 1px solid rgba(31, 147, 224, 0.35);
-      background-color: var(--white);
-      color: var(--hero-blue);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .arrow-glide {
-      display: inline-block;
-      transition: transform 0.2s var(--ease-settle);
-    }
-
-    .group:hover .arrow-glide,
-    .btn-solid-white:hover .arrow-glide,
-    .btn-ink:hover .arrow-glide,
-    .btn-outline-ink:hover .arrow-glide {
-      transform: translateX(4px);
     }
 
     /* ======================================================================= */
@@ -346,12 +340,14 @@
     }
 
     .mindmap-node {
-      transition: border-color 0.22s var(--ease-settle), background-color 0.22s var(--ease-settle), transform 0.22s var(--ease-settle);
+      transition: background-color 0.24s var(--ease-settle), opacity 0.24s var(--ease-settle), transform 0.24s var(--ease-settle);
+      opacity: 0.55;
     }
 
+    .mindmap-node:hover,
     .mindmap-node.is-highlighted {
-      border-color: var(--hero-blue);
       background-color: var(--tint);
+      opacity: 1;
       transform: translateY(-2px);
     }
 
@@ -459,35 +455,12 @@
 
     .float-card {
       background-color: var(--white);
-      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px -10px rgba(10, 10, 10, 0.14);
     }
 
     .float-card-tint {
       background-color: var(--tint);
-      border: 1px solid var(--line);
-    }
-
-    /* Top Accent Sweep on Cards */
-    .accent-card {
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.22s var(--ease-settle), background-color 0.22s var(--ease-settle);
-    }
-
-    .accent-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 0%;
-      height: 2.5px;
-      background-color: var(--hero-blue);
-      transition: width 0.35s var(--ease-settle);
-      z-index: 2;
-    }
-
-    .accent-card:hover::before {
-      width: 100%;
+      box-shadow: 0 10px 24px -10px rgba(10, 10, 10, 0.10);
     }
 
     /* ======================================================================= */
@@ -565,7 +538,7 @@
 <body class="bg-surface text-ink min-h-screen flex flex-col selection:bg-heroBlue selection:text-white">
 
   <!-- ===================================================================== -->
-  <!-- MINIMALIST WHITE FIXED HEADER (CONSISTENT ACROSS ALL PAGES)           -->
+  <!-- BORDERLESS FIXED HEADER (ALL 6 LINKS RIGHT-ALIGNED + BLUE FILL HOVER) -->
   <!-- ===================================================================== -->
   <header id="site-header" class="site-header is-at-top">
     <div class="w-full px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
@@ -579,53 +552,44 @@
         </a>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-[-0.01em]" aria-label="Primary Navigation">
+      <!-- All 6 Navigation Items Grouped on the Right -->
+      <nav class="hidden lg:flex items-center gap-1.5 text-xs font-medium tracking-[-0.01em]" aria-label="Primary Navigation">
         <a href="#about" data-route="about" onclick="navigateTo('about'); return false;" class="nav-link">About</a>
         <a href="#experience" data-route="experience" onclick="navigateTo('experience'); return false;" class="nav-link">Experiences</a>
         <a href="#skills" data-route="skills" onclick="navigateTo('skills'); return false;" class="nav-link">Skills</a>
         <a href="#achievements" data-route="achievements" onclick="navigateTo('achievements'); return false;" class="nav-link">Achievements</a>
         <a href="#social" data-route="social" onclick="navigateTo('social'); return false;" class="nav-link">Social Contributions</a>
+        <a href="#contact" data-route="contact" onclick="navigateTo('contact'); return false;" class="nav-link">Let's talk</a>
       </nav>
 
-      <div class="flex items-center gap-3 shrink-0">
-        <a
-          href="#contact"
-          data-route="contact"
-          onclick="navigateTo('contact'); return false;"
-          class="hidden sm:inline-flex items-center text-xs sm:text-sm font-semibold tracking-[-0.01em] text-ink hover:text-heroBlue transition-colors"
-        >
-          Get in Touch
-        </a>
-
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          class="lg:hidden w-10 h-10 rounded-full border border-line text-ink flex flex-col items-center justify-center gap-1.5 cursor-pointer hover:border-heroBlue transition-colors"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          aria-label="Toggle navigation menu"
-        >
-          <span class="w-4 h-[1.5px] bg-ink block"></span>
-          <span class="w-4 h-[1.5px] bg-ink block"></span>
-        </button>
-      </div>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="w-5 h-[1.5px] bg-ink block"></span>
+        <span class="w-5 h-[1.5px] bg-ink block"></span>
+      </button>
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav" class="hidden lg:hidden bg-surface border-t border-line">
-      <nav class="w-full px-5 py-5 flex flex-col gap-1 text-xs font-medium uppercase tracking-[0.06em] text-body" aria-label="Mobile Navigation">
-        <a href="#home" data-mobile-route="home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Home</a>
-        <a href="#about" data-mobile-route="about" onclick="navigateTo('about'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">About</a>
-        <a href="#experience" data-mobile-route="experience" onclick="navigateTo('experience'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Experiences</a>
-        <a href="#skills" data-mobile-route="skills" onclick="navigateTo('skills'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Skills</a>
-        <a href="#achievements" data-mobile-route="achievements" onclick="navigateTo('achievements'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Achievements</a>
-        <a href="#social" data-mobile-route="social" onclick="navigateTo('social'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Social Contributions</a>
-        <a href="#contact" data-mobile-route="contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="py-3 px-2 border-b border-line hover:text-ink">Get in Touch</a>
+    <div id="mobile-nav" class="hidden lg:hidden bg-surface shadow-lg">
+      <nav class="w-full px-5 py-6 flex flex-col gap-2 text-sm font-medium text-ink" aria-label="Mobile Navigation">
+        <a href="#home" data-mobile-route="home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="btn-fade py-2">Home</a>
+        <a href="#about" data-mobile-route="about" onclick="navigateTo('about'); closeMobileMenu(); return false;" class="btn-fade py-2">About</a>
+        <a href="#experience" data-mobile-route="experience" onclick="navigateTo('experience'); closeMobileMenu(); return false;" class="btn-fade py-2">Experiences</a>
+        <a href="#skills" data-mobile-route="skills" onclick="navigateTo('skills'); closeMobileMenu(); return false;" class="btn-fade py-2">Skills</a>
+        <a href="#achievements" data-mobile-route="achievements" onclick="navigateTo('achievements'); closeMobileMenu(); return false;" class="btn-fade py-2">Achievements</a>
+        <a href="#social" data-mobile-route="social" onclick="navigateTo('social'); closeMobileMenu(); return false;" class="btn-fade py-2">Social Contributions</a>
+        <a href="#contact" data-mobile-route="contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="btn-fade py-2">Let's talk</a>
         <a
           href="https://drive.google.com/drive/folders/1vZr9IrxWe00qK8VnG7dNX_yFeyD9RfUe"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-3 text-center rounded-full bg-ink text-white py-3 px-4 font-semibold hover:bg-heroBlue transition-colors"
+          class="btn-fade-blue py-2 font-semibold"
         >
           View / Download CV ↗
         </a>
@@ -655,17 +619,17 @@
             <span class="hero-fit-line">still a <span class="italic font-medium text-heroBlue">human</span> job.</span>
           </h1>
 
-          <div class="blur-fade border-t border-line pt-6 sm:pt-7 max-w-2xl" style="--delay: 200ms;">
-            <p class="text-lg sm:text-xl lg:text-2xl font-normal leading-[1.48] tracking-[-0.02em] text-body">
+          <div class="blur-fade max-w-3xl pt-2" style="--delay: 200ms;">
+            <p class="text-lg sm:text-xl lg:text-[22px] font-normal leading-[1.55] tracking-[-0.02em] text-body">
               Hi, I'm <span class="font-semibold text-ink">Dat Nguyen (Darwin)</span>, a social &amp; content&nbsp;strategist.<br />
-              I grow with brands as a <span class="italic font-semibold text-heroBlue">partner</span>, not just someone you hand tasks&nbsp;to.
+              I make your digital presence worth stopping for, worth thinking about, and worth acting&nbsp;on. I grow with brands as a <span class="italic font-semibold text-heroBlue">partner</span>, not just someone you hand tasks&nbsp;to.
             </p>
           </div>
         </div>
       </div>
 
       <!-- BELOW THE FOLD: SOFT-FADED SQUARE LOGO SLIDING RAIL -->
-      <div class="blur-fade w-full border-t border-b border-line bg-surface py-10 sm:py-12 space-y-6" style="--delay: 40ms;">
+      <div class="blur-fade w-full bg-surface py-12 sm:py-16 space-y-6" style="--delay: 40ms;">
         <div class="px-5 sm:px-8 lg:px-10">
           <p class="text-xs font-medium tracking-[0.01em] text-muted">
             Selected partners, past and present
@@ -677,8 +641,8 @@
       </div>
 
       <!-- BAND 2: MINIMALIST CENTERED "HERE'S WHAT I BRING" + 2 CLEAN METRICS -->
-      <div class="bg-surface py-24 sm:py-32 px-5 sm:px-8 border-b border-line">
-        <div class="max-w-5xl mx-auto space-y-16 sm:space-y-20">
+      <div class="bg-surface py-24 sm:py-32 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto space-y-16 sm:space-y-20">
 
           <div class="blur-fade text-center" style="--delay: 40ms;">
             <h2 class="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.04em] leading-[1.04] text-ink editorial-balance">
@@ -686,114 +650,117 @@
             </h2>
           </div>
 
-          <div class="blur-fade grid grid-cols-1 md:grid-cols-2 border-t border-b border-line divide-y md:divide-y-0 md:divide-x divide-line" style="--delay: 140ms;">
-            <div class="py-10 sm:py-12 md:pr-12 space-y-3 text-center md:text-left">
+          <div class="blur-fade grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16" style="--delay: 140ms;">
+            <div class="space-y-3 text-center md:text-left">
               <div class="text-6xl sm:text-7xl font-bold tracking-[-0.045em] text-ink leading-none tabular">
                 <span class="count-up" data-target="4" data-decimals="0" data-suffix="+">4+</span>
               </div>
               <div class="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink">
                 Years of&nbsp;experience
               </div>
-              <p class="text-[15.5px] leading-[1.65] text-body">
+              <p class="text-[15px] leading-[1.6] text-body lg:whitespace-nowrap">
                 Hands-on experience in content strategy, copywriting &amp; social&nbsp;media.
               </p>
             </div>
 
-            <div class="py-10 sm:py-12 md:pl-12 space-y-3 text-center md:text-left">
+            <div class="space-y-3 text-center md:text-left">
               <div class="text-6xl sm:text-7xl font-bold tracking-[-0.045em] text-heroBlue leading-none tabular">
                 <span class="count-up" data-target="10" data-decimals="0" data-suffix="+">10+</span>
               </div>
               <div class="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink">
                 Brands worked&nbsp;with
               </div>
-              <p class="text-[15.5px] leading-[1.65] text-body">
+              <p class="text-[15px] leading-[1.6] text-body lg:whitespace-nowrap">
                 Across luxury hospitality, fintech, B2B, education &amp; AI&nbsp;media.
               </p>
             </div>
           </div>
 
-          <div class="blur-fade text-center" style="--delay: 220ms;">
+          <div class="blur-fade text-center pt-2" style="--delay: 220ms;">
             <button
               type="button"
               onclick="navigateTo('experience')"
-              class="btn-ink px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.07em] group"
+              class="btn-fade text-base sm:text-lg font-semibold tracking-[-0.015em] group"
             >
               <span>Explore Experiences</span>
-              <span class="arrow-glide">→</span>
+              <span class="text-heroBlue arrow-glide">→</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- BAND 3: ULTRA-MINIMALIST DIRECTORY -->
-      <div class="bg-tint py-20 sm:py-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto">
-          <div class="blur-fade border-t border-b border-line divide-y divide-line bg-surface" style="--delay: 80ms;">
-            <button
-              type="button"
-              onclick="navigateTo('about')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
-            >
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / About</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Story &amp;&nbsp;<span class="italic font-medium">Mindmap</span></span>
-                <span class="md:col-span-6 text-[15px] text-body">RMIT background, working style, and core&nbsp;skills.</span>
-              </div>
-              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
-            </button>
+      <!-- BAND 3: ULTRA-MINIMALIST BORDERLESS DIRECTORY (FADE-TO-SHARP ON HOVER) -->
+      <div class="bg-tint py-20 sm:py-28 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-2">
+          <button
+            type="button"
+            onclick="navigateTo('about')"
+            class="fade-row blur-fade w-full py-5 px-2 sm:px-4 flex items-center justify-between gap-6 text-left group cursor-pointer"
+            style="--delay: 40ms;"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-6 flex-1 items-baseline">
+              <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / About</span>
+              <span class="md:col-span-4 font-bold text-2xl sm:text-3xl tracking-[-0.03em] text-ink">Story &amp;&nbsp;<span class="italic font-medium">Mindmap</span></span>
+              <span class="md:col-span-6 text-[15px] text-body">RMIT background, working style, and core&nbsp;skills.</span>
+            </div>
+            <span class="text-xl font-semibold text-heroBlue arrow-glide shrink-0">→</span>
+          </button>
 
-            <button
-              type="button"
-              onclick="navigateTo('experience')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
-            >
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Experiences</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Professional&nbsp;<span class="italic font-medium">Experiences</span></span>
-                <span class="md:col-span-6 text-[15px] text-body">7 partner engagements and agency&nbsp;collaborations.</span>
-              </div>
-              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
-            </button>
+          <button
+            type="button"
+            onclick="navigateTo('experience')"
+            class="fade-row blur-fade w-full py-5 px-2 sm:px-4 flex items-center justify-between gap-6 text-left group cursor-pointer"
+            style="--delay: 90ms;"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-6 flex-1 items-baseline">
+              <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Experiences</span>
+              <span class="md:col-span-4 font-bold text-2xl sm:text-3xl tracking-[-0.03em] text-ink">Professional&nbsp;<span class="italic font-medium">Experiences</span></span>
+              <span class="md:col-span-6 text-[15px] text-body">7 partner engagements and agency&nbsp;collaborations.</span>
+            </div>
+            <span class="text-xl font-semibold text-heroBlue arrow-glide shrink-0">→</span>
+          </button>
 
-            <button
-              type="button"
-              onclick="navigateTo('skills')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
-            >
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Skills</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Tools, AI Stack &amp;&nbsp;<span class="italic font-medium">Copy</span></span>
-                <span class="md:col-span-6 text-[15px] text-body">Everyday production tools and before/after copywriting&nbsp;rewrites.</span>
-              </div>
-              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
-            </button>
+          <button
+            type="button"
+            onclick="navigateTo('skills')"
+            class="fade-row blur-fade w-full py-5 px-2 sm:px-4 flex items-center justify-between gap-6 text-left group cursor-pointer"
+            style="--delay: 140ms;"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-6 flex-1 items-baseline">
+              <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Skills</span>
+              <span class="md:col-span-4 font-bold text-2xl sm:text-3xl tracking-[-0.03em] text-ink">Tools, AI Stack &amp;&nbsp;<span class="italic font-medium">Copy</span></span>
+              <span class="md:col-span-6 text-[15px] text-body">Everyday production tools and before/after copywriting&nbsp;rewrites.</span>
+            </div>
+            <span class="text-xl font-semibold text-heroBlue arrow-glide shrink-0">→</span>
+          </button>
 
-            <button
-              type="button"
-              onclick="navigateTo('achievements')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
-            >
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">04 / Achievements</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Credentials &amp;&nbsp;<span class="italic font-medium">Milestones</span></span>
-                <span class="md:col-span-6 text-[15px] text-body">Ambassador leadership, writing mastery, community building &amp;&nbsp;certifications.</span>
-              </div>
-              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
-            </button>
+          <button
+            type="button"
+            onclick="navigateTo('achievements')"
+            class="fade-row blur-fade w-full py-5 px-2 sm:px-4 flex items-center justify-between gap-6 text-left group cursor-pointer"
+            style="--delay: 190ms;"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-6 flex-1 items-baseline">
+              <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">04 / Achievements</span>
+              <span class="md:col-span-4 font-bold text-2xl sm:text-3xl tracking-[-0.03em] text-ink">Credentials &amp;&nbsp;<span class="italic font-medium">Milestones</span></span>
+              <span class="md:col-span-6 text-[15px] text-body">Ambassador leadership, writing mastery, community building &amp;&nbsp;certifications.</span>
+            </div>
+            <span class="text-xl font-semibold text-heroBlue arrow-glide shrink-0">→</span>
+          </button>
 
-            <button
-              type="button"
-              onclick="navigateTo('social')"
-              class="w-full py-6 px-5 sm:px-8 flex items-center justify-between gap-6 text-left group hover:bg-tint transition-colors cursor-pointer"
-            >
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 flex-1 items-baseline">
-                <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">05 / Social</span>
-                <span class="md:col-span-4 font-bold text-xl tracking-[-0.025em] text-ink group-hover:text-heroBlue transition-colors">Social&nbsp;<span class="italic font-medium">Contributions</span></span>
-                <span class="md:col-span-6 text-[15px] text-body">Guest speaking, learner communities, and&nbsp;volunteering.</span>
-              </div>
-              <span class="text-lg font-semibold text-ink group-hover:text-heroBlue arrow-glide shrink-0">→</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onclick="navigateTo('social')"
+            class="fade-row blur-fade w-full py-5 px-2 sm:px-4 flex items-center justify-between gap-6 text-left group cursor-pointer"
+            style="--delay: 240ms;"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-6 flex-1 items-baseline">
+              <span class="md:col-span-2 text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">05 / Social</span>
+              <span class="md:col-span-4 font-bold text-2xl sm:text-3xl tracking-[-0.03em] text-ink">Social&nbsp;<span class="italic font-medium">Contributions</span></span>
+              <span class="md:col-span-6 text-[15px] text-body">Guest speaking, learner communities, and&nbsp;volunteering.</span>
+            </div>
+            <span class="text-xl font-semibold text-heroBlue arrow-glide shrink-0">→</span>
+          </button>
         </div>
       </div>
     </section>
@@ -802,30 +769,25 @@
     <!-- VIEW 2: ABOUT (#about)                                              -->
     <!-- =================================================================== -->
     <section id="view-about" class="page-view hidden">
-      <!-- Consistent White Editorial Hero Entrance -->
-      <div class="w-full bg-surface text-ink pt-28 pb-14 sm:pt-36 sm:pb-20 px-5 sm:px-8 lg:px-10 border-b border-line">
-        <div class="w-full space-y-6">
-          <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[112px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
-            ABOUT
-          </div>
-          <div class="border-t border-line pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-ink" style="--delay: 120ms;">
-              Between <span class="italic font-medium text-heroBlue">editorial craft</span> and practical&nbsp;execution.
-            </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-body leading-[1.52]" style="--delay: 240ms;">
-              RMIT Professional Communication alumnus partnering with brands across hospitality, fintech, B2B, and&nbsp;education.
-            </p>
-          </div>
+      <!-- Clean Borderless Editorial Hero (Big Title + Direct Description Only) -->
+      <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-5">
+          <h1 class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[112px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
+            ABOUT<span class="text-heroBlue">.</span>
+          </h1>
+          <p class="blur-fade text-lg sm:text-xl lg:text-2xl text-body leading-[1.5] max-w-2xl" style="--delay: 150ms;">
+            RMIT Professional Communication alumnus partnering with brands across hospitality, fintech, B2B, and&nbsp;education.
+          </p>
         </div>
       </div>
 
-      <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
+      <div class="bg-surface py-14 sm:py-20 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto space-y-24">
 
           <!-- Concise Highlighted RMIT Biography -->
           <div class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" style="--delay: 60ms;">
-            <div class="lg:col-span-4 space-y-3">
-              <span class="pill-tag-accent">About Me</span>
+            <div class="lg:col-span-4 space-y-2">
+              <span class="text-xs font-semibold uppercase tracking-[0.1em] text-heroBlue">Background</span>
               <p class="text-sm text-muted leading-relaxed">
                 Bachelor of Professional Communication<br />
                 <span class="font-semibold text-ink">RMIT University Vietnam</span>
@@ -840,7 +802,7 @@
           </div>
 
           <!-- INTERACTIVE MINIMALIST MINDMAP -->
-          <div class="blur-fade pt-14 border-t border-line space-y-12" style="--delay: 100ms;">
+          <div class="blur-fade pt-6 space-y-12" style="--delay: 100ms;">
             <div class="text-center max-w-2xl mx-auto">
               <h2 class="text-3xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-ink leading-none">
                 Core Partnership <span class="italic font-medium text-heroBlue">Mindmap</span>
@@ -870,7 +832,7 @@
                     id="mm-node-0"
                     onmouseenter="highlightMindmap(0)"
                     onclick="highlightMindmap(0)"
-                    class="mindmap-node is-highlighted bg-surface border border-line p-6 space-y-2 cursor-pointer"
+                    class="mindmap-node is-highlighted bg-tint p-6 space-y-2 cursor-pointer"
                   >
                     <span class="text-xs font-semibold text-heroBlue tabular">01</span>
                     <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Social&nbsp;Strategy</h3>
@@ -883,7 +845,7 @@
                     id="mm-node-2"
                     onmouseenter="highlightMindmap(2)"
                     onclick="highlightMindmap(2)"
-                    class="mindmap-node bg-surface border border-line p-6 space-y-2 cursor-pointer"
+                    class="mindmap-node bg-tint p-6 space-y-2 cursor-pointer"
                   >
                     <span class="text-xs font-semibold text-heroBlue tabular">03</span>
                     <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Paid Ads &amp;&nbsp;Audits</h3>
@@ -894,7 +856,7 @@
                 </div>
 
                 <div class="lg:col-span-4 flex justify-center py-2 lg:py-0">
-                  <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-ink text-white flex flex-col items-center justify-center text-center p-6 border-4 border-tint ring-1 ring-line">
+                  <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-ink text-white flex flex-col items-center justify-center text-center p-6">
                     <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-heroBlue">Darwin</span>
                     <span class="text-2xl font-bold tracking-[-0.03em] leading-tight mt-1">Partner<br /><span class="italic font-normal text-white/90">System</span></span>
                   </div>
@@ -905,7 +867,7 @@
                     id="mm-node-1"
                     onmouseenter="highlightMindmap(1)"
                     onclick="highlightMindmap(1)"
-                    class="mindmap-node bg-surface border border-line p-6 space-y-2 cursor-pointer"
+                    class="mindmap-node bg-tint p-6 space-y-2 cursor-pointer"
                   >
                     <span class="text-xs font-semibold text-heroBlue tabular">02</span>
                     <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">Human&nbsp;Copywriting</h3>
@@ -918,7 +880,7 @@
                     id="mm-node-3"
                     onmouseenter="highlightMindmap(3)"
                     onclick="highlightMindmap(3)"
-                    class="mindmap-node bg-surface border border-line p-6 space-y-2 cursor-pointer"
+                    class="mindmap-node bg-tint p-6 space-y-2 cursor-pointer"
                   >
                     <span class="text-xs font-semibold text-heroBlue tabular">04</span>
                     <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">AI Visuals &amp;&nbsp;Editing</h3>
@@ -936,31 +898,26 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience) / RMIT REMOVED       -->
+    <!-- VIEW 3: PROFESSIONAL EXPERIENCES (#experience)                      -->
     <!-- =================================================================== -->
     <section id="view-experience" class="page-view hidden">
-      <!-- Consistent White Editorial Hero Entrance -->
-      <div class="w-full bg-surface text-ink pt-28 pb-14 sm:pt-36 sm:pb-20 px-5 sm:px-8 lg:px-10 border-b border-line">
-        <div class="w-full space-y-6">
-          <div class="blur-fade text-[12vw] sm:text-[8.5vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
-            EXPERIENCES
-          </div>
-          <div class="border-t border-line pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-ink" style="--delay: 120ms;">
-              Partnerships &amp; <span class="italic font-medium text-heroBlue">Track&nbsp;Record.</span>
-            </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-body leading-[1.52]" style="--delay: 240ms;">
-              Working alongside agency, in-house, and AI media partners from 2021 to&nbsp;present.
-            </p>
-          </div>
+      <!-- Clean Borderless Editorial Hero -->
+      <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-5">
+          <h1 class="blur-fade text-[12vw] sm:text-[8.5vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
+            EXPERIENCES<span class="text-heroBlue">.</span>
+          </h1>
+          <p class="blur-fade text-lg sm:text-xl lg:text-2xl text-body leading-[1.5] max-w-2xl" style="--delay: 150ms;">
+            Working alongside agency, in-house, and AI media partners from 2021 to&nbsp;present.
+          </p>
         </div>
       </div>
 
-      <div class="bg-surface py-16 sm:py-24 px-5 sm:px-8">
+      <div class="bg-surface py-10 sm:py-16 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto space-y-16">
 
           <!-- VISUAL HORIZONTAL CAREER TIMELINE (2021 -> PRESENT) -->
-          <div class="blur-fade bg-surface border border-line p-6 sm:p-8 space-y-6" style="--delay: 60ms;">
+          <div class="blur-fade bg-tint p-6 sm:p-8 space-y-6" style="--delay: 60ms;">
             <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.08em] text-muted tabular">
               <span>2021</span>
               <span>Timeline</span>
@@ -972,22 +929,22 @@
             </div>
           </div>
 
-          <!-- Filter Bar -->
-          <div class="blur-fade flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-6" style="--delay: 110ms;">
-            <div id="exp-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter partnerships by type"></div>
+          <!-- Filter Bar (Muted-to-Sharp Text Buttons, Zero Lines) -->
+          <div class="blur-fade flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="--delay: 110ms;">
+            <div id="exp-filters" class="flex flex-wrap items-center gap-6" role="group" aria-label="Filter partnerships by type"></div>
 
             <button
               type="button"
               id="exp-order-btn"
               onclick="toggleExpOrder()"
-              class="self-start sm:self-auto px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] btn-outline-ink tabular"
+              class="self-start sm:self-auto btn-fade text-xs font-semibold uppercase tracking-[0.08em] tabular"
             >
               Newest First ↓
             </button>
           </div>
 
-          <!-- 7 Partner Engagements -->
-          <div id="exp-list" class="divide-y divide-line"></div>
+          <!-- 7 Partner Engagements (Clean Whitespace Separation, No Hairlines) -->
+          <div id="exp-list" class="space-y-20 sm:space-y-24"></div>
         </div>
       </div>
     </section>
@@ -1003,50 +960,42 @@
     <!-- VIEW 4: SKILLS (#skills)                                            -->
     <!-- =================================================================== -->
     <section id="view-skills" class="page-view hidden">
-      <!-- Consistent White Editorial Hero Entrance -->
-      <div class="w-full bg-surface text-ink pt-28 pb-14 sm:pt-36 sm:pb-20 px-5 sm:px-8 lg:px-10 border-b border-line">
-        <div class="w-full space-y-6">
-          <div class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[112px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
-            SKILLS
-          </div>
-          <div class="border-t border-line pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-ink" style="--delay: 120ms;">
-              Tools, AI Stack &amp;&nbsp;<span class="italic font-medium text-heroBlue">Craft.</span>
-            </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-body leading-[1.52]" style="--delay: 240ms;">
-              Everyday strategy, publishing, and AI production systems paired with real copy&nbsp;rewrites.
-            </p>
-          </div>
+      <!-- Clean Borderless Editorial Hero -->
+      <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-5">
+          <h1 class="blur-fade text-[13vw] sm:text-[9vw] lg:text-[112px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
+            SKILLS<span class="text-heroBlue">.</span>
+          </h1>
+          <p class="blur-fade text-lg sm:text-xl lg:text-2xl text-body leading-[1.5] max-w-2xl" style="--delay: 150ms;">
+            Everyday strategy, publishing, and AI production systems paired with real copy&nbsp;rewrites.
+          </p>
         </div>
       </div>
 
-      <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto space-y-20">
+      <div class="bg-surface py-14 sm:py-20 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-24">
 
-          <!-- VISUAL 4-STAGE WORKFLOW PIPELINE + TOOLS MATRIX -->
-          <div class="blur-fade space-y-8" style="--delay: 60ms;">
+          <!-- VISUAL 4-STAGE WORKFLOW PIPELINE + BORDERLESS TOOLS MATRIX -->
+          <div class="blur-fade space-y-10" style="--delay: 60ms;">
             <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.035em] text-ink">
               Tools &amp; AI Stack <span class="italic font-medium text-heroBlue">System</span>
             </h2>
 
-            <div class="hidden lg:grid grid-cols-4 items-center gap-4 px-2" aria-hidden="true">
+            <div class="hidden lg:grid grid-cols-4 items-center gap-6 px-1" aria-hidden="true">
               <div class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular">01</span>
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-ink">Audit &amp; Read</span>
-                <span class="flex-1 h-px bg-line"></span>
-                <span class="text-heroBlue text-xs font-bold">→</span>
+                <span class="text-heroBlue text-xs font-bold ml-auto">→</span>
               </div>
               <div class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular">02</span>
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-ink">Shape Copy</span>
-                <span class="flex-1 h-px bg-line"></span>
-                <span class="text-heroBlue text-xs font-bold">→</span>
+                <span class="text-heroBlue text-xs font-bold ml-auto">→</span>
               </div>
               <div class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular">03</span>
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-ink">Prompt &amp; Stage</span>
-                <span class="flex-1 h-px bg-line"></span>
-                <span class="text-heroBlue text-xs font-bold">→</span>
+                <span class="text-heroBlue text-xs font-bold ml-auto">→</span>
               </div>
               <div class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-full bg-heroBlue text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular">04</span>
@@ -1054,8 +1003,8 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line bg-tint divide-y sm:divide-y-0 lg:divide-x divide-line">
-              <div class="p-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="bg-tint p-7 space-y-4">
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / Content &amp; Analytics</span>
                 <ul class="space-y-2.5 text-[15px] text-body">
                   <li>Meta Business&nbsp;Suite</li>
@@ -1065,7 +1014,7 @@
                 </ul>
               </div>
 
-              <div class="p-7 space-y-4">
+              <div class="bg-tint p-7 space-y-4">
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Copy &amp; CMS</span>
                 <ul class="space-y-2.5 text-[15px] text-body">
                   <li>Editorial&nbsp;Copywriting</li>
@@ -1075,7 +1024,7 @@
                 </ul>
               </div>
 
-              <div class="p-7 space-y-4">
+              <div class="bg-tint p-7 space-y-4">
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / AI &amp; Visual Production</span>
                 <ul class="space-y-2.5 text-[15px] text-body">
                   <li>Gemini Scripting&nbsp;Workflows</li>
@@ -1085,7 +1034,7 @@
                 </ul>
               </div>
 
-              <div class="p-7 space-y-4">
+              <div class="bg-tint p-7 space-y-4">
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">04 / Design &amp; Video</span>
                 <ul class="space-y-2.5 text-[15px] text-body">
                   <li>Canva &amp;&nbsp;Carousels</li>
@@ -1098,18 +1047,18 @@
           </div>
 
           <!-- Copywriting Spotlight -->
-          <div class="blur-fade space-y-8" style="--delay: 120ms;">
-            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <div class="blur-fade space-y-10" style="--delay: 120ms;">
+            <div class="flex flex-wrap items-end justify-between gap-4">
               <h2 class="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.035em] text-ink">
                 Clarity over <span class="italic font-medium text-heroBlue">buzzwords.</span>
               </h2>
 
-              <div class="inline-flex items-center gap-2" role="group" aria-label="Comparison display mode">
+              <div class="inline-flex items-center gap-6" role="group" aria-label="Comparison display mode">
                 <button
                   type="button"
                   id="copy-mode-split"
                   onclick="setCopyMode('split')"
-                  class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-full border border-ink bg-ink text-white cursor-pointer"
+                  class="btn-fade is-active text-xs font-semibold uppercase tracking-[0.08em]"
                 >
                   Side-by-Side
                 </button>
@@ -1117,25 +1066,25 @@
                   type="button"
                   id="copy-mode-toggle"
                   onclick="setCopyMode('toggle')"
-                  class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] btn-outline-ink"
+                  class="btn-fade text-xs font-semibold uppercase tracking-[0.08em]"
                 >
                   Toggle
                 </button>
               </div>
             </div>
 
-            <div id="copy-samples-container" class="space-y-6"></div>
+            <div id="copy-samples-container" class="space-y-8"></div>
 
-            <div class="blur-fade grid grid-cols-1 md:grid-cols-3 border-t border-b border-line divide-y md:divide-y-0 md:divide-x divide-line" style="--delay: 160ms;">
-              <div class="py-6 md:pr-6">
+            <div class="blur-fade grid grid-cols-1 md:grid-cols-3 gap-6 pt-4" style="--delay: 160ms;">
+              <div class="bg-tint p-6">
                 <span class="text-xs font-semibold text-heroBlue tabular">01.</span>
                 <p class="font-bold text-lg tracking-[-0.02em] text-ink mt-1">Name the&nbsp;constraint</p>
               </div>
-              <div class="py-6 md:px-6">
+              <div class="bg-tint p-6">
                 <span class="text-xs font-semibold text-heroBlue tabular">02.</span>
                 <p class="font-bold text-lg tracking-[-0.02em] text-ink mt-1">Cut the&nbsp;warm-up</p>
               </div>
-              <div class="py-6 md:pl-6">
+              <div class="bg-tint p-6">
                 <span class="text-xs font-semibold text-heroBlue tabular">03.</span>
                 <p class="font-bold text-lg tracking-[-0.02em] text-ink mt-1">Write like a human, use AI for&nbsp;leverage</p>
               </div>
@@ -1147,27 +1096,22 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 5: ACHIEVEMENTS (#achievements) / CONSISTENT YEAR TIMELINE     -->
+    <!-- VIEW 5: ACHIEVEMENTS (#achievements)                                -->
     <!-- =================================================================== -->
     <section id="view-achievements" class="page-view hidden">
-      <!-- Consistent White Editorial Hero Entrance -->
-      <div class="w-full bg-surface text-ink pt-28 pb-14 sm:pt-36 sm:pb-20 px-5 sm:px-8 lg:px-10 border-b border-line">
-        <div class="w-full space-y-6">
-          <div class="blur-fade text-[11vw] sm:text-[8vw] lg:text-[104px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
-            ACHIEVEMENTS
-          </div>
-          <div class="border-t border-line pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-ink" style="--delay: 120ms;">
-              Credentials &amp;&nbsp;<span class="italic font-medium text-heroBlue">Milestones.</span>
-            </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-body leading-[1.52]" style="--delay: 240ms;">
-              Leadership recognition, intensive writing mastery, community building, and formal language&nbsp;certifications.
-            </p>
-          </div>
+      <!-- Clean Borderless Editorial Hero -->
+      <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-5">
+          <h1 class="blur-fade text-[11vw] sm:text-[8vw] lg:text-[104px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
+            ACHIEVEMENTS<span class="text-heroBlue">.</span>
+          </h1>
+          <p class="blur-fade text-lg sm:text-xl lg:text-2xl text-body leading-[1.5] max-w-2xl" style="--delay: 150ms;">
+            Leadership recognition, intensive writing mastery, community building, and formal language&nbsp;certifications.
+          </p>
         </div>
       </div>
 
-      <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
+      <div class="bg-surface py-14 sm:py-20 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto">
           <div id="achievements-timeline" class="spine-track space-y-12 md:space-y-16"></div>
         </div>
@@ -1178,24 +1122,19 @@
     <!-- VIEW 6: SOCIAL CONTRIBUTIONS (#social)                              -->
     <!-- =================================================================== -->
     <section id="view-social" class="page-view hidden">
-      <!-- Consistent White Editorial Hero Entrance -->
-      <div class="w-full bg-surface text-ink pt-28 pb-14 sm:pt-36 sm:pb-20 px-5 sm:px-8 lg:px-10 border-b border-line">
-        <div class="w-full space-y-6">
-          <div class="blur-fade text-[11vw] sm:text-[8.5vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
-            SOCIAL IMPACT
-          </div>
-          <div class="border-t border-line pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-ink" style="--delay: 120ms;">
-              Speaking, Community &amp;&nbsp;<span class="italic font-medium text-heroBlue">Volunteering.</span>
-            </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-body leading-[1.52]" style="--delay: 240ms;">
-              Guest speaking, learner communities, and hands-on volunteering that shaped how I communicate and&nbsp;collaborate.
-            </p>
-          </div>
+      <!-- Clean Borderless Editorial Hero -->
+      <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-5">
+          <h1 class="blur-fade text-[11vw] sm:text-[8.5vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
+            SOCIAL IMPACT<span class="text-heroBlue">.</span>
+          </h1>
+          <p class="blur-fade text-lg sm:text-xl lg:text-2xl text-body leading-[1.5] max-w-2xl" style="--delay: 150ms;">
+            Guest speaking, learner communities, and hands-on volunteering that shaped how I communicate and&nbsp;collaborate.
+          </p>
         </div>
       </div>
 
-      <div class="bg-surface py-20 sm:py-24 px-5 sm:px-8">
+      <div class="bg-surface py-14 sm:py-20 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto">
           <div id="social-timeline" class="spine-track space-y-12 md:space-y-16"></div>
         </div>
@@ -1203,32 +1142,27 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 7: CONTACT (#contact) / MINIMALIST DIRECT HERO LAYOUT          -->
+    <!-- VIEW 7: LET'S TALK (#contact) / MINIMALIST BORDERLESS DIRECT LAYOUT -->
     <!-- =================================================================== -->
     <section id="view-contact" class="page-view hidden">
-      <!-- Consistent White Editorial Hero Entrance -->
-      <div class="w-full bg-surface text-ink pt-28 pb-14 sm:pt-36 sm:pb-20 px-5 sm:px-8 lg:px-10 border-b border-line">
-        <div class="w-full space-y-6">
-          <div class="blur-fade text-[11vw] sm:text-[8.5vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
-            GET IN TOUCH
-          </div>
-          <div class="border-t border-line pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <h1 class="blur-fade lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-ink" style="--delay: 120ms;">
-              Let's build something that <span class="italic font-medium text-heroBlue">moves&nbsp;forward.</span>
-            </h1>
-            <p class="blur-fade lg:col-span-5 text-base sm:text-lg text-body leading-[1.52]" style="--delay: 240ms;">
-              Open for senior content roles and select brand&nbsp;partnerships.
-            </p>
-          </div>
+      <!-- Clean Borderless Editorial Hero -->
+      <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-36 sm:pb-16 px-5 sm:px-8 lg:px-10">
+        <div class="w-full space-y-5">
+          <h1 class="blur-fade text-[11vw] sm:text-[8.5vw] lg:text-[108px] font-bold uppercase tracking-[-0.05em] leading-[0.88] text-ink" style="--delay: 0ms;">
+            LET'S TALK<span class="text-heroBlue">.</span>
+          </h1>
+          <p class="blur-fade text-lg sm:text-xl lg:text-2xl text-body leading-[1.5] max-w-2xl" style="--delay: 150ms;">
+            Open for senior content roles and select brand&nbsp;partnerships.
+          </p>
         </div>
       </div>
 
-      <!-- Direct, Clutter-Free Contact Directory (Blur Fade Entrance) -->
-      <div class="bg-surface py-16 sm:py-24 px-5 sm:px-8 lg:px-10">
-        <div class="max-w-7xl mx-auto divide-y divide-line border-b border-line">
+      <!-- Direct, Clutter-Free Contact Info (Blur Fade Entrance, Zero Lines) -->
+      <div class="bg-surface py-12 sm:py-20 px-5 sm:px-8 lg:px-10">
+        <div class="max-w-7xl mx-auto space-y-14 sm:space-y-16">
 
-          <!-- Row 1: Email -->
-          <div class="blur-fade py-9 sm:py-11 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center" style="--delay: 60ms;">
+          <!-- Email -->
+          <div class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-baseline" style="--delay: 60ms;">
             <div class="lg:col-span-3 text-xs font-semibold uppercase tracking-[0.1em] text-heroBlue">
               Email
             </div>
@@ -1236,39 +1170,40 @@
               <a
                 href="mailto:dat.work277@gmail.com"
                 id="work-email-text"
-                class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] text-ink hover:text-heroBlue transition-colors break-all"
+                class="text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-ink hover:text-heroBlue transition-colors break-all"
               >
                 dat.work277@gmail.com
               </a>
             </div>
-            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2.5">
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-6 pt-1">
               <a
                 href="mailto:dat.work277@gmail.com"
-                class="btn-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
+                class="btn-fade text-sm font-semibold group"
               >
-                Mail <span class="arrow-glide">→</span>
+                <span>Mail</span>
+                <span class="text-heroBlue arrow-glide">→</span>
               </a>
               <button
                 type="button"
                 id="copy-email-btn"
                 onclick="copyWorkEmail()"
-                class="btn-outline-ink px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
+                class="btn-fade text-sm font-semibold"
               >
                 Copy
               </button>
             </div>
           </div>
 
-          <!-- Row 2: Phone & Messaging -->
-          <div class="blur-fade py-9 sm:py-11 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center" style="--delay: 130ms;">
+          <!-- Phone & Messaging -->
+          <div class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-baseline" style="--delay: 130ms;">
             <div class="lg:col-span-3 text-xs font-semibold uppercase tracking-[0.1em] text-heroBlue">
               Phone &amp; Chat
             </div>
-            <div class="lg:col-span-5 space-y-1.5">
+            <div class="lg:col-span-5 space-y-2">
               <a
                 href="tel:+84975139766"
                 id="work-phone-text"
-                class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] text-ink hover:text-heroBlue transition-colors tabular inline-block"
+                class="text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-ink hover:text-heroBlue transition-colors tabular inline-block"
               >
                 0975 139 766
               </a>
@@ -1276,12 +1211,12 @@
                 WhatsApp, Zalo (same number), Meta (FB / IG)
               </p>
             </div>
-            <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-2">
+            <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-5 pt-1">
               <a
                 href="https://wa.me/84975139766"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-outline-ink px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
+                class="btn-fade text-sm font-semibold"
               >
                 WhatsApp ↗
               </a>
@@ -1289,7 +1224,7 @@
                 href="https://zalo.me/0975139766"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-outline-ink px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
+                class="btn-fade text-sm font-semibold"
               >
                 Zalo ↗
               </a>
@@ -1297,7 +1232,7 @@
                 href="https://www.facebook.com/nguyen.thanh.dat.305018/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-outline-ink px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
+                class="btn-fade text-sm font-semibold"
               >
                 Facebook ↗
               </a>
@@ -1305,24 +1240,24 @@
                 type="button"
                 id="copy-phone-btn"
                 onclick="copyPhoneNumber()"
-                class="btn-outline-ink px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.07em]"
+                class="btn-fade text-sm font-semibold"
               >
                 Copy
               </button>
             </div>
           </div>
 
-          <!-- Row 3: LinkedIn & CV -->
-          <div class="blur-fade py-9 sm:py-11 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center" style="--delay: 200ms;">
+          <!-- Profiles & CV -->
+          <div class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-baseline" style="--delay: 200ms;">
             <div class="lg:col-span-3 text-xs font-semibold uppercase tracking-[0.1em] text-heroBlue">
               Profiles &amp; CV
             </div>
-            <div class="lg:col-span-9 flex flex-wrap items-center gap-6 sm:gap-10">
+            <div class="lg:col-span-9 flex flex-wrap items-center gap-8 sm:gap-12">
               <a
                 href="https://www.linkedin.com/in/dat-nguyen-479b2b215/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink hover:text-heroBlue transition-colors inline-flex items-center gap-2 group"
+                class="btn-fade text-2xl sm:text-3xl font-bold tracking-[-0.03em] group"
               >
                 <span>LinkedIn</span>
                 <span class="text-heroBlue arrow-glide">↗</span>
@@ -1332,7 +1267,7 @@
                 href="https://drive.google.com/drive/folders/1vZr9IrxWe00qK8VnG7dNX_yFeyD9RfUe"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink hover:text-heroBlue transition-colors inline-flex items-center gap-2 group"
+                class="btn-fade text-2xl sm:text-3xl font-bold tracking-[-0.03em] group"
               >
                 <span>Download CV</span>
                 <span class="text-heroBlue arrow-glide">↗</span>
@@ -1347,10 +1282,10 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- SOLID BLACK FOOTER WITH LIGHT BLUE ACCENT                             -->
+  <!-- CLEAN SOLID BLACK FOOTER (NO BORDER, FADE-TO-SHARP NEXT BUTTON)       -->
   <!-- ===================================================================== -->
-  <footer class="bg-ink text-white border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
+  <footer class="bg-ink text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
         <span class="text-white font-semibold">Đạt Nguyễn <span class="italic font-normal text-white/80">(Darwin)</span></span>
         <span class="text-heroBlue">/</span>
@@ -1361,10 +1296,10 @@
         type="button"
         id="footer-next-btn"
         onclick="goToNextView()"
-        class="btn-solid-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.07em] group"
+        class="btn-fade-dark text-xs font-semibold uppercase tracking-[0.08em] group"
       >
         <span id="footer-next-label">Next: About</span>
-        <span class="arrow-glide">→</span>
+        <span class="text-heroBlue arrow-glide">→</span>
       </button>
     </div>
   </footer>
@@ -1880,7 +1815,7 @@
     ];
 
     // =========================================================================
-    // 6. ACHIEVEMENTS & SOCIAL TIMELINE DATA (CONSISTENT YEARS THROUGHOUT)
+    // 6. ACHIEVEMENTS & SOCIAL TIMELINE DATA (CONSISTENT YEARS, ZERO HAIRLINES)
     // =========================================================================
     const achievementMilestones = [
       {
@@ -1960,22 +1895,22 @@
         .map((item, idx) => {
           const isLeft = idx % 2 === 0;
           const tagsHtml = item.tags.length
-            ? `<div class="flex flex-wrap gap-1.5 pt-2">
+            ? `<div class="flex flex-wrap gap-3 pt-1">
                 ${item.tags
                   .map(
                     (t) =>
-                      `<span class="px-3 py-1 rounded-full bg-surface border border-line text-xs font-medium text-ink">${t}</span>`
+                      `<span class="text-xs font-semibold text-heroBlue">${t}</span>`
                   )
                   .join('')}
               </div>`
             : '';
 
           const cardClass = item.highlight
-            ? 'accent-card bg-ink text-white p-7 sm:p-9 space-y-4'
-            : 'accent-card bg-tint border border-line p-7 sm:p-9 space-y-4';
+            ? 'bg-ink text-white p-7 sm:p-9 space-y-4'
+            : 'bg-tint p-7 sm:p-9 space-y-4';
 
           const descClass = item.highlight ? 'text-white/80' : 'text-body';
-          const metaClass = item.highlight ? 'text-white/55 border-white/15' : 'text-muted border-line';
+          const metaClass = item.highlight ? 'text-white/55' : 'text-muted';
           const numStr = String(idx + 1).padStart(2, '0');
 
           return `
@@ -2009,7 +1944,7 @@
                   </p>
                   ${
                     item.meta || tagsHtml
-                      ? `<div class="pt-4 border-t ${metaClass} space-y-2">
+                      ? `<div class="pt-2 ${metaClass} space-y-2">
                           ${item.meta ? `<div class="text-xs uppercase tracking-[0.06em]">${item.meta}</div>` : ''}
                           ${tagsHtml}
                         </div>`
@@ -2034,7 +1969,7 @@
       skills: 'Skills',
       achievements: 'Achievements',
       social: 'Social Contributions',
-      contact: 'Get in Touch',
+      contact: "Let's talk",
     };
 
     let currentRoute = 'home';
@@ -2098,11 +2033,7 @@
       });
 
       document.querySelectorAll('[data-mobile-route]').forEach((link) => {
-        if (link.dataset.mobileRoute === activeNavRoute) {
-          link.classList.add('text-heroBlue', 'font-semibold');
-        } else {
-          link.classList.remove('text-heroBlue', 'font-semibold');
-        }
+        link.classList.toggle('is-active', link.dataset.mobileRoute === activeNavRoute);
       });
 
       const baseRouteForNext = route === 'collab' ? 'experience' : route;
@@ -2200,7 +2131,7 @@
                   onerror="tryNextLogoSource(this, '${item.logoBase}')"
                 />
               </span>
-              <span class="hidden text-sm sm:text-base font-semibold tracking-[-0.02em] text-ink/75 group-hover:text-heroBlue transition-colors whitespace-nowrap">
+              <span class="hidden text-sm sm:text-base font-semibold tracking-[-0.02em] text-ink/45 group-hover:text-ink transition-colors whitespace-nowrap">
                 ${item.name}
               </span>
             </button>
@@ -2232,7 +2163,7 @@
           <button
             type="button"
             onclick="jumpToExperience('${item.id}')"
-            class="relative z-10 flex flex-col items-center text-center group cursor-pointer px-1"
+            class="relative z-10 flex flex-col items-center text-center group cursor-pointer px-1 opacity-55 hover:opacity-100 transition-opacity"
           >
             <span class="w-3.5 h-3.5 rounded-full border-2 ${
               item.current
@@ -2269,16 +2200,14 @@
         .map((type) => {
           const label = type === 'All' ? `All (${experiences.length})` : type;
           const isActive = activeExpFilter === type;
-          const styleClass = isActive
-            ? 'rounded-full border border-ink bg-ink text-white cursor-pointer'
-            : 'btn-outline-ink';
           return `
           <button
             type="button"
             onclick="setExpFilter('${type}')"
-            class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] ${styleClass}"
+            class="btn-fade text-xs font-semibold uppercase tracking-[0.08em] ${isActive ? 'is-active' : ''}"
           >
-            ${label}
+            ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-heroBlue inline-block"></span>' : ''}
+            <span>${label}</span>
           </button>
         `;
         })
@@ -2312,14 +2241,14 @@
               href="${item.url}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-outline-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em]"
+              class="btn-fade text-sm font-semibold"
             >
               Visit ↗
             </a>`
             : '';
 
           return `
-          <article id="exp-card-${item.id}" class="blur-fade py-14 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center" style="--delay: ${Math.min(idx, 4) * 60}ms;">
+          <article id="exp-card-${item.id}" class="blur-fade grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center" style="--delay: ${Math.min(idx, 4) * 60}ms;">
             <div class="lg:col-span-6 space-y-5 ${reverseDesktop ? 'lg:order-2' : 'lg:order-1'}">
               <div class="space-y-1.5">
                 <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink leading-tight">
@@ -2332,36 +2261,34 @@
                 ${item.summary}
               </p>
 
-              <div class="pt-2 flex flex-wrap items-center gap-3">
+              <div class="pt-2 flex flex-wrap items-center gap-7">
                 ${visitBtn}
                 <button
                   type="button"
                   onclick="openCollaboration('${item.id}', 0)"
-                  class="btn-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.07em] group"
+                  class="btn-fade text-sm font-semibold group"
                 >
                   <span>Our Collaborations</span>
-                  <span class="arrow-glide">→</span>
+                  <span class="text-heroBlue arrow-glide">→</span>
                 </button>
               </div>
             </div>
 
             <div class="lg:col-span-6 ${reverseDesktop ? 'lg:order-1' : 'lg:order-2'}">
               <div class="relative mx-auto max-w-[440px] px-4 py-8 sm:px-10 sm:py-9">
-                <div aria-hidden="true" class="hidden sm:block absolute inset-x-12 inset-y-6 border border-line pointer-events-none"></div>
-
-                <div class="orbit-float-a absolute top-2 left-0 sm:left-2 z-20 float-card rounded-full px-3.5 py-1.5 flex items-center gap-2">
+                <div class="orbit-float-a absolute top-2 left-0 sm:left-2 z-20 float-card rounded-sm px-3.5 py-1.5 flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full ${item.current ? 'bg-heroBlue' : 'bg-ink/35'}"></span>
                   <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink tabular">${item.period}</span>
                 </div>
 
-                <div class="orbit-float-b absolute top-10 sm:top-6 right-0 sm:right-2 z-20 float-card-tint rounded-full px-3.5 py-1.5">
+                <div class="orbit-float-b absolute top-10 sm:top-6 right-0 sm:right-2 z-20 float-card-tint rounded-sm px-3.5 py-1.5">
                   <span class="text-[11px] font-medium italic tracking-[0.02em] text-ink">${item.type}</span>
                 </div>
 
                 <button
                   type="button"
                   onclick="openCollaboration('${item.id}', 0)"
-                  class="relative z-10 block w-full max-w-[300px] sm:max-w-[320px] mx-auto text-left group cursor-pointer bg-tint border border-line aspect-square overflow-hidden"
+                  class="relative z-10 block w-full max-w-[300px] sm:max-w-[320px] mx-auto text-left group cursor-pointer bg-tint aspect-square overflow-hidden"
                   aria-label="Explore collaborations with ${item.partner}"
                 >
                   <img
@@ -2379,11 +2306,11 @@
                   </div>
                 </button>
 
-                <div class="orbit-float-c absolute bottom-2 left-0 sm:left-3 z-20 float-card px-3.5 py-2 max-w-[210px]">
+                <div class="orbit-float-c absolute bottom-2 left-0 sm:left-3 z-20 float-card rounded-sm px-3.5 py-2 max-w-[210px]">
                   <span class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-heroBlue">${item.floatTag}</span>
                 </div>
 
-                <div class="orbit-float-a absolute bottom-8 sm:bottom-3 right-0 sm:right-2 z-20 float-card-tint rounded-full px-3.5 py-1.5">
+                <div class="orbit-float-a absolute bottom-8 sm:bottom-3 right-0 sm:right-2 z-20 float-card-tint rounded-sm px-3.5 py-1.5">
                   <span class="text-[11px] font-medium text-body">${item.location}</span>
                 </div>
               </div>
@@ -2397,7 +2324,7 @@
     }
 
     // =========================================================================
-    // 11. OUR COLLABORATIONS DETAIL VIEW (CONSISTENT WHITE HERO + CAROUSEL)
+    // 11. OUR COLLABORATIONS DETAIL VIEW (BORDERLESS + FADE BUTTONS + CAROUSEL)
     // =========================================================================
     function renderCollaborationView(partnerId) {
       const root = document.getElementById('collab-root');
@@ -2418,7 +2345,7 @@
             href="${item.url}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-outline-ink px-5 py-2 text-xs font-semibold uppercase tracking-[0.07em]"
+            class="btn-fade text-xs font-semibold uppercase tracking-[0.08em]"
           >
             Visit ↗
           </a>`
@@ -2427,20 +2354,20 @@
       const toolsHtml = (item.tools || [])
         .map(
           (t) =>
-            `<span class="px-3 py-1 rounded-full bg-tint border border-line text-xs font-medium text-ink">${t}</span>`
+            `<span class="text-xs font-medium text-muted">${t}</span>`
         )
-        .join('');
+        .join('<span class="text-heroBlue/50">·</span>');
 
       const metricsBannerHtml = item.metrics
         ? `
-          <div class="blur-fade bg-ink text-white p-7 sm:p-10 space-y-8" style="--delay: 60ms;">
-            <div class="space-y-2 border-b border-white/15 pb-6">
+          <div class="blur-fade bg-ink text-white p-8 sm:p-10 space-y-8" style="--delay: 60ms;">
+            <div class="space-y-2">
               <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue">${item.metrics.periodLabel}</span>
               <p class="text-xl sm:text-2xl font-semibold leading-[1.38] tracking-[-0.02em] text-white">
                 ${item.metrics.statement}
               </p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 pt-2">
               ${item.metrics.items
                 .map(
                   (m, mIdx) => `
@@ -2473,21 +2400,21 @@
 
       const rightPanelHtml = isAgency
         ? `
-          <div class="blur-fade lg:col-span-7 bg-surface border border-line p-7 sm:p-10 space-y-6" style="--delay: 140ms;">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
-              <div id="agency-carousel-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Agency projects"></div>
-              <div class="inline-flex items-center gap-2">
-                <span id="agency-slide-counter" class="text-xs font-semibold text-muted tabular mr-1"></span>
+          <div class="blur-fade lg:col-span-7 bg-surface p-7 sm:p-10 space-y-8" style="--delay: 140ms;">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div id="agency-carousel-tabs" class="flex flex-wrap items-center gap-6" role="tablist" aria-label="Agency projects"></div>
+              <div class="inline-flex items-center gap-4">
+                <span id="agency-slide-counter" class="text-xs font-semibold text-muted tabular"></span>
                 <button
                   type="button"
                   onclick="stepAgencySlide(-1)"
-                  class="w-9 h-9 btn-outline-ink text-sm font-semibold"
+                  class="btn-fade text-base font-semibold"
                   aria-label="Previous project"
                 >←</button>
                 <button
                   type="button"
                   onclick="stepAgencySlide(1)"
-                  class="w-9 h-9 rounded-full bg-ink text-white hover:bg-heroBlue transition-colors flex items-center justify-center text-sm font-semibold cursor-pointer"
+                  class="btn-fade text-base font-semibold"
                   aria-label="Next project"
                 >→</button>
               </div>
@@ -2497,33 +2424,30 @@
           </div>
         `
         : `
-          <div class="blur-fade lg:col-span-7 bg-surface border border-line p-7 sm:p-10" style="--delay: 140ms;">
-            <div class="divide-y divide-line">
-              <div class="pb-7 space-y-2.5">
-                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / Context</span>
-                <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.context}</p>
-              </div>
-              <div class="py-7 space-y-2.5">
-                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Approach</span>
-                <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.approach}</p>
-              </div>
-              <div class="pt-7 space-y-2.5">
-                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Deliverables</span>
-                <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.deliverables}</p>
-              </div>
+          <div class="blur-fade lg:col-span-7 bg-surface p-7 sm:p-10 space-y-9" style="--delay: 140ms;">
+            <div class="space-y-2">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / Context</span>
+              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.context}</p>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Approach</span>
+              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.approach}</p>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Deliverables</span>
+              <p class="text-[15.5px] sm:text-base leading-[1.75] text-body">${item.collaboration.deliverables}</p>
             </div>
           </div>
         `;
 
       root.innerHTML = `
-        <!-- Consistent White Editorial Hero Entrance -->
-        <div class="w-full bg-surface text-ink pt-28 pb-14 sm:pt-32 sm:pb-20 px-5 sm:px-8 lg:px-10 border-b border-line">
+        <div class="w-full bg-surface text-ink pt-28 pb-12 sm:pt-32 sm:pb-16 px-5 sm:px-8 lg:px-10">
           <div class="w-full space-y-8">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <button
                 type="button"
                 onclick="navigateTo('experience')"
-                class="btn-outline-ink px-5 py-2 text-xs font-semibold uppercase tracking-[0.07em]"
+                class="btn-fade text-xs font-semibold uppercase tracking-[0.08em]"
               >
                 ← Experiences
               </button>
@@ -2552,11 +2476,11 @@
 
               <div class="blur-fade lg:col-span-5 space-y-8" style="--delay: 80ms;">
                 <div class="relative mx-auto max-w-[380px] px-4 py-7 sm:px-7 sm:py-8">
-                  <div class="orbit-float-a absolute top-1 left-0 z-20 float-card rounded-full px-3.5 py-1.5">
+                  <div class="orbit-float-a absolute top-1 left-0 z-20 float-card rounded-sm px-3.5 py-1.5">
                     <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-heroBlue">${item.floatTag}</span>
                   </div>
 
-                  <div class="relative z-10 w-full max-w-[290px] mx-auto aspect-square bg-surface border border-line overflow-hidden">
+                  <div class="relative z-10 w-full max-w-[290px] mx-auto aspect-square bg-surface overflow-hidden">
                     <img
                       src="images/${item.imageBase}.jpg"
                       data-base="${item.imageBase}"
@@ -2571,16 +2495,16 @@
                     </div>
                   </div>
 
-                  <div class="orbit-float-b absolute bottom-1 right-0 z-20 float-card-tint rounded-full px-3.5 py-1.5">
+                  <div class="orbit-float-b absolute bottom-1 right-0 z-20 float-card-tint rounded-sm px-3.5 py-1.5">
                     <span class="text-[11px] font-medium italic text-ink">${item.location}</span>
                   </div>
                 </div>
 
-                <div class="bg-surface border border-line p-6 sm:p-7 space-y-5">
+                <div class="bg-surface p-6 sm:p-7 space-y-5">
                   <p class="text-[15px] leading-[1.7] text-body">
                     ${item.summary}
                   </p>
-                  <div class="pt-4 border-t border-line flex flex-wrap gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     ${toolsHtml}
                   </div>
                 </div>
@@ -2589,11 +2513,11 @@
               ${rightPanelHtml}
             </div>
 
-            <div class="blur-fade bg-surface border border-line px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4" style="--delay: 180ms;">
+            <div class="blur-fade px-2 py-4 flex flex-wrap items-center justify-between gap-4" style="--delay: 180ms;">
               <button
                 type="button"
                 onclick="openCollaboration('${prevItem.id}', 0)"
-                class="text-xs font-semibold uppercase tracking-[0.07em] text-muted hover:text-heroBlue transition-colors cursor-pointer"
+                class="btn-fade text-xs font-semibold uppercase tracking-[0.08em]"
               >
                 ← ${prevItem.partner}
               </button>
@@ -2601,7 +2525,7 @@
               <button
                 type="button"
                 onclick="navigateTo('experience')"
-                class="text-xs font-semibold uppercase tracking-[0.07em] text-ink hover:text-heroBlue transition-colors cursor-pointer"
+                class="btn-fade text-xs font-semibold uppercase tracking-[0.08em]"
               >
                 All Experiences
               </button>
@@ -2609,7 +2533,7 @@
               <button
                 type="button"
                 onclick="openCollaboration('${nextItem.id}', 0)"
-                class="text-xs font-semibold uppercase tracking-[0.07em] text-muted hover:text-heroBlue transition-colors cursor-pointer"
+                class="btn-fade text-xs font-semibold uppercase tracking-[0.08em]"
               >
                 ${nextItem.partner} →
               </button>
@@ -2649,11 +2573,10 @@
               role="tab"
               aria-selected="${isActive}"
               onclick="selectAgencySlide(${idx})"
-              class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-full cursor-pointer transition-colors ${
-                isActive ? 'bg-heroBlue text-white border border-heroBlue' : 'btn-outline-ink'
-              }"
+              class="btn-fade text-xs font-semibold uppercase tracking-[0.07em] ${isActive ? 'is-active' : ''}"
             >
-              <span class="tabular mr-1.5">${proj.num}</span>${proj.shortLabel}
+              <span class="tabular ${isActive ? 'text-heroBlue' : ''}">${proj.num}</span>
+              <span>${proj.shortLabel}</span>
             </button>
           `;
         })
@@ -2665,11 +2588,11 @@
       }
 
       stageEl.innerHTML = `
-        <div class="carousel-slide-enter space-y-6">
-          <div class="space-y-2 pb-6 border-b border-line">
+        <div class="carousel-slide-enter space-y-8">
+          <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.08em]">
               <span class="font-semibold text-heroBlue">${proj.category}</span>
-              <span class="text-line">/</span>
+              <span class="text-muted">/</span>
               <span class="text-muted tabular">${proj.period}</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">
@@ -2679,16 +2602,16 @@
             ${proj.partners ? `<p class="text-sm text-body pt-1"><span class="font-semibold text-ink">Brands:</span> ${proj.partners}</p>` : ''}
           </div>
 
-          <div class="divide-y divide-line">
-            <div class="pb-6 space-y-2">
+          <div class="space-y-7">
+            <div class="space-y-2">
               <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">01 / Context</span>
               <p class="text-[15.5px] leading-[1.72] text-body">${proj.context}</p>
             </div>
-            <div class="py-6 space-y-2">
+            <div class="space-y-2">
               <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">02 / Approach</span>
               <p class="text-[15.5px] leading-[1.72] text-body">${proj.approach}</p>
             </div>
-            <div class="pt-6 space-y-2">
+            <div class="space-y-2">
               <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">03 / Deliverables</span>
               <p class="text-[15.5px] leading-[1.72] text-body">${proj.deliverables}</p>
             </div>
@@ -2705,7 +2628,7 @@
     });
 
     // =========================================================================
-    // 12. SKILLS VIEW: COPYWRITING SPOTLIGHT
+    // 12. SKILLS VIEW: COPYWRITING SPOTLIGHT (BORDERLESS + FADE BUTTONS)
     // =========================================================================
     const copySamples = [
       {
@@ -2736,13 +2659,8 @@
       const splitBtn = document.getElementById('copy-mode-split');
       const toggleBtn = document.getElementById('copy-mode-toggle');
 
-      if (mode === 'split') {
-        splitBtn.className = 'px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-full border border-ink bg-ink text-white cursor-pointer';
-        toggleBtn.className = 'px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] btn-outline-ink';
-      } else {
-        splitBtn.className = 'px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] btn-outline-ink';
-        toggleBtn.className = 'px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-full border border-ink bg-ink text-white cursor-pointer';
-      }
+      if (splitBtn) splitBtn.classList.toggle('is-active', mode === 'split');
+      if (toggleBtn) toggleBtn.classList.toggle('is-active', mode === 'toggle');
 
       renderCopySamples();
     }
@@ -2758,24 +2676,24 @@
         .map((sample, idx) => {
           if (copyDisplayMode === 'split') {
             return `
-            <article class="blur-fade bg-surface border border-line overflow-hidden" style="--delay: ${idx * 80}ms;">
-              <div class="px-6 sm:px-8 py-4 border-b border-line flex items-center justify-between gap-4 bg-tint">
+            <article class="blur-fade bg-tint p-6 sm:p-8 space-y-6" style="--delay: ${idx * 80}ms;">
+              <div class="flex items-center justify-between gap-4">
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">${sample.num}</span>
                 <h3 class="font-semibold text-sm sm:text-base text-ink">${sample.title}</h3>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-line">
-                <div class="p-6 sm:p-8 bg-tint/60">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 bg-surface/65">
                   <span class="block text-xs font-semibold uppercase tracking-[0.08em] text-muted mb-3">Before</span>
                   <p class="text-[15px] text-muted leading-[1.68]">${sample.before}</p>
                 </div>
-                <div class="p-6 sm:p-8 bg-surface">
+                <div class="p-6 bg-surface">
                   <span class="block text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue mb-3">After</span>
                   <p class="text-base sm:text-lg font-medium text-ink leading-[1.5]">${sample.after}</p>
                 </div>
               </div>
 
-              <div class="px-6 sm:px-8 py-4 border-t border-line bg-tint text-sm flex flex-col sm:flex-row sm:items-center gap-1.5">
+              <div class="text-sm flex flex-col sm:flex-row sm:items-center gap-1.5">
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue shrink-0">Why it works:</span>
                 <span class="text-body">${sample.why}</span>
               </div>
@@ -2784,31 +2702,31 @@
           } else {
             const isAfter = copyToggleStates[idx] === 'after';
             return `
-            <article class="blur-fade bg-surface border border-line overflow-hidden" style="--delay: ${idx * 80}ms;">
-              <div class="px-6 sm:px-8 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3 bg-tint">
+            <article class="blur-fade bg-tint p-6 sm:p-8 space-y-6" style="--delay: ${idx * 80}ms;">
+              <div class="flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                   <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue tabular">${sample.num}</span>
                   <h3 class="font-semibold text-sm sm:text-base text-ink">${sample.title}</h3>
                 </div>
-                <div class="inline-flex items-center gap-2">
+                <div class="inline-flex items-center gap-5">
                   <button
                     type="button"
                     onclick="toggleSampleVersion(${idx}, 'before')"
-                    class="px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] rounded-full cursor-pointer ${!isAfter ? 'bg-ink text-white border border-ink' : 'btn-outline-ink'}"
+                    class="btn-fade text-xs font-semibold uppercase tracking-[0.08em] ${!isAfter ? 'is-active' : ''}"
                   >
                     Before
                   </button>
                   <button
                     type="button"
                     onclick="toggleSampleVersion(${idx}, 'after')"
-                    class="px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] rounded-full cursor-pointer ${isAfter ? 'bg-heroBlue text-white border border-heroBlue' : 'btn-outline-ink'}"
+                    class="btn-fade-blue text-xs font-semibold uppercase tracking-[0.08em] ${isAfter ? 'is-active' : ''}"
                   >
                     After
                   </button>
                 </div>
               </div>
 
-              <div class="p-6 sm:p-10 min-h-[140px] flex flex-col justify-center">
+              <div class="p-6 sm:p-8 bg-surface min-h-[130px] flex flex-col justify-center">
                 <span class="block text-xs font-semibold uppercase tracking-[0.08em] ${isAfter ? 'text-heroBlue' : 'text-muted'} mb-3">
                   ${isAfter ? 'After' : 'Before'}
                 </span>
@@ -2817,7 +2735,7 @@
                 </p>
               </div>
 
-              <div class="px-6 sm:px-8 py-4 border-t border-line bg-tint text-sm flex flex-col sm:flex-row sm:items-center gap-1.5">
+              <div class="text-sm flex flex-col sm:flex-row sm:items-center gap-1.5">
                 <span class="text-xs font-semibold uppercase tracking-[0.08em] text-heroBlue shrink-0">Why it works:</span>
                 <span class="text-body">${sample.why}</span>
               </div>
@@ -2860,15 +2778,13 @@
 
       if (btn) {
         btn.textContent = 'Copied ✓';
-        btn.style.backgroundColor = '#1F93E0';
-        btn.style.color = '#FFFFFF';
-        btn.style.borderColor = '#1F93E0';
+        btn.style.opacity = '1';
+        btn.style.color = '#1F93E0';
 
         setTimeout(() => {
           btn.textContent = defaultLabel;
-          btn.style.backgroundColor = '';
+          btn.style.opacity = '';
           btn.style.color = '';
-          btn.style.borderColor = '';
         }, 2000);
       }
     }
